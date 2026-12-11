@@ -1,4 +1,4 @@
-# DeepEye in-depth analysis and improvement (AIoT team project)
+# Revisiting DeepEye: split inference and heterogeneous batteries for wearable cameras (AIoT team project)
 
 Team 1 report for the Intelligent IoT course (Ajou University, 2026 fall).
 Paper analyzed: DeepEye (MobiSys 2017). Proposal: on-demand split inference and a heterogeneous battery.
