@@ -1,0 +1,17 @@
+# LaTeX build products
+*.aux
+*.log
+!exp/logs/*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.xdv
+*.synctex.gz
+# Python
+__pycache__/
+*.pyc
+venv/
+# model caches and raw outputs stay on the server
+hf/
+out/
+*.pt
