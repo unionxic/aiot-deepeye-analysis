@@ -1,0 +1,6 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.15it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.09it/s]
+columns ['id', 'image', 'filename', 'question', 'answers', 'answers_original', 'answer_type', 'answerable', 'id_image', 'clip_tags_ViT_L_14', 'clip_tags_LAION_ViT_H_14_2B', 'blip_caption_beam_5', 'LLM_Description_gpt3_downstream_tasks_visual_genome_ViT_L_14', 'LLM_Description_gpt3_downstream_tasks_visual_genome_LAION-ViT-H-14-2B', 'DETA_detections_deta_swin_large_o365_coco_classes']
+viz images 500 first ['VizWiz_train_00000000.jpg', 'VizWiz_train_00000001.jpg', 'VizWiz_train_00000002.jpg'] last VizWiz_train_00000499.jpg
+ch100 range width / COCO-100 width (median over channels, mean over layers of a type): {'pe': 1.0, 'qkv': 0.983, 'proj': 1.011, 'fc1': 0.983, 'fc2': 1.062} max abs difference of bounds 91.86661
+ch500 range width / COCO-100 width (median over channels, mean over layers of a type): {'pe': 1.0, 'qkv': 1.073, 'proj': 1.16, 'fc1': 1.074, 'fc2': 1.494} max abs difference of bounds 126.78906
+CALIBACT_DONE viz
