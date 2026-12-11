@@ -25,11 +25,12 @@ EN = {
     "촬영": "capture", "시각 특징 68kB": "visual features 68 kB", "사진 60kB": "photo 60 kB", "없음": "nothing",
     "전송은 Bluetooth LE로 스마트폰을 거친다": "Sent over Bluetooth LE via the smartphone",
     "시간 (초)": "Time (s)", "(a) 촬영 후 기기 동작 시간": "(a) Device time after capture", "에너지 (J)": "Energy (J)",
-    "모델\n실행": "model\nrun", "(b) 요청 1회 에너지": "(b) Energy per request",
+    "모델\n실행": "model\nrun", "(b) 요청당 기기 에너지": "(b) Device energy per request",
     "(a) 30초 주기\n375mAh": "(a) Every 30 s\n375 mAh", "(b) 하루 4.4회\n375mAh": "(b) 4.4 per day\n375 mAh",
     "(c) 30초 주기\n2400mAh": "(c) Every 30 s\n2400 mAh", "사용 시간 (시간)": "Battery life (h)",
     "(a) 30초 주기": "(a) Every 30 s", "(b) 하루 4.4회": "(b) 4.4 per day", "단일 cell": "Single", "이기종 배터리": "Heterogeneous",
-    "W8A8\n(실행 때)": "W8A8\n(dynamic)", "W8A8\n(100장)": "W8A8\n(100 photos)", "W8A8\n(500장)": "W8A8\n(500 photos)",
+    "W8A8\n(실행 때)": "W8A8\n(dynamic)", "W8A8\n(COCO\n100)": "W8A8\n(COCO\n100)", "W8A8\n(COCO\n500)": "W8A8\n(COCO\n500)",
+    "W8A8\n(train\n500)": "W8A8\n(train\n500)", "민감한\nlayer만\nA16": "sensitive\nlayer\nat A16",
     "정답률 변화 (%p)": "Accuracy change (pp)", "(a) 정답률 변화": "(a) Accuracy change",
     "보내는 시각 특징의 크기 (kB)": "Size of the transmitted visual features (kB)",
     "(b) 30초 주기의 사용 시간 (375mAh, 단일 cell)": "(b) Battery life at a 30 s period (375 mAh, single cell)",
@@ -111,12 +112,12 @@ def fig_system():
 
 # ---------------------------------------------------------------- Fig. 2: one request
 def fig_request():
-    fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.75))
+    fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.6))
     x = [0, 1, 2]
     t = [1.8, 0.4, 9.8]
     a.bar(x, t, width=0.6, color=SCOL); a.set_ylim(0, 11.5); a.set_ylabel(T("시간 (초)"))
     a.set_xticks(x); a.set_xticklabels(SETUPS, fontsize=6.2); clean(a); labels(a, x, t)
-    sub(a, T("(a) 촬영 후 기기 동작 시간"))
+    sub(a, T("(a) 촬영 후 기기 동작 시간"), y=-0.33)
     cap, add_ = 7.19, [3.81, 0.21, 24.86]
     b.bar(x, [cap] * 3, width=0.6, color=GRAY, label=T("촬영"))
     b.bar(x, add_, width=0.6, bottom=[cap] * 3, color=SCOL)
@@ -124,8 +125,8 @@ def fig_request():
     labels(b, x, [cap + v for v in add_], fmt="{:.1f}")
     b.text(0, cap / 2, T("촬영"), ha="center", va="center", fontsize=6, color="#111111")
     b.text(2, cap + add_[2] / 2, T("모델\n실행"), ha="center", va="center", fontsize=6, color="white", linespacing=1.15)
-    sub(b, T("(b) 요청 1회 에너지"))
-    fig.subplots_adjust(left=0.115, right=0.965, top=0.97, bottom=0.34, wspace=0.42)
+    sub(b, T("(b) 요청당 기기 에너지"), y=-0.33)
+    fig.subplots_adjust(left=0.115, right=0.965, top=0.97, bottom=0.31, wspace=0.42)
     save(fig, "fig_request.pdf")
 
 
@@ -168,27 +169,33 @@ def fig_battery():
 
 # ---------------------------------------------------------------- Fig. 5: encoder quantisation
 def fig_encoder():
-    fig, ax = plt.subplots(figsize=(W, 1.8))
-    names = ["W8", T("W8A8\n(실행 때)"), T("W8A8\n(100장)"), T("W8A8\n(500장)"), "W8A16"]
-    series = [("RealWorldQA", BLUE, [(-0.39, -1.57, 0.78), (-11.90, -15.56, -8.10), (-0.92, -2.48, 0.65), (-0.13, -1.70, 1.44), (-0.39, -1.57, 0.65)]),
-              ("VizWiz", RED, [(-0.10, -0.65, 0.46), None, (-0.19, -1.44, 1.04), (0.21, -0.78, 1.20), None]),
-              ("TextVQA", GREEN, [(0.15, -0.45, 0.77), None, (-5.04, -6.61, -3.52), (-1.48, -2.63, -0.29), (0.26, -0.32, 0.83)])]
+    fig, ax = plt.subplots(figsize=(W, 1.95))
+    names = ["W8", T("W8A8\n(실행 때)"), T("W8A8\n(COCO\n100)"), T("W8A8\n(COCO\n500)"), T("W8A8\n(train\n500)"),
+             T("민감한\nlayer만\nA16"), "W8A16"]
+    # (change, CI low, CI high) against the uncompressed baseline; None = not measured
+    series = [("RealWorldQA", BLUE, [(-0.39, -1.57, 0.78), (-11.90, -15.56, -8.10), (-0.92, -2.48, 0.65), (-0.13, -1.70, 1.44),
+                                     None, (-0.78, -2.48, 0.92), (-0.39, -1.57, 0.65)]),
+              ("VizWiz", RED, [(-0.10, -0.65, 0.46), None, (-0.19, -1.44, 1.04), (0.21, -0.78, 1.20),
+                               (-0.06, -0.86, 0.76), (-0.05, -0.82, 0.71), None]),
+              ("TextVQA", GREEN, [(0.15, -0.45, 0.77), None, (-5.04, -6.61, -3.52), (-1.48, -2.63, -0.29),
+                                  (0.25, -0.79, 1.27), (0.36, -0.48, 1.20), (0.26, -0.32, 0.83)])]
     w = 0.26
     for k, (name, col, data) in enumerate(series):
         for i, d in enumerate(data):
-            if d is None:      # not measured
+            if d is None:
                 continue
             x = i + (k - 1) * w
             ax.bar(x, d[0], width=w, color=col, label=name if i == 0 else None)
-            ax.errorbar(x, d[0], yerr=[[d[0] - d[1]], [d[2] - d[0]]], color="#111111", capsize=2, lw=0.8)
-            ax.text(x, d[1] - 0.5, f"{d[0]:.1f}", ha="center", va="top", fontsize=6)
+            ax.errorbar(x, d[0], yerr=[[d[0] - d[1]], [d[2] - d[0]]], color="#111111", capsize=1.6, lw=0.7)
+            if abs(d[0]) >= 1.0:       # label only changes of 1 pp or more
+                ax.text(x, d[1] - 0.5, f"{d[0]:.1f}".replace("-", "\u2212"), ha="center", va="top", fontsize=6)
     ax.axhline(0, color="#333333", lw=0.8)
     ax.set_ylim(-18.5, 2.5); ax.set_ylabel(T("정답률 변화 (%p)"))
-    ax.set_xlim(-0.6, 4.6)
-    ax.set_xticks(range(5)); ax.set_xticklabels(names, fontsize=6, linespacing=1.15); clean(ax)
+    ax.set_xlim(-0.6, 6.6)
+    ax.set_xticks(range(7)); ax.set_xticklabels(names, fontsize=5.6, linespacing=1.1); clean(ax)
     ax.spines["bottom"].set_visible(False); ax.tick_params(axis="x", length=0)
     ax.legend(fontsize=6.3, frameon=False, loc="lower right", handlelength=1.2)
-    fig.subplots_adjust(left=0.125, right=0.995, top=0.97, bottom=0.2)
+    fig.subplots_adjust(left=0.125, right=0.995, top=0.97, bottom=0.26)
     save(fig, "fig_encoder.pdf")
 
 
