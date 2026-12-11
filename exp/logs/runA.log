@@ -1,0 +1,57 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.09it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.97it/s]
+native 100/765 acc=0.5700 117s
+native 200/765 acc=0.5800 237s
+native 300/765 acc=0.5967 358s
+native 400/765 acc=0.5975 478s
+native 500/765 acc=0.5960 599s
+native 600/765 acc=0.6133 724s
+native 700/765 acc=0.6100 845s
+DONE native acc=0.6105 n=765 ntok_mean=1794.3 bytes_mean=18373665 926s
+b448 100/765 acc=0.5600 22s
+b448 200/765 acc=0.5150 45s
+b448 300/765 acc=0.5433 67s
+b448 400/765 acc=0.5175 90s
+b448 500/765 acc=0.5280 112s
+b448 600/765 acc=0.5317 135s
+b448 700/765 acc=0.5371 158s
+DONE b448 acc=0.5346 n=765 ntok_mean=231.0 bytes_mean=2365079 172s
+jpeg 100/765 acc=0.5500 23s
+jpeg 200/765 acc=0.5300 45s
+jpeg 300/765 acc=0.5433 68s
+jpeg 400/765 acc=0.5350 91s
+jpeg 500/765 acc=0.5380 114s
+jpeg 600/765 acc=0.5517 137s
+jpeg 700/765 acc=0.5586 159s
+DONE jpeg acc=0.5595 n=765 ntok_mean=231.0 bytes_mean=2365079 174s
+encw 100/765 acc=0.5700 23s
+encw 200/765 acc=0.5200 45s
+encw 300/765 acc=0.5467 68s
+encw 400/765 acc=0.5200 91s
+encw 500/765 acc=0.5280 114s
+encw 600/765 acc=0.5283 136s
+encw 700/765 acc=0.5329 159s
+DONE encw acc=0.5307 n=765 ntok_mean=231.0 bytes_mean=2365079 174s
+encwa 100/765 acc=0.4300 30s
+encwa 200/765 acc=0.4200 63s
+encwa 300/765 acc=0.4333 95s
+encwa 400/765 acc=0.4100 128s
+encwa 500/765 acc=0.4260 160s
+encwa 600/765 acc=0.4267 193s
+encwa 700/765 acc=0.4186 225s
+DONE encwa acc=0.4157 n=765 ntok_mean=231.0 bytes_mean=2365079 246s
+int8 100/765 acc=0.5500 27s
+int8 200/765 acc=0.5150 49s
+int8 300/765 acc=0.5433 72s
+int8 400/765 acc=0.5200 95s
+int8 500/765 acc=0.5300 118s
+int8 600/765 acc=0.5300 141s
+int8 700/765 acc=0.5329 164s
+DONE int8 acc=0.5307 n=765 ntok_mean=231.0 bytes_mean=1182555 179s
+pca256fp 100/765 acc=0.5200 23s
+pca256fp 200/765 acc=0.5100 38s
+pca256fp 300/765 acc=0.5133 53s
+pca256fp 400/765 acc=0.4950 69s
+pca256fp 500/765 acc=0.5060 84s
+pca256fp 600/765 acc=0.5117 99s
+pca256fp 700/765 acc=0.5143 114s
+DONE pca256fp acc=0.5137 n=765 ntok_mean=231.0 bytes_mean=118254 124s

@@ -1,0 +1,5 @@
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:05,  1.28s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.11s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:02,  1.04s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:04<00:00,  1.00it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.41it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.15it/s]
+coco images 500 first ['coco0', 'coco1', 'coco2'] last coco499
+ch100 range width / COCO-100 width (median over channels, mean over layers of a type): {'pe': 1.0, 'qkv': 1.0, 'proj': 1.0, 'fc1': 1.0, 'fc2': 1.0} max abs difference of bounds 0.0
+ch500 range width / COCO-100 width (median over channels, mean over layers of a type): {'pe': 1.0, 'qkv': 1.081, 'proj': 1.147, 'fc1': 1.082, 'fc2': 1.399} max abs difference of bounds 105.66404
+CALIBACT_DONE coco

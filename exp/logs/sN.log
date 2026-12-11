@@ -1,0 +1,15 @@
+bench textvqa n=500 of 5000 llm4=False out=/home/unionxic/AIoT/out/Qwen2-VL-2B-Instruct/textvqa-first500
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.16it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.10it/s]
+native 100/500 acc=0.8120 59s
+native 200/500 acc=0.7820 121s
+native 300/500 acc=0.7593 185s
+native 400/500 acc=0.7598 247s
+native 500/500 acc=0.7726 332s
+DONE native acc=0.7726 n=500 ntok_mean=1347.6 bytes_mean=13799670 332s
+b448 100/500 acc=0.6480 17s
+b448 200/500 acc=0.7015 35s
+b448 300/500 acc=0.6790 56s
+b448 400/500 acc=0.6720 75s
+b448 500/500 acc=0.6822 93s
+DONE b448 acc=0.6822 n=500 ntok_mean=241.8 bytes_mean=2475520 93s
+STEP_N_DONE

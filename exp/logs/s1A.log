@@ -1,0 +1,42 @@
+bench rwqa n=765 of 765 llm4=False out=/home/unionxic/AIoT/out/Qwen2-VL-2B-Instruct
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.06it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.92it/s]
+encw+a32 100/765 acc=0.5700 22s
+encw+a32 200/765 acc=0.5200 43s
+encw+a32 300/765 acc=0.5467 65s
+encw+a32 400/765 acc=0.5200 87s
+encw+a32 500/765 acc=0.5280 109s
+encw+a32 600/765 acc=0.5283 132s
+encw+a32 700/765 acc=0.5329 154s
+DONE encw+a32 acc=0.5307 n=765 ntok_mean=231.0 bytes_mean=2365079 169s
+encw+a16 100/765 acc=0.5500 30s
+encw+a16 200/765 acc=0.5100 59s
+encw+a16 300/765 acc=0.5400 89s
+encw+a16 400/765 acc=0.5150 119s
+encw+a16 500/765 acc=0.5280 148s
+encw+a16 600/765 acc=0.5283 178s
+encw+a16 700/765 acc=0.5329 207s
+DONE encw+a16 acc=0.5307 n=765 ntok_mean=231.0 bytes_mean=2365079 226s
+encw+a8cal9999 100/765 acc=0.5300 30s
+encw+a8cal9999 200/765 acc=0.5050 60s
+encw+a8cal9999 300/765 acc=0.5233 91s
+encw+a8cal9999 400/765 acc=0.5050 121s
+encw+a8cal9999 500/765 acc=0.5120 151s
+encw+a8cal9999 600/765 acc=0.5133 182s
+encw+a8cal9999 700/765 acc=0.5171 212s
+DONE encw+a8cal9999 acc=0.5176 n=765 ntok_mean=231.0 bytes_mean=2365079 232s
+encw+a8cal999 100/765 acc=0.4700 31s
+encw+a8cal999 200/765 acc=0.4450 61s
+encw+a8cal999 300/765 acc=0.4600 92s
+encw+a8cal999 400/765 acc=0.4325 122s
+encw+a8cal999 500/765 acc=0.4520 153s
+encw+a8cal999 600/765 acc=0.4433 184s
+encw+a8cal999 700/765 acc=0.4386 214s
+DONE encw+a8cal999 acc=0.4379 n=765 ntok_mean=231.0 bytes_mean=2365079 234s
+encw+a8ch 100/765 acc=0.5700 30s
+encw+a8ch 200/765 acc=0.5250 61s
+encw+a8ch 300/765 acc=0.5333 92s
+encw+a8ch 400/765 acc=0.5075 122s
+encw+a8ch 500/765 acc=0.5200 153s
+encw+a8ch 600/765 acc=0.5250 179s
+encw+a8ch 700/765 acc=0.5271 199s
+DONE encw+a8ch acc=0.5255 n=765 ntok_mean=231.0 bytes_mean=2365079 212s

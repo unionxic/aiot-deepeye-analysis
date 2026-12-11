@@ -1,0 +1,27 @@
+bench vizwiz n=2000 of 4319 llm4=False out=/home/unionxic/AIoT/out/Qwen2-VL-2B-Instruct/vizwiz
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.15it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.09it/s]
+skip (exists) r672
+skip (exists) r672+encw+a8ch+pca512
+skip (exists) r896
+skip (exists) r896+encw+a8ch+pca512
+encw+a8ch_coco 100/2000 acc=0.6680 36s
+encw+a8ch_coco 200/2000 acc=0.6690 75s
+encw+a8ch_coco 300/2000 acc=0.6890 113s
+encw+a8ch_coco 400/2000 acc=0.6873 150s
+encw+a8ch_coco 500/2000 acc=0.6764 188s
+encw+a8ch_coco 600/2000 acc=0.6842 225s
+encw+a8ch_coco 700/2000 acc=0.6680 262s
+encw+a8ch_coco 800/2000 acc=0.6686 292s
+encw+a8ch_coco 900/2000 acc=0.6730 340s
+encw+a8ch_coco 1000/2000 acc=0.6769 389s
+encw+a8ch_coco 1100/2000 acc=0.6745 437s
+encw+a8ch_coco 1200/2000 acc=0.6638 486s
+encw+a8ch_coco 1300/2000 acc=0.6668 533s
+encw+a8ch_coco 1400/2000 acc=0.6646 581s
+encw+a8ch_coco 1500/2000 acc=0.6607 629s
+encw+a8ch_coco 1600/2000 acc=0.6616 677s
+encw+a8ch_coco 1700/2000 acc=0.6605 725s
+encw+a8ch_coco 1800/2000 acc=0.6649 771s
+encw+a8ch_coco 1900/2000 acc=0.6602 794s
+encw+a8ch_coco 2000/2000 acc=0.6637 818s
+DONE encw+a8ch_coco acc=0.6637 n=2000 ntok_mean=231.2 bytes_mean=2367160 818s

@@ -1,0 +1,6 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.25s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.48it/s]
+columns ['image_id', 'question_id', 'question', 'question_tokens', 'image', 'image_width', 'image_height', 'flickr_original_url', 'flickr_300k_url', 'answers', 'image_classes', 'set_name', 'ocr_tokens']
+tvqa images 500 first ['0054c91397f2fe05', '005635e119b9f32f', '00685bc495504d61'] last 016818832e5de8f5
+ch100 range width / COCO-100 width (median over channels, mean over layers of a type): {'pe': 1.0, 'qkv': 0.982, 'proj': 0.993, 'fc1': 0.982, 'fc2': 0.945} max abs difference of bounds 95.66384
+ch500 range width / COCO-100 width (median over channels, mean over layers of a type): {'pe': 1.0, 'qkv': 1.072, 'proj': 1.16, 'fc1': 1.073, 'fc2': 1.4} max abs difference of bounds 101.66403
+CALIBACT_DONE tvqa

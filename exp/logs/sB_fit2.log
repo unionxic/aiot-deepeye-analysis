@@ -1,0 +1,6 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.09s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.69it/s]
+columns ['id', 'image', 'filename', 'question', 'answers', 'answers_original', 'answer_type', 'answerable', 'id_image', 'clip_tags_ViT_L_14', 'clip_tags_LAION_ViT_H_14_2B', 'blip_caption_beam_5', 'LLM_Description_gpt3_downstream_tasks_visual_genome_ViT_L_14', 'LLM_Description_gpt3_downstream_tasks_visual_genome_LAION-ViT-H-14-2B', 'DETA_detections_deta_swin_large_o365_coco_classes'] {'id': 0, 'filename': 'VizWiz_train_00000000.jpg', 'question': "What's the name of this product?", 'answer_type': 'other', 'answerable': 1, 'id_image': 0, 'blip_caption_beam_5': 'a jar of nuts on a table'}
+vizwiz train images 500 first names ['VizWiz_train_00000000.jpg', 'VizWiz_train_00000001.jpg', 'VizWiz_train_00000002.jpg'] last VizWiz_train_00000499.jpg
+viz fit tokens 115548 explained variance at k: {128: 0.5805, 256: 0.6646, 512: 0.7527, 1024: 0.8426, 2048: 0.9268}
+mix fit tokens 233753 explained variance at k: {128: 0.5526, 256: 0.6401, 512: 0.7326, 1024: 0.8282, 2048: 0.919}
+FITPCA_DONE

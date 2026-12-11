@@ -1,0 +1,9 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.11it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.02it/s]
+columns ['id', 'image', 'filename', 'question', 'answers', 'answers_original', 'answer_type', 'answerable', 'id_image', 'clip_tags_ViT_L_14', 'clip_tags_LAION_ViT_H_14_2B', 'blip_caption_beam_5', 'LLM_Description_gpt3_downstream_tasks_visual_genome_ViT_L_14', 'LLM_Description_gpt3_downstream_tasks_visual_genome_LAION-ViT-H-14-2B', 'DETA_detections_deta_swin_large_o365_coco_classes'] {'id': 0, 'filename': 'VizWiz_train_00000000.jpg', 'question': "What's the name of this product?", 'answer_type': 'other', 'answerable': 1, 'id_image': 0, 'blip_caption_beam_5': 'a jar of nuts on a table'}
+vizwiz train images 500 first names ['VizWiz_train_00000000.jpg', 'VizWiz_train_00000001.jpg', 'VizWiz_train_00000002.jpg'] last VizWiz_train_00000499.jpg
+Traceback (most recent call last):
+  File "/home/unionxic/AIoT/exp2.py", line 706, in <module>
+    fitpca_viz()
+  File "/home/unionxic/AIoT/exp2.py", line 690, in fitpca_viz
+    X = torch.cat(feats).cuda().double()
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 4.41 GiB. GPU 0 has a total capacity of 15.60 GiB of which 2.71 GiB is free. Including non-PyTorch memory, this process has 6.58 GiB memory in use. Process 3280276 has 6.30 GiB memory in use. Of the allocated memory 6.33 GiB is allocated by PyTorch, and 49.76 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

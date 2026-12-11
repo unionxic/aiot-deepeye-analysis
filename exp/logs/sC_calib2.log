@@ -1,0 +1,18 @@
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:04,  1.17s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.02s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:02<00:01,  1.05it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.07it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.51it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.24it/s]
+layer names: ['patch_embed.proj', 'blocks.0.attn.qkv', 'blocks.0.attn.proj', 'blocks.0.mlp.fc1', 'blocks.0.mlp.fc2', 'blocks.1.attn.qkv'] ... count 129
+parameter share by layer type: {'pe': 0.0024, 'qkv': 0.2495, 'proj': 0.0832, 'fc1': 0.3326, 'fc2': 0.3324} total 631019520
+coco images 100 100
+range patch_embed.proj: minmax -1.79..2.14 q9999 -1.79..2.14 q999 -1.79..2.14
+range blocks.0.attn.qkv: minmax -11.19..10.38 q9999 -5.62..5.91 q999 -2.45..3.56
+range blocks.0.attn.proj: minmax -3.17..3.12 q9999 -0.82..0.79 q999 -0.50..0.46
+range blocks.0.mlp.fc1: minmax -35.00..28.50 q9999 -20.50..10.37 q999 -7.28..5.75
+range blocks.0.mlp.fc2: minmax -0.16..17.25 q9999 -0.16..6.25 q999 -0.16..3.67
+range blocks.15.mlp.fc2: minmax -0.16..47.50 q9999 -0.16..9.31 q999 -0.14..2.06
+range blocks.31.mlp.fc2: minmax -0.16..128.00 q9999 -0.16..59.50 q999 -0.16..33.75
+lowbit k=512 bits=4: chosen {'whiten': True, 'clip': 6.0, 'midrise': True} mse 0.023543 (relative 0.1942)
+lowbit k=1024 bits=2: chosen {'whiten': True, 'clip': 2.0, 'midrise': True} mse 0.038673 (relative 0.3190)
+lowbit k=1024 bits=4: chosen {'whiten': True, 'clip': 6.0, 'midrise': True} mse 0.017614 (relative 0.1453)
+lowbit k=2048 bits=2: chosen {'whiten': True, 'clip': 2.0, 'midrise': True} mse 0.033896 (relative 0.2796)
+lowbit k=256 bits=4: chosen {'whiten': True, 'clip': 6.0, 'midrise': False} mse 0.029378 (relative 0.2423)
+lowbit k=512 bits=2: chosen {'whiten': True, 'clip': 2.0, 'midrise': True} mse 0.043538 (relative 0.3591)
+CALIB2_DONE

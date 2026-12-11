@@ -1,0 +1,63 @@
+bench rwqa n=765 of 765 llm4=False out=/home/unionxic/AIoT/out/Qwen2-VL-2B-Instruct
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.18s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.79it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.53it/s]
+r896 100/765 acc=0.6100 78s
+r896 200/765 acc=0.5750 156s
+r896 300/765 acc=0.5833 232s
+r896 400/765 acc=0.5825 310s
+r896 500/765 acc=0.5860 389s
+r896 600/765 acc=0.5933 468s
+r896 700/765 acc=0.5929 545s
+DONE r896 acc=0.5922 n=765 ntok_mean=944.8 bytes_mean=9674337 596s
+r896+encw+a8ch+pca512 100/765 acc=0.6000 114s
+r896+encw+a8ch+pca512 200/765 acc=0.5800 231s
+r896+encw+a8ch+pca512 300/765 acc=0.5733 346s
+r896+encw+a8ch+pca512 400/765 acc=0.5725 462s
+r896+encw+a8ch+pca512 500/765 acc=0.5780 578s
+r896+encw+a8ch+pca512 600/765 acc=0.5767 695s
+r896+encw+a8ch+pca512 700/765 acc=0.5786 809s
+DONE r896+encw+a8ch+pca512 acc=0.5804 n=765 ntok_mean=944.8 bytes_mean=483733 885s
+bench vizwiz n=2000 of 4319 llm4=False out=/home/unionxic/AIoT/out/Qwen2-VL-2B-Instruct/vizwiz
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.23s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.74it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.49it/s]
+r896 100/2000 acc=0.6550 82s
+r896 200/2000 acc=0.6650 168s
+r896 300/2000 acc=0.6900 247s
+r896 400/2000 acc=0.6875 325s
+r896 500/2000 acc=0.6928 406s
+r896 600/2000 acc=0.6942 488s
+r896 700/2000 acc=0.6780 571s
+r896 800/2000 acc=0.6760 654s
+r896 900/2000 acc=0.6787 734s
+r896 1000/2000 acc=0.6769 816s
+r896 1100/2000 acc=0.6782 896s
+r896 1200/2000 acc=0.6732 976s
+r896 1300/2000 acc=0.6716 1060s
+r896 1400/2000 acc=0.6686 1144s
+r896 1500/2000 acc=0.6642 1225s
+r896 1600/2000 acc=0.6628 1307s
+r896 1700/2000 acc=0.6614 1391s
+r896 1800/2000 acc=0.6638 1475s
+r896 1900/2000 acc=0.6606 1558s
+r896 2000/2000 acc=0.6642 1641s
+DONE r896 acc=0.6642 n=2000 ntok_mean=907.2 bytes_mean=9289713 1641s
+r896+encw+a8ch+pca512 100/2000 acc=0.5570 118s
+r896+encw+a8ch+pca512 200/2000 acc=0.6080 238s
+r896+encw+a8ch+pca512 300/2000 acc=0.6220 353s
+r896+encw+a8ch+pca512 400/2000 acc=0.6300 468s
+r896+encw+a8ch+pca512 500/2000 acc=0.6224 586s
+r896+encw+a8ch+pca512 600/2000 acc=0.6182 702s
+r896+encw+a8ch+pca512 700/2000 acc=0.5989 821s
+r896+encw+a8ch+pca512 800/2000 acc=0.5996 941s
+r896+encw+a8ch+pca512 900/2000 acc=0.6039 1057s
+r896+encw+a8ch+pca512 1000/2000 acc=0.6047 1179s
+r896+encw+a8ch+pca512 1100/2000 acc=0.6051 1297s
+r896+encw+a8ch+pca512 1200/2000 acc=0.5985 1413s
+r896+encw+a8ch+pca512 1300/2000 acc=0.6012 1535s
+r896+encw+a8ch+pca512 1400/2000 acc=0.5983 1655s
+r896+encw+a8ch+pca512 1500/2000 acc=0.5975 1728s
+r896+encw+a8ch+pca512 1600/2000 acc=0.5976 1792s
+r896+encw+a8ch+pca512 1700/2000 acc=0.5974 1855s
+r896+encw+a8ch+pca512 1800/2000 acc=0.5999 1919s
+r896+encw+a8ch+pca512 1900/2000 acc=0.5987 1982s
+r896+encw+a8ch+pca512 2000/2000 acc=0.6001 2044s
+DONE r896+encw+a8ch+pca512 acc=0.6001 n=2000 ntok_mean=907.2 bytes_mean=464502 2044s
+STEP_E1B_DONE

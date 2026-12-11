@@ -1,0 +1,42 @@
+bench rwqa n=765 of 765 llm4=False out=/home/unionxic/AIoT/out/Qwen2-VL-2B-Instruct
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.10it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.99it/s]
+pca512b2 100/765 acc=0.5300 21s
+pca512b2 200/765 acc=0.5200 44s
+pca512b2 300/765 acc=0.5233 68s
+pca512b2 400/765 acc=0.5150 91s
+pca512b2 500/765 acc=0.5180 115s
+pca512b2 600/765 acc=0.5200 139s
+pca512b2 700/765 acc=0.5200 162s
+DONE pca512b2 acc=0.5255 n=765 ntok_mean=231.0 bytes_mean=29579 178s
+jpeg30 100/765 acc=0.5700 23s
+jpeg30 200/765 acc=0.5400 47s
+jpeg30 300/765 acc=0.5500 70s
+jpeg30 400/765 acc=0.5400 93s
+jpeg30 500/765 acc=0.5560 116s
+jpeg30 600/765 acc=0.5650 139s
+jpeg30 700/765 acc=0.5657 162s
+DONE jpeg30 acc=0.5647 n=765 ntok_mean=231.0 bytes_mean=2365079 177s
+jpeg15 100/765 acc=0.5400 23s
+jpeg15 200/765 acc=0.4850 46s
+jpeg15 300/765 acc=0.5167 69s
+jpeg15 400/765 acc=0.5050 93s
+jpeg15 500/765 acc=0.5160 116s
+jpeg15 600/765 acc=0.5183 139s
+jpeg15 700/765 acc=0.5257 162s
+DONE jpeg15 acc=0.5255 n=765 ntok_mean=231.0 bytes_mean=2365079 177s
+jpeg8 100/765 acc=0.5200 23s
+jpeg8 200/765 acc=0.4850 46s
+jpeg8 300/765 acc=0.5033 69s
+jpeg8 400/765 acc=0.4925 92s
+jpeg8 500/765 acc=0.4980 115s
+jpeg8 600/765 acc=0.5000 139s
+jpeg8 700/765 acc=0.5086 162s
+DONE jpeg8 acc=0.5072 n=765 ntok_mean=231.0 bytes_mean=2365079 177s
+encw+amix_fc2 100/765 acc=0.5400 30s
+encw+amix_fc2 200/765 acc=0.5050 60s
+encw+amix_fc2 300/765 acc=0.5333 90s
+encw+amix_fc2 400/765 acc=0.5025 121s
+encw+amix_fc2 500/765 acc=0.5160 151s
+encw+amix_fc2 600/765 acc=0.5217 181s
+encw+amix_fc2 700/765 acc=0.5271 211s
+DONE encw+amix_fc2 acc=0.5268 n=765 ntok_mean=231.0 bytes_mean=2365079 224s

@@ -1,0 +1,73 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.08it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.95it/s]
+pca256 100/765 acc=0.5200 31s
+pca256 200/765 acc=0.5100 61s
+pca256 300/765 acc=0.5100 92s
+pca256 400/765 acc=0.4925 122s
+pca256 500/765 acc=0.5100 153s
+pca256 600/765 acc=0.5150 184s
+pca256 700/765 acc=0.5143 214s
+DONE pca256 acc=0.5137 n=765 ntok_mean=231.0 bytes_mean=59143 234s
+pca1024 100/765 acc=0.5500 31s
+pca1024 200/765 acc=0.5250 62s
+pca1024 300/765 acc=0.5433 94s
+pca1024 400/765 acc=0.5150 125s
+pca1024 500/765 acc=0.5240 156s
+pca1024 600/765 acc=0.5300 187s
+pca1024 700/765 acc=0.5357 218s
+DONE pca1024 acc=0.5346 n=765 ntok_mean=231.0 bytes_mean=236524 238s
+pca512 100/765 acc=0.5300 31s
+pca512 200/765 acc=0.5100 62s
+pca512 300/765 acc=0.5267 93s
+pca512 400/765 acc=0.5075 125s
+pca512 500/765 acc=0.5300 156s
+pca512 600/765 acc=0.5350 188s
+pca512 700/765 acc=0.5429 219s
+DONE pca512 acc=0.5412 n=765 ntok_mean=231.0 bytes_mean=118270 240s
+pca2048 100/765 acc=0.5600 32s
+pca2048 200/765 acc=0.5200 63s
+pca2048 300/765 acc=0.5367 95s
+pca2048 400/765 acc=0.5100 127s
+pca2048 500/765 acc=0.5280 159s
+pca2048 600/765 acc=0.5300 191s
+pca2048 700/765 acc=0.5371 220s
+DONE pca2048 acc=0.5346 n=765 ntok_mean=231.0 bytes_mean=473032 235s
+pca128 100/765 acc=0.5300 22s
+pca128 200/765 acc=0.5050 45s
+pca128 300/765 acc=0.5033 67s
+pca128 400/765 acc=0.4850 90s
+pca128 500/765 acc=0.4860 112s
+pca128 600/765 acc=0.4817 135s
+pca128 700/765 acc=0.4843 158s
+DONE pca128 acc=0.4889 n=765 ntok_mean=231.0 bytes_mean=29579 173s
+pca64 100/765 acc=0.5300 23s
+pca64 200/765 acc=0.4900 45s
+pca64 300/765 acc=0.4733 68s
+pca64 400/765 acc=0.4600 91s
+pca64 500/765 acc=0.4680 114s
+pca64 600/765 acc=0.4683 137s
+pca64 700/765 acc=0.4629 160s
+DONE pca64 acc=0.4667 n=765 ntok_mean=231.0 bytes_mean=14798 174s
+pca32 100/765 acc=0.4400 23s
+pca32 200/765 acc=0.4150 45s
+pca32 300/765 acc=0.4067 68s
+pca32 400/765 acc=0.3875 91s
+pca32 500/765 acc=0.4000 114s
+pca32 600/765 acc=0.4000 136s
+pca32 700/765 acc=0.3900 161s
+DONE pca32 acc=0.3895 n=765 ntok_mean=231.0 bytes_mean=7407 178s
+encwa+pca256 100/765 acc=0.4400 33s
+encwa+pca256 200/765 acc=0.4100 65s
+encwa+pca256 300/765 acc=0.4367 97s
+encwa+pca256 400/765 acc=0.4075 130s
+encwa+pca256 500/765 acc=0.4200 162s
+encwa+pca256 600/765 acc=0.4217 195s
+encwa+pca256 700/765 acc=0.4071 227s
+DONE encwa+pca256 acc=0.4092 n=765 ntok_mean=231.0 bytes_mean=59143 246s
+encw+pca256 100/765 acc=0.5400 23s
+encw+pca256 200/765 acc=0.5050 46s
+encw+pca256 300/765 acc=0.5133 68s
+encw+pca256 400/765 acc=0.5000 91s
+encw+pca256 500/765 acc=0.5060 114s
+encw+pca256 600/765 acc=0.5117 137s
+encw+pca256 700/765 acc=0.5129 160s
+DONE encw+pca256 acc=0.5137 n=765 ntok_mean=231.0 bytes_mean=59143 175s

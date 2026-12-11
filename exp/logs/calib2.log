@@ -1,0 +1,18 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.16it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.11it/s]
+layer names: ['patch_embed.proj', 'blocks.0.attn.qkv', 'blocks.0.attn.proj', 'blocks.0.mlp.fc1', 'blocks.0.mlp.fc2', 'blocks.1.attn.qkv'] ... count 129
+parameter share by layer type: {'pe': 0.0024, 'qkv': 0.2495, 'proj': 0.0832, 'fc1': 0.3326, 'fc2': 0.3324} total 631019520
+coco images 100 100
+range patch_embed.proj: minmax -1.79..2.14 q9999 -1.79..2.14 q999 -1.79..2.14
+range blocks.0.attn.qkv: minmax -11.06..10.25 q9999 -5.78..5.97 q999 -2.45..3.56
+range blocks.0.attn.proj: minmax -3.50..3.81 q9999 -0.82..0.77 q999 -0.50..0.45
+range blocks.0.mlp.fc1: minmax -36.25..28.00 q9999 -20.63..10.37 q999 -7.22..5.75
+range blocks.0.mlp.fc2: minmax -0.16..17.12 q9999 -0.16..6.19 q999 -0.16..3.64
+range blocks.15.mlp.fc2: minmax -0.16..43.75 q9999 -0.16..9.50 q999 -0.14..2.08
+range blocks.31.mlp.fc2: minmax -0.16..149.00 q9999 -0.16..78.00 q999 -0.16..48.25
+lowbit k=512 bits=4: chosen {'whiten': True, 'clip': 6.0, 'midrise': False} mse 0.037647 (relative 0.1373)
+lowbit k=1024 bits=2: chosen {'whiten': True, 'clip': 2.0, 'midrise': True} mse 0.059321 (relative 0.2163)
+lowbit k=1024 bits=4: chosen {'whiten': True, 'clip': 6.0, 'midrise': False} mse 0.028274 (relative 0.1031)
+lowbit k=2048 bits=2: chosen {'whiten': True, 'clip': 2.0, 'midrise': True} mse 0.051499 (relative 0.1878)
+lowbit k=256 bits=4: chosen {'whiten': True, 'clip': 6.0, 'midrise': False} mse 0.046793 (relative 0.1706)
+lowbit k=512 bits=2: chosen {'whiten': True, 'clip': 2.5, 'midrise': True} mse 0.067112 (relative 0.2447)
+CALIB2_DONE

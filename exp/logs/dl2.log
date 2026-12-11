@@ -1,0 +1,35 @@
+lmms-lab/VizWiz-VQA val 5 files 4319 rows question_id: string
+image: struct<bytes: binary, path: string>
+  child 0, bytes: binary
+  child 1, path: string
+question: string
+answers: list<item: string>
+  child 0, item: string
+category: string
+-- schema metadata --
+huggingface: '{"info": {"features": {"question_id": {"dtype": "string", "' + 234
+{'question_id': 'VizWiz_val_00003456', 'image': <class 'dict'>, 'question': "what's in the tin?", 'answers': ['baked beans', 'baked beans sausages', 'beans sausages', 'baked beans sausage', 'baked beans sausages', 'baked beans sausages', 'soup', 'baked beans sausages', 'baked beans sausages', 'baked beans sausages'], 'category': 'other'}
+{'question_id': 'VizWiz_val_00003457', 'image': <class 'dict'>, 'question': 'What color is this?', 'answers': ['unanswerable', 'red', 'red', 'red', 'red', 'red', 'red', 'red white blue', 'red', 'red'], 'category': 'other'}
+lmms-lab/textvqa validation 3 files 5000 rows image_id: string
+question_id: int32
+question: string
+question_tokens: list<element: string>
+  child 0, element: string
+image: struct<bytes: binary, path: string>
+  child 0, bytes: binary
+  child 1, path: string
+image_width: int32
+image_height: int32
+flickr_original_url: string
+flickr_300k_url: string
+answers: list<element: string>
+  child 0, element: string
+image_classes: list<element: string>
+  child 0, element: string
+set_name: string
+ocr_tokens: list<element: string>
+  child 0, element: string
+-- schema metadata --
+huggingface: '{"info": {"features": {"image_id": {"dtype": "string", "_ty' + 780
+{'image_id': '5f4f5c31749e70de', 'question_id': 37936, 'question': 'what is the shipping depot?', 'question_tokens': ['what', 'is', 'the', 'shipping', 'depot'], 'image': <class 'dict'>, 'image_width': 656, 'image_height': 1024, 'flickr_original_url': 'https://c7.staticflickr.com/9/8295/8009658268_e819624265_o.jpg', 'flickr_300k_url': 'https://c8.staticflickr.com/9/8295/8009658268_0a3225b8c6_z.jpg', 'answers': ['john carle & sons', 'john carle & sons', 'john carle & sons', 'john cable & sons', 'john carle & sons', 'food', 'food health', 'unanswerable', 'unanswerable', 'john carle & sons'], 'image_classes': ['Poster'], 'set_name': 'val', 'ocr_tokens': ['IMPERIAL', 'NUTRITION', 'GRANUM', 'THE', 'GREAT', 'MEDICINAL', 'FOOD', 'ORIGINAL', 'YORLD-RENOWNED', 'DIETETIC', 'PREPARATION', 'SUBSTANCE', 'UNRIVALLED', 'from', 'superior', 'growths', 'recommended,', 'certified', 'Chemists', 'medical', 'LIMENT', 'GROWTH', 'Remedial', 'Stomach', 'preparations', 'anima', 'and', 'Muscle', 'Blood.', 'constipating', 'friendly', 'Brain.8', 'Intestinal', 'Disorders', 'incidental', 'Childhood.', 'And', 'Delicious', 'Pulmonar', 'Complaints', 'Dyspepsia', 'ndGeneral', 'Medicinal', 'CHRONI', 'Intestinal', 'Diseases.es', 'INFANTUM,', 'hasbeen', 'DRUGGISTS.', 'Shipping', 'JOHN', 'CARLE', 'SONS,', 'New', 'York.']}
+{'image_id': '5f4f5c31749e70de', 'question_id': 37937, 'question': 'what is imperial granum made of?', 'question_tokens': ['what', 'is', 'imperial', 'granum', 'made', 'of'], 'image': <class 'dict'>, 'image_width': 656, 'image_height': 1024, 'flickr_original_url': 'https://c7.staticflickr.com/9/8295/8009658268_e819624265_o.jpg', 'flickr_300k_url': 'https://c8.staticflickr.com/9/8295/8009658268_0a3225b8c6_z.jpg', 'answers': ['wheat', 'wheat', 'food', 'wheat', 'wheat', 'the great medicinal food.', 'wheat', 'medicinal food', 'wheat', 'food'], 'image_classes': ['Poster'], 'set_name': 'val', 'ocr_tokens': ['IMPERIAL', 'NUTRITION', 'GRANUM', 'THE', 'GREAT', 'MEDICINAL', 'FOOD', 'ORIGINAL', 'YORLD-RENOWNED', 'DIETETIC', 'PREPARATION', 'SUBSTANCE', 'UNRIVALLED', 'from', 'superior', 'growths', 'recommended,', 'certified', 'Chemists', 'medical', 'LIMENT', 'GROWTH', 'Remedial', 'Stomach', 'preparations', 'anima', 'and', 'Muscle', 'Blood.', 'constipating', 'friendly', 'Brain.8', 'Intestinal', 'Disorders', 'incidental', 'Childhood.', 'And', 'Delicious', 'Pulmonar', 'Complaints', 'Dyspepsia', 'ndGeneral', 'Medicinal', 'CHRONI', 'Intestinal', 'Diseases.es', 'INFANTUM,', 'hasbeen', 'DRUGGISTS.', 'Shipping', 'JOHN', 'CARLE', 'SONS,', 'New', 'York.']}

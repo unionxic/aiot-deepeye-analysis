@@ -1,0 +1,9 @@
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:04,  1.18s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.03s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:01,  1.02it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.04it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.46it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.20it/s]
+fit tokens 118205 explained variance at k: {32: 0.4694, 64: 0.5471, 128: 0.626, 256: 0.707, 512: 0.7908, 1024: 0.8721, 2048: 0.9433}
+mse k128 int8 (chosen): 0.030919 (relative 0.2550)
+mse k256 int8 (chosen): 0.024756 (relative 0.2042)
+mse k512 int8 (chosen): 0.018521 (relative 0.1528)
+mse k1024 int8 (chosen): 0.012233 (relative 0.1009)
+mse k2048 int8 (chosen): 0.006143 (relative 0.0507)
+chosen pca quantizer {'whiten': True, 'clip': None} raw quantizer {'whiten': False, 'clip': None}
+CALIBPCA_DONE

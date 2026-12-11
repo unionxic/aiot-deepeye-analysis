@@ -1,0 +1,108 @@
+bench vizwiz n=2000 of 4319 llm4=True out=/home/unionxic/AIoT/out/Qwen2-VL-7B-Instruct/vizwiz
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:05,  1.35s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.14s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:02,  1.05s/it]Loading checkpoint shards:  80%|████████  | 4/5 [00:04<00:01,  1.01s/it]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.40it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.13it/s]
+encw+a16 100/2000 acc=0.6580 74s
+encw+a16 200/2000 acc=0.7075 150s
+encw+a16 300/2000 acc=0.7103 228s
+encw+a16 400/2000 acc=0.7155 302s
+encw+a16 500/2000 acc=0.7108 378s
+encw+a16 600/2000 acc=0.7187 446s
+encw+a16 700/2000 acc=0.6993 513s
+encw+a16 800/2000 acc=0.6939 582s
+encw+a16 900/2000 acc=0.7014 653s
+encw+a16 1000/2000 acc=0.6977 728s
+encw+a16 1100/2000 acc=0.6945 799s
+encw+a16 1200/2000 acc=0.6890 873s
+encw+a16 1300/2000 acc=0.6905 941s
+encw+a16 1400/2000 acc=0.6899 1020s
+encw+a16 1500/2000 acc=0.6836 1089s
+encw+a16 1600/2000 acc=0.6859 1160s
+encw+a16 1700/2000 acc=0.6818 1234s
+encw+a16 1800/2000 acc=0.6832 1307s
+encw+a16 1900/2000 acc=0.6808 1379s
+encw+a16 2000/2000 acc=0.6851 1451s
+DONE encw+a16 acc=0.6851 n=2000 ntok_mean=231.2 bytes_mean=2367160 1451s
+encw+amix_fc2 100/2000 acc=0.6550 73s
+encw+amix_fc2 200/2000 acc=0.7025 149s
+encw+amix_fc2 300/2000 acc=0.7037 227s
+encw+amix_fc2 400/2000 acc=0.7070 302s
+encw+amix_fc2 500/2000 acc=0.7106 379s
+encw+amix_fc2 600/2000 acc=0.7202 455s
+encw+amix_fc2 700/2000 acc=0.7009 532s
+encw+amix_fc2 800/2000 acc=0.6913 604s
+encw+amix_fc2 900/2000 acc=0.6973 681s
+encw+amix_fc2 1000/2000 acc=0.6962 759s
+encw+amix_fc2 1100/2000 acc=0.6949 835s
+encw+amix_fc2 1200/2000 acc=0.6887 913s
+encw+amix_fc2 1300/2000 acc=0.6900 984s
+encw+amix_fc2 1400/2000 acc=0.6879 1061s
+encw+amix_fc2 1500/2000 acc=0.6823 1134s
+encw+amix_fc2 1600/2000 acc=0.6847 1209s
+encw+amix_fc2 1700/2000 acc=0.6819 1289s
+encw+amix_fc2 1800/2000 acc=0.6821 1365s
+encw+amix_fc2 1900/2000 acc=0.6801 1438s
+encw+amix_fc2 2000/2000 acc=0.6845 1489s
+DONE encw+amix_fc2 acc=0.6845 n=2000 ntok_mean=231.2 bytes_mean=2367160 1489s
+encw+a8ch_viz 100/2000 acc=0.6520 76s
+encw+a8ch_viz 200/2000 acc=0.7095 155s
+encw+a8ch_viz 300/2000 acc=0.7083 233s
+encw+a8ch_viz 400/2000 acc=0.7118 311s
+encw+a8ch_viz 500/2000 acc=0.7132 391s
+encw+a8ch_viz 600/2000 acc=0.7188 472s
+encw+a8ch_viz 700/2000 acc=0.6984 554s
+encw+a8ch_viz 800/2000 acc=0.6896 632s
+encw+a8ch_viz 900/2000 acc=0.6958 715s
+encw+a8ch_viz 1000/2000 acc=0.6956 799s
+encw+a8ch_viz 1100/2000 acc=0.6944 881s
+encw+a8ch_viz 1200/2000 acc=0.6887 961s
+encw+a8ch_viz 1300/2000 acc=0.6899 1040s
+encw+a8ch_viz 1400/2000 acc=0.6896 1129s
+encw+a8ch_viz 1500/2000 acc=0.6845 1210s
+encw+a8ch_viz 1600/2000 acc=0.6868 1291s
+encw+a8ch_viz 1700/2000 acc=0.6812 1377s
+encw+a8ch_viz 1800/2000 acc=0.6818 1459s
+encw+a8ch_viz 1900/2000 acc=0.6786 1521s
+encw+a8ch_viz 2000/2000 acc=0.6818 1600s
+DONE encw+a8ch_viz acc=0.6818 n=2000 ntok_mean=231.2 bytes_mean=2367160 1600s
+encw+a8ch_viz100 100/2000 acc=0.6230 78s
+encw+a8ch_viz100 200/2000 acc=0.6985 156s
+encw+a8ch_viz100 300/2000 acc=0.6990 235s
+encw+a8ch_viz100 400/2000 acc=0.7088 312s
+encw+a8ch_viz100 500/2000 acc=0.7028 392s
+encw+a8ch_viz100 600/2000 acc=0.7092 472s
+encw+a8ch_viz100 700/2000 acc=0.6896 554s
+encw+a8ch_viz100 800/2000 acc=0.6860 629s
+encw+a8ch_viz100 900/2000 acc=0.6898 713s
+encw+a8ch_viz100 1000/2000 acc=0.6870 794s
+encw+a8ch_viz100 1100/2000 acc=0.6879 872s
+encw+a8ch_viz100 1200/2000 acc=0.6799 949s
+encw+a8ch_viz100 1300/2000 acc=0.6821 1025s
+encw+a8ch_viz100 1400/2000 acc=0.6784 1114s
+encw+a8ch_viz100 1500/2000 acc=0.6729 1191s
+encw+a8ch_viz100 1600/2000 acc=0.6759 1269s
+encw+a8ch_viz100 1700/2000 acc=0.6715 1352s
+encw+a8ch_viz100 1800/2000 acc=0.6735 1432s
+encw+a8ch_viz100 1900/2000 acc=0.6714 1510s
+encw+a8ch_viz100 2000/2000 acc=0.6746 1590s
+DONE encw+a8ch_viz100 acc=0.6746 n=2000 ntok_mean=231.2 bytes_mean=2367160 1590s
+encw+a8ch_coco 100/2000 acc=0.6460 81s
+encw+a8ch_coco 200/2000 acc=0.6965 161s
+encw+a8ch_coco 300/2000 acc=0.6963 241s
+encw+a8ch_coco 400/2000 acc=0.7018 320s
+encw+a8ch_coco 500/2000 acc=0.6972 403s
+encw+a8ch_coco 600/2000 acc=0.7055 484s
+encw+a8ch_coco 700/2000 acc=0.6864 568s
+encw+a8ch_coco 800/2000 acc=0.6831 647s
+encw+a8ch_coco 900/2000 acc=0.6902 732s
+encw+a8ch_coco 1000/2000 acc=0.6880 816s
+encw+a8ch_coco 1100/2000 acc=0.6861 896s
+encw+a8ch_coco 1200/2000 acc=0.6789 974s
+encw+a8ch_coco 1300/2000 acc=0.6795 1052s
+encw+a8ch_coco 1400/2000 acc=0.6767 1141s
+encw+a8ch_coco 1500/2000 acc=0.6714 1220s
+encw+a8ch_coco 1600/2000 acc=0.6743 1302s
+encw+a8ch_coco 1700/2000 acc=0.6682 1386s
+encw+a8ch_coco 1800/2000 acc=0.6713 1466s
+encw+a8ch_coco 1900/2000 acc=0.6696 1547s
+encw+a8ch_coco 2000/2000 acc=0.6736 1629s
+DONE encw+a8ch_coco acc=0.6736 n=2000 ntok_mean=231.2 bytes_mean=2367160 1629s
+STEP_H_DONE

@@ -1,0 +1,36 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.11it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.02it/s]
+The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+visual at model.visual merger hidden 5120 dtype torch.bfloat16
+quantizable modules 129 Conv3d
+b448 0 (532, 336) ntok 228 bytes 2334720 pred 'C' gt 'C' 1
+b448 1 (364, 504) ntok 234 bytes 2396160 pred 'A' gt 'B' 0
+b448 2 (532, 336) ntok 228 bytes 2334720 pred '0' gt '0' 1
+b448 3 (532, 336) ntok 228 bytes 2334720 pred 'Flat' gt 'Downhill' 0
+b448 4 (532, 336) ntok 228 bytes 2334720 pred 'B' gt 'B' 1
+b448 5 (364, 504) ntok 234 bytes 2396160 pred 'C' gt 'A' 0
+b448 sec/item 0.33 gpu MB 5533
+native 0 (1448, 938) ntok 1768 bytes 18104320 pred 'C' gt 'C' 1
+native 1 (1152, 1536) ntok 2255 bytes 23091200 pred 'A' gt 'B' 0
+native 2 (1448, 938) ntok 1768 bytes 18104320 pred '0' gt '0' 1
+native 3 (1448, 938) ntok 1768 bytes 18104320 pred 'Uphill' gt 'Downhill' 0
+native 4 (1448, 938) ntok 1768 bytes 18104320 pred 'B' gt 'B' 1
+native 5 (625, 833) ntok 1302 bytes 13332480 pred 'C' gt 'A' 0
+native sec/item 0.69 gpu MB 6228
+encw 0 (532, 336) ntok 228 bytes 2334720 pred 'C' gt 'C' 1
+encw 1 (364, 504) ntok 234 bytes 2396160 pred 'A' gt 'B' 0
+encw 2 (532, 336) ntok 228 bytes 2334720 pred '0' gt '0' 1
+encw 3 (532, 336) ntok 228 bytes 2334720 pred 'Flat' gt 'Downhill' 0
+encw 4 (532, 336) ntok 228 bytes 2334720 pred 'B' gt 'B' 1
+encw 5 (364, 504) ntok 234 bytes 2396160 pred 'C' gt 'A' 0
+encw sec/item 0.15 gpu MB 6228
+encwa 0 (532, 336) ntok 228 bytes 2334720 pred 'C' gt 'C' 1
+encwa 1 (364, 504) ntok 234 bytes 2396160 pred 'B' gt 'B' 1
+encwa 2 (532, 336) ntok 228 bytes 2334720 pred '0' gt '0' 1
+encwa 3 (532, 336) ntok 228 bytes 2334720 pred 'flat' gt 'Downhill' 0
+encwa 4 (532, 336) ntok 228 bytes 2334720 pred 'C' gt 'B' 0
+encwa 5 (364, 504) ntok 234 bytes 2396160 pred 'C' gt 'A' 0
+encwa sec/item 0.2 gpu MB 6228
+jpeg q 93 bytes 56130
+SMOKE_DONE

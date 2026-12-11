@@ -1,0 +1,74 @@
+bench rwqa n=765 of 765 llm4=False out=/home/unionxic/AIoT/out/Qwen2-VL-2B-Instruct
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.12it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.03it/s]
+skip (exists) r672
+skip (exists) r672+encw+a8ch+pca512
+skip (exists) r896
+skip (exists) r896+encw+a8ch+pca512
+encw+a8ch_coco 100/765 acc=0.5400 33s
+encw+a8ch_coco 200/765 acc=0.5100 70s
+encw+a8ch_coco 300/765 acc=0.5333 107s
+encw+a8ch_coco 400/765 acc=0.5075 145s
+encw+a8ch_coco 500/765 acc=0.5280 182s
+encw+a8ch_coco 600/765 acc=0.5300 219s
+encw+a8ch_coco 700/765 acc=0.5357 256s
+DONE encw+a8ch_coco acc=0.5333 n=765 ntok_mean=231.0 bytes_mean=2365079 279s
+bench textvqa n=500 of 5000 llm4=False out=/home/unionxic/AIoT/out/Qwen2-VL-2B-Instruct/textvqa-first500
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.13s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.89it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.62it/s]
+native 100/500 acc=0.8120 101s
+native 200/500 acc=0.7820 202s
+native 300/500 acc=0.7593 304s
+native 400/500 acc=0.7598 406s
+Traceback (most recent call last):
+  File "/home/unionxic/AIoT/exp2.py", line 803, in <module>
+    run(sys.argv[2:])
+  File "/home/unionxic/AIoT/exp2.py", line 439, in run
+    pred = answer(model, proc, img, prompt, data.max_new)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/unionxic/AIoT/exp2.py", line 108, in answer
+    out = model.generate(**inp, max_new_tokens=max_new, do_sample=False)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/transformers/generation/utils.py", line 2566, in generate
+    result = decoding_method(
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/transformers/generation/utils.py", line 2786, in _sample
+    outputs = self(**model_inputs, return_dict=True)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/transformers/utils/generic.py", line 918, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/transformers/models/qwen2_vl/modeling_qwen2_vl.py", line 1356, in forward
+    outputs = self.model(
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/transformers/models/qwen2_vl/modeling_qwen2_vl.py", line 1187, in forward
+    image_embeds = self.get_image_features(pixel_values, image_grid_thw)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/transformers/models/qwen2_vl/modeling_qwen2_vl.py", line 1103, in get_image_features
+    image_embeds = self.visual(pixel_values, grid_thw=image_grid_thw)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/transformers/models/qwen2_vl/modeling_qwen2_vl.py", line 729, in forward
+    hidden_states = blk(
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/transformers/models/qwen2_vl/modeling_qwen2_vl.py", line 422, in forward
+    hidden_states = hidden_states + self.attn(
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1739, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1750, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/transformers/models/qwen2_vl/modeling_qwen2_vl.py", line 348, in forward
+    query_states, key_states = apply_rotary_pos_emb_vision(query_states, key_states, cos, sin)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/transformers/models/qwen2_vl/modeling_qwen2_vl.py", line 208, in apply_rotary_pos_emb_vision
+    q_embed = (q * cos) + (rotate_half(q) * sin)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 316.00 MiB. GPU 0 has a total capacity of 15.60 GiB of which 262.81 MiB is free. Process 3317999 has 6.38 GiB memory in use. Including non-PyTorch memory, this process has 8.95 GiB memory in use. Of the allocated memory 7.94 GiB is allocated by PyTorch, and 828.86 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

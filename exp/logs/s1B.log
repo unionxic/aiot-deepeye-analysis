@@ -1,0 +1,42 @@
+bench rwqa n=765 of 765 llm4=False out=/home/unionxic/AIoT/out/Qwen2-VL-2B-Instruct
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.08it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.96it/s]
+encw+a8only_pe 100/765 acc=0.5500 22s
+encw+a8only_pe 200/765 acc=0.5100 43s
+encw+a8only_pe 300/765 acc=0.5367 65s
+encw+a8only_pe 400/765 acc=0.5150 87s
+encw+a8only_pe 500/765 acc=0.5220 109s
+encw+a8only_pe 600/765 acc=0.5267 132s
+encw+a8only_pe 700/765 acc=0.5314 154s
+DONE encw+a8only_pe acc=0.5307 n=765 ntok_mean=231.0 bytes_mean=2365079 169s
+encw+a8only_qkv 100/765 acc=0.5300 27s
+encw+a8only_qkv 200/765 acc=0.5000 54s
+encw+a8only_qkv 300/765 acc=0.5300 80s
+encw+a8only_qkv 400/765 acc=0.5050 107s
+encw+a8only_qkv 500/765 acc=0.5220 134s
+encw+a8only_qkv 600/765 acc=0.5217 162s
+encw+a8only_qkv 700/765 acc=0.5300 188s
+DONE encw+a8only_qkv acc=0.5294 n=765 ntok_mean=231.0 bytes_mean=2365079 206s
+encw+a8only_proj 100/765 acc=0.5700 27s
+encw+a8only_proj 200/765 acc=0.5250 54s
+encw+a8only_proj 300/765 acc=0.5500 81s
+encw+a8only_proj 400/765 acc=0.5200 109s
+encw+a8only_proj 500/765 acc=0.5260 137s
+encw+a8only_proj 600/765 acc=0.5283 165s
+encw+a8only_proj 700/765 acc=0.5314 192s
+DONE encw+a8only_proj acc=0.5294 n=765 ntok_mean=231.0 bytes_mean=2365079 210s
+encw+a8only_fc1 100/765 acc=0.5300 28s
+encw+a8only_fc1 200/765 acc=0.5000 55s
+encw+a8only_fc1 300/765 acc=0.5400 83s
+encw+a8only_fc1 400/765 acc=0.5125 111s
+encw+a8only_fc1 500/765 acc=0.5240 138s
+encw+a8only_fc1 600/765 acc=0.5300 167s
+encw+a8only_fc1 700/765 acc=0.5300 194s
+DONE encw+a8only_fc1 acc=0.5320 n=765 ntok_mean=231.0 bytes_mean=2365079 212s
+encw+a8only_fc2 100/765 acc=0.4500 31s
+encw+a8only_fc2 200/765 acc=0.4350 61s
+encw+a8only_fc2 300/765 acc=0.4433 91s
+encw+a8only_fc2 400/765 acc=0.4350 122s
+encw+a8only_fc2 500/765 acc=0.4440 152s
+encw+a8only_fc2 600/765 acc=0.4350 183s
+encw+a8only_fc2 700/765 acc=0.4257 214s
+DONE encw+a8only_fc2 acc=0.4209 n=765 ntok_mean=231.0 bytes_mean=2365079 233s

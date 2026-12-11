@@ -1,0 +1,40 @@
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.12it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00,  2.03it/s]
+calib 100
+calib 200
+calib 300
+calib 400
+calib 500
+calib 600
+fit tokens 118205 explained variance at k: {32: 0.4439, 64: 0.5185, 128: 0.5984, 256: 0.6838, 512: 0.7734, 1024: 0.8612, 2048: 0.9384}
+held-out feature variance 0.27422213554382324
+mse k256 whiten=False clip=None: 0.040769 (relative 0.1487)
+mse k256 whiten=False clip=3.0: 0.069303 (relative 0.2527)
+mse k256 whiten=False clip=4.0: 0.065096 (relative 0.2374)
+mse k256 whiten=False clip=6.0: 0.059025 (relative 0.2152)
+mse k256 whiten=False clip=8.0: 0.054673 (relative 0.1994)
+mse k256 whiten=True clip=None: 0.039829 (relative 0.1452)
+mse k256 whiten=True clip=3.0: 0.052181 (relative 0.1903)
+mse k256 whiten=True clip=4.0: 0.047279 (relative 0.1724)
+mse k256 whiten=True clip=6.0: 0.042611 (relative 0.1554)
+mse k256 whiten=True clip=8.0: 0.040934 (relative 0.1493)
+mse raw clip=None: 0.000963 (relative 0.0035)
+mse raw clip=3.0: 0.120185 (relative 0.4383)
+mse raw clip=4.0: 0.106778 (relative 0.3894)
+mse raw clip=6.0: 0.086715 (relative 0.3162)
+mse raw clip=8.0: 0.070210 (relative 0.2560)
+mse k32 int8 (chosen): 0.067724 (relative 0.2470)
+mse k32 fp: 0.067659 (relative 0.2467)
+mse k64 int8 (chosen): 0.058746 (relative 0.2142)
+mse k64 fp: 0.058664 (relative 0.2139)
+mse k128 int8 (chosen): 0.049425 (relative 0.1802)
+mse k128 fp: 0.049327 (relative 0.1799)
+mse k256 int8 (chosen): 0.039829 (relative 0.1452)
+mse k256 fp: 0.039715 (relative 0.1448)
+mse k512 int8 (chosen): 0.029983 (relative 0.1093)
+mse k512 fp: 0.029855 (relative 0.1089)
+mse k1024 int8 (chosen): 0.019963 (relative 0.0728)
+mse k1024 fp: 0.019819 (relative 0.0723)
+mse k2048 int8 (chosen): 0.010070 (relative 0.0367)
+mse k2048 fp: 0.009912 (relative 0.0361)
+chosen pca quantizer {'whiten': True, 'clip': None} raw quantizer {'whiten': False, 'clip': None}
+CALIB_DONE

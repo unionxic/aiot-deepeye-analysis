@@ -1,0 +1,108 @@
+bench textvqa n=2000 of 5000 llm4=False out=/home/unionxic/AIoT/out/Qwen2-VL-2B-Instruct/textvqa
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.22s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.76it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.50it/s]
+encw+a16 100/2000 acc=0.6690 45s
+encw+a16 200/2000 acc=0.7155 89s
+encw+a16 300/2000 acc=0.6940 139s
+encw+a16 400/2000 acc=0.6783 185s
+encw+a16 500/2000 acc=0.6866 230s
+encw+a16 600/2000 acc=0.6810 275s
+encw+a16 700/2000 acc=0.6867 320s
+encw+a16 800/2000 acc=0.6909 366s
+encw+a16 900/2000 acc=0.6876 412s
+encw+a16 1000/2000 acc=0.6900 457s
+encw+a16 1100/2000 acc=0.6938 504s
+encw+a16 1200/2000 acc=0.6927 549s
+encw+a16 1300/2000 acc=0.6932 593s
+encw+a16 1400/2000 acc=0.6910 638s
+encw+a16 1500/2000 acc=0.6900 686s
+encw+a16 1600/2000 acc=0.6900 730s
+encw+a16 1700/2000 acc=0.6889 774s
+encw+a16 1800/2000 acc=0.6926 821s
+encw+a16 1900/2000 acc=0.6933 865s
+encw+a16 2000/2000 acc=0.6923 908s
+DONE encw+a16 acc=0.6923 n=2000 ntok_mean=241.2 bytes_mean=2469791 908s
+encw+amix_fc2 100/2000 acc=0.6550 43s
+encw+amix_fc2 200/2000 acc=0.7100 87s
+encw+amix_fc2 300/2000 acc=0.6953 137s
+encw+amix_fc2 400/2000 acc=0.6840 182s
+encw+amix_fc2 500/2000 acc=0.6898 227s
+encw+amix_fc2 600/2000 acc=0.6835 272s
+encw+amix_fc2 700/2000 acc=0.6890 316s
+encw+amix_fc2 800/2000 acc=0.6944 363s
+encw+amix_fc2 900/2000 acc=0.6920 409s
+encw+amix_fc2 1000/2000 acc=0.6934 454s
+encw+amix_fc2 1100/2000 acc=0.6963 503s
+encw+amix_fc2 1200/2000 acc=0.6954 547s
+encw+amix_fc2 1300/2000 acc=0.6975 592s
+encw+amix_fc2 1400/2000 acc=0.6951 636s
+encw+amix_fc2 1500/2000 acc=0.6936 684s
+encw+amix_fc2 1600/2000 acc=0.6919 728s
+encw+amix_fc2 1700/2000 acc=0.6905 771s
+encw+amix_fc2 1800/2000 acc=0.6927 818s
+encw+amix_fc2 1900/2000 acc=0.6944 862s
+encw+amix_fc2 2000/2000 acc=0.6933 906s
+DONE encw+amix_fc2 acc=0.6933 n=2000 ntok_mean=241.2 bytes_mean=2469791 906s
+encw+a8ch_tvqa 100/2000 acc=0.6750 44s
+encw+a8ch_tvqa 200/2000 acc=0.6965 88s
+encw+a8ch_tvqa 300/2000 acc=0.6743 134s
+encw+a8ch_tvqa 400/2000 acc=0.6685 180s
+encw+a8ch_tvqa 500/2000 acc=0.6790 226s
+encw+a8ch_tvqa 600/2000 acc=0.6748 272s
+encw+a8ch_tvqa 700/2000 acc=0.6787 317s
+encw+a8ch_tvqa 800/2000 acc=0.6851 363s
+encw+a8ch_tvqa 900/2000 acc=0.6827 410s
+encw+a8ch_tvqa 1000/2000 acc=0.6885 456s
+encw+a8ch_tvqa 1100/2000 acc=0.6935 504s
+encw+a8ch_tvqa 1200/2000 acc=0.6937 548s
+encw+a8ch_tvqa 1300/2000 acc=0.6934 594s
+encw+a8ch_tvqa 1400/2000 acc=0.6916 639s
+encw+a8ch_tvqa 1500/2000 acc=0.6881 688s
+encw+a8ch_tvqa 1600/2000 acc=0.6892 732s
+encw+a8ch_tvqa 1700/2000 acc=0.6896 776s
+encw+a8ch_tvqa 1800/2000 acc=0.6913 824s
+encw+a8ch_tvqa 1900/2000 acc=0.6936 869s
+encw+a8ch_tvqa 2000/2000 acc=0.6921 915s
+DONE encw+a8ch_tvqa acc=0.6921 n=2000 ntok_mean=241.2 bytes_mean=2469791 915s
+encw+a8ch_tvqa100 100/2000 acc=0.6270 45s
+encw+a8ch_tvqa100 200/2000 acc=0.6730 91s
+encw+a8ch_tvqa100 300/2000 acc=0.6573 141s
+encw+a8ch_tvqa100 400/2000 acc=0.6490 192s
+encw+a8ch_tvqa100 500/2000 acc=0.6534 238s
+encw+a8ch_tvqa100 600/2000 acc=0.6453 284s
+encw+a8ch_tvqa100 700/2000 acc=0.6400 329s
+encw+a8ch_tvqa100 800/2000 acc=0.6434 376s
+encw+a8ch_tvqa100 900/2000 acc=0.6369 423s
+encw+a8ch_tvqa100 1000/2000 acc=0.6403 469s
+encw+a8ch_tvqa100 1100/2000 acc=0.6438 516s
+encw+a8ch_tvqa100 1200/2000 acc=0.6420 562s
+encw+a8ch_tvqa100 1300/2000 acc=0.6439 608s
+encw+a8ch_tvqa100 1400/2000 acc=0.6416 653s
+encw+a8ch_tvqa100 1500/2000 acc=0.6393 699s
+encw+a8ch_tvqa100 1600/2000 acc=0.6412 744s
+encw+a8ch_tvqa100 1700/2000 acc=0.6367 789s
+encw+a8ch_tvqa100 1800/2000 acc=0.6386 837s
+encw+a8ch_tvqa100 1900/2000 acc=0.6424 882s
+encw+a8ch_tvqa100 2000/2000 acc=0.6409 928s
+DONE encw+a8ch_tvqa100 acc=0.6409 n=2000 ntok_mean=241.2 bytes_mean=2469791 928s
+encw+a8ch_coco 100/2000 acc=0.6330 44s
+encw+a8ch_coco 200/2000 acc=0.6740 88s
+encw+a8ch_coco 300/2000 acc=0.6577 138s
+encw+a8ch_coco 400/2000 acc=0.6520 184s
+encw+a8ch_coco 500/2000 acc=0.6634 230s
+encw+a8ch_coco 600/2000 acc=0.6618 275s
+encw+a8ch_coco 700/2000 acc=0.6701 321s
+encw+a8ch_coco 800/2000 acc=0.6721 367s
+encw+a8ch_coco 900/2000 acc=0.6693 415s
+encw+a8ch_coco 1000/2000 acc=0.6728 461s
+encw+a8ch_coco 1100/2000 acc=0.6758 509s
+encw+a8ch_coco 1200/2000 acc=0.6735 554s
+encw+a8ch_coco 1300/2000 acc=0.6730 600s
+encw+a8ch_coco 1400/2000 acc=0.6735 644s
+encw+a8ch_coco 1500/2000 acc=0.6699 684s
+encw+a8ch_coco 1600/2000 acc=0.6717 706s
+encw+a8ch_coco 1700/2000 acc=0.6708 729s
+encw+a8ch_coco 1800/2000 acc=0.6716 755s
+encw+a8ch_coco 1900/2000 acc=0.6750 778s
+encw+a8ch_coco 2000/2000 acc=0.6749 803s
+DONE encw+a8ch_coco acc=0.6749 n=2000 ntok_mean=241.2 bytes_mean=2469791 803s
+STEP_G_DONE

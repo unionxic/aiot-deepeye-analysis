@@ -1,0 +1,83 @@
+bench rwqa n=765 of 765 llm4=True out=/home/unionxic/AIoT/out/Qwen2-VL-7B-Instruct
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:04,  1.15s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.01s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:02<00:01,  1.04it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.08it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.51it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.24it/s]
+b448 100/765 acc=0.6100 49s
+b448 200/765 acc=0.5950 97s
+b448 300/765 acc=0.6133 146s
+b448 400/765 acc=0.6125 195s
+b448 500/765 acc=0.6120 244s
+b448 600/765 acc=0.6250 293s
+b448 700/765 acc=0.6143 342s
+DONE b448 acc=0.6118 n=765 ntok_mean=231.0 bytes_mean=2365079 373s
+jpeg 100/765 acc=0.6400 49s
+jpeg 200/765 acc=0.6400 99s
+jpeg 300/765 acc=0.6467 148s
+jpeg 400/765 acc=0.6350 197s
+jpeg 500/765 acc=0.6260 247s
+jpeg 600/765 acc=0.6300 297s
+jpeg 700/765 acc=0.6357 346s
+DONE jpeg acc=0.6301 n=765 ntok_mean=231.0 bytes_mean=2365079 378s
+encw 100/765 acc=0.6200 49s
+encw 200/765 acc=0.6000 98s
+encw 300/765 acc=0.6300 147s
+encw 400/765 acc=0.6225 196s
+encw 500/765 acc=0.6200 245s
+encw 600/765 acc=0.6283 293s
+encw 700/765 acc=0.6186 340s
+DONE encw acc=0.6157 n=765 ntok_mean=231.0 bytes_mean=2365079 364s
+Traceback (most recent call last):
+  File "/home/unionxic/AIoT/exp2.py", line 715, in <module>
+    run(sys.argv[2:])
+  File "/home/unionxic/AIoT/exp2.py", line 411, in run
+    encq.set_acts(c["act"], calib)
+  File "/home/unionxic/AIoT/exp2.py", line 169, in set_acts
+    spec = self._spec(act, n, m, calib)
+  File "/home/unionxic/AIoT/exp2.py", line 182, in _spec
+    lo, hi = calib["ch"][name]
+TypeError: 'NoneType' object is not subscriptable
+STEP_C_RWQA_DONE
+bench rwqa n=765 of 765 llm4=True out=/home/unionxic/AIoT/out/Qwen2-VL-7B-Instruct
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  20%|██        | 1/5 [00:01<00:04,  1.24s/it]Loading checkpoint shards:  40%|████      | 2/5 [00:02<00:03,  1.06s/it]Loading checkpoint shards:  60%|██████    | 3/5 [00:03<00:01,  1.02it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:03<00:00,  1.05it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.47it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:04<00:00,  1.20it/s]
+skip (exists) b448
+skip (exists) jpeg
+skip (exists) encw
+encw+a8ch 100/765 acc=0.6000 61s
+encw+a8ch 200/765 acc=0.6000 120s
+encw+a8ch 300/765 acc=0.6167 180s
+encw+a8ch 400/765 acc=0.6050 239s
+encw+a8ch 500/765 acc=0.6020 299s
+encw+a8ch 600/765 acc=0.6117 358s
+encw+a8ch 700/765 acc=0.6086 418s
+DONE encw+a8ch acc=0.6039 n=765 ntok_mean=231.0 bytes_mean=2365079 457s
+pca512 100/765 acc=0.6300 51s
+pca512 200/765 acc=0.5850 103s
+pca512 300/765 acc=0.6067 154s
+pca512 400/765 acc=0.6100 206s
+pca512 500/765 acc=0.5980 257s
+pca512 600/765 acc=0.6017 309s
+pca512 700/765 acc=0.6014 360s
+DONE pca512 acc=0.6000 n=765 ntok_mean=231.0 bytes_mean=118270 394s
+pca256 100/765 acc=0.6300 52s
+pca256 200/765 acc=0.6050 104s
+pca256 300/765 acc=0.6133 156s
+pca256 400/765 acc=0.6050 207s
+pca256 500/765 acc=0.5980 258s
+pca256 600/765 acc=0.6067 310s
+pca256 700/765 acc=0.6029 361s
+DONE pca256 acc=0.6026 n=765 ntok_mean=231.0 bytes_mean=59143 394s
+pca128 100/765 acc=0.5800 52s
+pca128 200/765 acc=0.5800 104s
+pca128 300/765 acc=0.5867 156s
+pca128 400/765 acc=0.5925 208s
+pca128 500/765 acc=0.5860 259s
+pca128 600/765 acc=0.5917 310s
+pca128 700/765 acc=0.5929 359s
+DONE pca128 acc=0.5895 n=765 ntok_mean=231.0 bytes_mean=29579 391s
+encw+a8ch+pca512 100/765 acc=0.6400 59s
+encw+a8ch+pca512 200/765 acc=0.6300 118s
+encw+a8ch+pca512 300/765 acc=0.6333 178s
+encw+a8ch+pca512 400/765 acc=0.6250 238s
+encw+a8ch+pca512 500/765 acc=0.6220 297s
+encw+a8ch+pca512 600/765 acc=0.6183 357s
+encw+a8ch+pca512 700/765 acc=0.6143 417s
+DONE encw+a8ch+pca512 acc=0.6118 n=765 ntok_mean=231.0 bytes_mean=118270 455s
+STEP_C_RWQA_DONE

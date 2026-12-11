@@ -1,0 +1,26 @@
+bench rwqa n=765 of 765 llm4=True out=/home/unionxic/AIoT/out/Qwen2-VL-2B-Instruct
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.01it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.13it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.83it/s]
+llm4 100/765 acc=0.5600 28s
+llm4 200/765 acc=0.5200 58s
+llm4 300/765 acc=0.5500 88s
+llm4 400/765 acc=0.5325 118s
+llm4 500/765 acc=0.5480 149s
+llm4 600/765 acc=0.5467 179s
+llm4 700/765 acc=0.5500 209s
+DONE llm4 acc=0.5464 n=765 ntok_mean=231.0 bytes_mean=2365079 229s
+llm4+encw 100/765 acc=0.5500 30s
+llm4+encw 200/765 acc=0.5200 60s
+llm4+encw 300/765 acc=0.5500 90s
+llm4+encw 400/765 acc=0.5300 120s
+llm4+encw 500/765 acc=0.5420 150s
+llm4+encw 600/765 acc=0.5417 179s
+llm4+encw 700/765 acc=0.5457 209s
+DONE llm4+encw acc=0.5412 n=765 ntok_mean=231.0 bytes_mean=2365079 228s
+llm4+encw+a8ch 100/765 acc=0.5700 35s
+llm4+encw+a8ch 200/765 acc=0.5150 70s
+llm4+encw+a8ch 300/765 acc=0.5267 105s
+llm4+encw+a8ch 400/765 acc=0.5050 140s
+llm4+encw+a8ch 500/765 acc=0.5240 175s
+llm4+encw+a8ch 600/765 acc=0.5300 210s
+llm4+encw+a8ch 700/765 acc=0.5329 245s
+DONE llm4+encw+a8ch acc=0.5281 n=765 ntok_mean=231.0 bytes_mean=2365079 268s

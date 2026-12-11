@@ -1,0 +1,37 @@
+bench vizwiz n=2000 of 4319 llm4=False out=/home/unionxic/AIoT/out/Qwen2-VL-2B-Instruct/vizwiz
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.07s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  2.00it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.71it/s]
+Traceback (most recent call last):
+  File "/home/unionxic/AIoT/exp2.py", line 715, in <module>
+    run(sys.argv[2:])
+  File "/home/unionxic/AIoT/exp2.py", line 408, in run
+    codec = make_codec(c, pca, quant, lowbit)
+  File "/home/unionxic/AIoT/exp2.py", line 371, in make_codec
+    _pca_cache[c["pca_tag"]] = load_pca(os.path.join(OUT, f"pca_{c['pca_tag']}.pt"))[0]
+  File "/home/unionxic/AIoT/exp2.py", line 258, in load_pca
+    blob = torch.load(path)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/torch/serialization.py", line 1425, in load
+    with _open_file_like(f, "rb") as opened_file:
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/torch/serialization.py", line 751, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/torch/serialization.py", line 732, in __init__
+    super().__init__(open(name, mode))
+FileNotFoundError: [Errno 2] No such file or directory: '/home/unionxic/AIoT/out/Qwen2-VL-2B-Instruct/pca_viz.pt'
+bench rwqa n=765 of 765 llm4=False out=/home/unionxic/AIoT/out/Qwen2-VL-2B-Instruct
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:01<00:01,  1.04s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.76it/s]
+Traceback (most recent call last):
+  File "/home/unionxic/AIoT/exp2.py", line 715, in <module>
+    run(sys.argv[2:])
+  File "/home/unionxic/AIoT/exp2.py", line 408, in run
+    codec = make_codec(c, pca, quant, lowbit)
+  File "/home/unionxic/AIoT/exp2.py", line 371, in make_codec
+    _pca_cache[c["pca_tag"]] = load_pca(os.path.join(OUT, f"pca_{c['pca_tag']}.pt"))[0]
+  File "/home/unionxic/AIoT/exp2.py", line 258, in load_pca
+    blob = torch.load(path)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/torch/serialization.py", line 1425, in load
+    with _open_file_like(f, "rb") as opened_file:
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/torch/serialization.py", line 751, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+  File "/home/unionxic/AIoT/venv/lib/python3.10/site-packages/torch/serialization.py", line 732, in __init__
+    super().__init__(open(name, mode))
+FileNotFoundError: [Errno 2] No such file or directory: '/home/unionxic/AIoT/out/Qwen2-VL-2B-Instruct/pca_mix.pt'
+STEP_AB_DONE
