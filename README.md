@@ -1,4 +1,4 @@
-# Revisiting DeepEye: split inference and heterogeneous batteries for wearable cameras (AIoT team project)
+# Beyond DeepEye: split inference and heterogeneous batteries for wearable cameras (AIoT team project)
 
 Team 1 report for the Intelligent IoT course (Ajou University, 2026 fall).
 Paper analyzed: DeepEye (MobiSys 2017). Proposal: on-demand split inference and a heterogeneous battery.
@@ -16,4 +16,4 @@ Paper analyzed: DeepEye (MobiSys 2017). Proposal: on-demand split inference and 
 ## Notes
 
 - `exp` was run in `~/AIoT` on the lab server. Model caches (`hf/`), per-question outputs (`out/`, 460 MB) and calibration tensors (`*.pt`) are not in this repository.
-- The numbers in the report come from `sim/results/V7.json` and `exp/RESULT.md`.
+- The numbers in the report come from `sim/results/V7.json`, `V8_size.json`, `V9_2400.json` and `exp/RESULT.md`.

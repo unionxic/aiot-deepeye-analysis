@@ -9,13 +9,14 @@ pip install "pybamm<26.12" numpy
 cd src
 python3 v7_runs.py                 # 54회 전부. 결과는 ../results/V7.json
 python3 v7_runs.py split_P30       # 이름에 split_P30이 들어간 것만. 결과는 ../results/V7_part.json
-python3 v8_size_runs.py            # 분할 추론의 전송 크기 4가지 (2026-12-11 추가). 결과는 ../results/V8_size.json
+python3 v8_size_runs.py            # 분할 추론의 전송 크기 10가지 (2026-12-11 추가). 결과는 ../results/V8_size.json
+python3 v9_2400_runs.py            # 배터리만 2400mAh로 바꾼 30초 주기 실행 (2026-12-11 추가). 결과는 ../results/V9_2400.json
 ```
 
 - 확인한 환경: Python 3, PyBaMM 26.11, numpy 2.5. CPU 2개에서 전체 실행에 약 2분.
 - PyBaMM 26.12에서는 `ParameterValues.update()`의 인자가 바뀌어 실행되지 않는다. 26.11을 써야 한다.
 - 2026-12-11에 PyBaMM 26.11.0.1로 `split_P30_lco`, `split_P30_ph1`, `split_Pdmax_lco`, `split_Pdmax_ph1`을 다시 돌려 `V7.json`과 같은 값이 나오는 것을 확인했다.
-- `results/V7.json`은 보고서에 쓴 실행 결과다.
+- `results/V7.json`은 보고서에 쓴 실행 결과다. 2026-12-11에 온디바이스 방식의 실행 시간을 9.79초에서 8.37초로 바꾸고 전체를 다시 돌렸다. 9.79초는 시각 token이 평균 1204개인 측정값이라 448×448 기준인 encoder 시간과 조건이 달랐다. 지금은 둘 다 같은 논문의 448×448 식으로 계산한다 (`params_v7.py`의 `T_LOCAL`). `split`과 `cloud`의 결과는 바뀌지 않았다.
 
 ## 파일
 
@@ -29,7 +30,8 @@ python3 v8_size_runs.py            # 분할 추론의 전송 크기 4가지 (202
 | `params.py`, `params_v4.py`, `params_v7.py` | 입력값. 값마다 출처와 계산식을 주석으로 적음 | 공개된 값 |
 | `v4_runs.py` | 기기의 전력 모델과 배터리 구성 | 직접 작성 |
 | `v7_runs.py` | 이번 실험. 구성 3개, 배터리 3개, 요청 빈도 6개 | 직접 작성 |
-| `v8_size_runs.py` | 분할 추론에서 시각 특징의 전송 크기만 바꾼 실행 (67.9, 118.3, 473.4, 494.0kB). 크기는 `exp/RESULT.md`의 평균 전송 byte | 직접 작성 |
+| `v8_size_runs.py` | 분할 추론에서 시각 특징의 전송 크기만 바꾼 실행 (7.4kB에서 1182.7kB까지 10가지). 크기는 `exp/RESULT.md`의 평균 전송 byte | 직접 작성 |
+| `v9_2400_runs.py` | 배터리 용량만 DeepEye와 같은 2400mAh로 바꾼 실행 (구성 3개, 단일 cell과 이기종 배터리) | 직접 작성 |
 
 ## 실험의 이름
 

@@ -1,0 +1,153 @@
+{
+ "mah": 2400.0,
+ "e_ref_wh": 9.133619999999993,
+ "runs": [
+  {
+   "spec": {
+    "id": "cloud_P30_lco_2400",
+    "cfg": "cloud",
+    "period": 30.0,
+    "pack": {
+     "kind": "LCO"
+    },
+    "tag": "lco",
+    "hours": 120
+   },
+   "life_h": 31.85833333333385,
+   "fail": "req",
+   "requests": 3823,
+   "e_full_wh": 9.133619999999999,
+   "left_wh": 0.019892772803913113,
+   "left_cell_wh": [
+    0.019892772803913113
+   ],
+   "req_s": 8.077072908259353,
+   "wall_s": 17.1
+  },
+  {
+   "spec": {
+    "id": "cloud_P30_ph1_2400",
+    "cfg": "cloud",
+    "period": 30.0,
+    "pack": {
+     "kind": "MIX",
+     "cells": "paper",
+     "policy": "hybrid",
+     "lis": "1C"
+    },
+    "tag": "ph1",
+    "hours": 120
+   },
+   "life_h": 36.391666666667184,
+   "fail": "req",
+   "requests": 4367,
+   "e_full_wh": 10.522478257199982,
+   "left_wh": 0.024406036146496862,
+   "left_cell_wh": [
+    0.0006812217805440806,
+    0.014996803332447016,
+    0.008728011033505765
+   ],
+   "req_s": 8.077072908259353,
+   "wall_s": 39.3
+  },
+  {
+   "spec": {
+    "id": "split_P30_lco_2400",
+    "cfg": "split",
+    "period": 30.0,
+    "pack": {
+     "kind": "LCO"
+    },
+    "tag": "lco",
+    "hours": 120
+   },
+   "life_h": 22.35833333333366,
+   "fail": "req",
+   "requests": 2683,
+   "e_full_wh": 9.133619999999999,
+   "left_wh": 0.03608333605207809,
+   "left_cell_wh": [
+    0.03608333605207809
+   ],
+   "req_s": 9.53022295648865,
+   "wall_s": 17.0
+  },
+  {
+   "spec": {
+    "id": "split_P30_ph1_2400",
+    "cfg": "split",
+    "period": 30.0,
+    "pack": {
+     "kind": "MIX",
+     "cells": "paper",
+     "policy": "hybrid",
+     "lis": "1C"
+    },
+    "tag": "ph1",
+    "hours": 120
+   },
+   "life_h": 25.62500000000191,
+   "fail": "req",
+   "requests": 3075,
+   "e_full_wh": 10.522478257199982,
+   "left_wh": 0.02621173808377634,
+   "left_cell_wh": [
+    0.0016127210435868504,
+    0.014872684099060162,
+    0.009726332941129325
+   ],
+   "req_s": 9.53022295648865,
+   "wall_s": 41.9
+  },
+  {
+   "spec": {
+    "id": "local_P30_lco_2400",
+    "cfg": "local",
+    "period": 30.0,
+    "pack": {
+     "kind": "LCO"
+    },
+    "tag": "lco",
+    "hours": 120
+   },
+   "life_h": 9.158333333333836,
+   "fail": "req",
+   "requests": 1099,
+   "e_full_wh": 9.133619999999999,
+   "left_wh": 0.03284064361117116,
+   "left_cell_wh": [
+    0.03284064361117116
+   ],
+   "req_s": 16.087151567944254,
+   "wall_s": 5.3
+  },
+  {
+   "spec": {
+    "id": "local_P30_ph1_2400",
+    "cfg": "local",
+    "period": 30.0,
+    "pack": {
+     "kind": "MIX",
+     "cells": "paper",
+     "policy": "hybrid",
+     "lis": "1C"
+    },
+    "tag": "ph1",
+    "hours": 120
+   },
+   "life_h": 10.45000000000019,
+   "fail": "req",
+   "requests": 1254,
+   "e_full_wh": 10.522478257199982,
+   "left_wh": 0.024622956692448177,
+   "left_cell_wh": [
+    0.0011532316717314955,
+    0.012886175510767208,
+    0.010583549509949474
+   ],
+   "req_s": 16.087151567944254,
+   "wall_s": 12.5
+  }
+ ]
+}

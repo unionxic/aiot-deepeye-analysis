@@ -11,9 +11,13 @@ ACC = [("RealWorldQA", 62.9, 77.8), ("EgoSchema", 54.9, 77.9), ("MMMU", 41.1, 64
 
 # ---- device-side load per request (arXiv 2610.20136, Qwen2-VL-2B on Pi 5 + Hailo-10H, see params_v4) ----
 E_FIXED_J = 9.23                      # Table V fit at 448 px: energy that does not depend on the answer length
+E_TOKEN_J = 0.384                     # same fit: energy per output token
 T_ENC = E_FIXED_J / V.NPU_MEAN_W      # 1.41 s: upper bound for the encoder-only part (includes LLM prefill)
-T_LOCAL = V.T_NPU["describe"]         # 9.79 s: whole model on the device, measured 119-token answer
-N_OUT_LOCAL = V.N_TOK["describe"]
+N_OUT_LOCAL = V.N_TOK["describe"]     # 119-token answer (Table III of the same paper)
+# Whole model on the device at 448 px, from the same fit as the encoder time: 54.9 J -> 8.37 s.
+# Until 2026-12-11 this was V.T_NPU["describe"] = 9.79 s, the Table II measurement, whose image input
+# averages 1204 visual tokens (Table III) and is therefore not comparable with the 448 px encoder time.
+T_LOCAL = (E_FIXED_J + E_TOKEN_J * N_OUT_LOCAL) / V.NPU_MEAN_W
 
 # ---- what leaves the device ----
 N_VIS_TOK = 265                       # Qwen2-VL-2B at 448 x 448 (arXiv 2607.09520, Table 1)

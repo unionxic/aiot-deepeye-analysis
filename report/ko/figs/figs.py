@@ -114,14 +114,14 @@ def fig_system():
 def fig_request():
     fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.6))
     x = [0, 1, 2]
-    t = [1.8, 0.4, 9.8]
-    a.bar(x, t, width=0.6, color=SCOL); a.set_ylim(0, 11.5); a.set_ylabel(T("시간 (초)"))
+    t = [1.8, 0.4, 8.4]
+    a.bar(x, t, width=0.6, color=SCOL); a.set_ylim(0, 10.0); a.set_ylabel(T("시간 (초)"))
     a.set_xticks(x); a.set_xticklabels(SETUPS, fontsize=6.2); clean(a); labels(a, x, t)
     sub(a, T("(a) 촬영 후 기기 동작 시간"), y=-0.33)
-    cap, add_ = 7.19, [3.81, 0.21, 24.86]
+    cap, add_ = 7.19, [3.81, 0.21, 21.27]
     b.bar(x, [cap] * 3, width=0.6, color=GRAY, label=T("촬영"))
     b.bar(x, add_, width=0.6, bottom=[cap] * 3, color=SCOL)
-    b.set_ylim(0, 37.5); b.set_ylabel(T("에너지 (J)")); b.set_xticks(x); b.set_xticklabels(SETUPS, fontsize=6.2); clean(b)
+    b.set_ylim(0, 33.5); b.set_ylabel(T("에너지 (J)")); b.set_xticks(x); b.set_xticklabels(SETUPS, fontsize=6.2); clean(b)
     labels(b, x, [cap + v for v in add_], fmt="{:.1f}")
     b.text(0, cap / 2, T("촬영"), ha="center", va="center", fontsize=6, color="#111111")
     b.text(2, cap + add_[2] / 2, T("모델\n실행"), ha="center", va="center", fontsize=6, color="white", linespacing=1.15)
@@ -134,9 +134,9 @@ def fig_request():
 def fig_life():
     from matplotlib.patches import Patch
     fig, axs = plt.subplots(1, 3, figsize=(W, 1.7), gridspec_kw={"width_ratios": [3, 3, 4]})
-    data = [([2.73, 4.88, 0.98], SCOL, 6.0, T("(a) 30초 주기\n375mAh")),
+    data = [([2.73, 4.88, 1.11], SCOL, 6.0, T("(a) 30초 주기\n375mAh")),
             ([32.5, 36.3, 32.5], SCOL, 44, T("(b) 하루 4.4회\n375mAh")),
-            ([22.4, 31.9, 8.2, 16.85], SCOL + [DARK], 39, T("(c) 30초 주기\n2400mAh"))]
+            ([22.4, 31.9, 9.2, 16.85], SCOL + [DARK], 39, T("(c) 30초 주기\n2400mAh"))]
     for ax, (v, col, top, cap) in zip(axs, data):
         x = list(range(len(v)))
         ax.bar(x, v, width=0.66, color=col); ax.set_ylim(0, top); clean(ax)
