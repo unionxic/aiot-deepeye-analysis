@@ -1,0 +1,288 @@
+% !TEX program = xelatex
+% Team report in the layout of the KICS conference paper template (양식-논문샘플워드.doc):
+% A4, title block in one column, body in two columns, 9 pt body text.
+\documentclass[9pt,a4paper,twocolumn]{extarticle}
+\usepackage[top=16mm,bottom=15mm,left=20mm,right=15mm,columnsep=7.5mm]{geometry}
+\usepackage{kotex}
+\setmainfont{Noto Serif CJK KR}
+\setmainhangulfont{Noto Serif CJK KR}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{indentfirst}
+\usepackage{titlesec}
+\usepackage[font=small,labelsep=period,skip=4pt]{caption}
+
+\renewcommand{\figurename}{그림}
+\renewcommand{\tablename}{표}
+\renewcommand{\refname}{\hfill 참 고 문 헌\hfill\null}
+\captionsetup[table]{position=top}
+\newcommand{\tablefont}{\fontsize{8}{11}\selectfont}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+
+\setlength{\parindent}{9pt}
+\setlength{\parskip}{0pt}
+\linespread{1.15}
+\titleformat{\section}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{9.5pt plus 4pt minus 1pt}{4.75pt plus 1pt}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{5.5pt plus 3pt minus 1pt}{2pt plus 1pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\pagestyle{empty}
+\frenchspacing
+\raggedbottom
+\widowpenalty=10000 \clubpenalty=10000
+\urlstyle{same}
+
+\begin{document}
+\twocolumn[
+\begin{center}
+{\fontsize{13}{19}\selectfont\bfseries DeepEye 심층 분석과 개선 방안: 분할 추론과 이기종 배터리\par}
+\vspace{7.6pt}
+{\fontsize{11}{16}\selectfont 김준형, 김현준, 윤현식\par 아주대학교 소프트웨어학과\par
+\vspace{7.6pt}wnsgud6774@ajou.ac.kr, ghfkdtkwk123@ajou.ac.kr, gustlrehfud@ajou.ac.kr\par}
+\vspace{7.6pt}
+{\fontsize{13}{19}\selectfont\bfseries An In-depth Analysis of DeepEye and Its Improvement with\par
+Split Inference and Heterogeneous Batteries\par}
+\vspace{14pt}
+{\fontsize{11}{16}\selectfont Kim Junhyeong, Kim Hyeonjun, Yun HyeonSik\par Ajou Univ.\par}
+\vspace{14pt}
+{\fontsize{11}{16}\selectfont 요 약\par}
+\end{center}
+\vspace{-3pt}
+\begin{list}{}{\setlength{\leftmargin}{15mm}\setlength{\rightmargin}{15mm}\setlength{\listparindent}{9pt}\setlength{\itemindent}{9pt}\setlength{\topsep}{0pt}}
+\item 본 보고서는 여러 딥러닝 모델을 웨어러블 카메라 안에서 실행한 DeepEye (MobiSys 2017)를 분석하고 그 한계를 보완할 방안을 제시한다. 
+DeepEye는 convolution 실행과 fully connected layer 읽기를 동시에 진행하고 caching과 압축을 더해 실행을 1.74배 빠르게 했다. 
+그러나 기기에 올릴 수 있는 크기의 모델만 쓸 수 있고 정해진 주기로만 동작하며 배터리를 용량으로만 다룬다. 
+이를 보완하기 위해 사용자가 요청할 때만 vision encoder를 기기에서 실행하는 분할 추론을 제안한다. 출력과 용량 특성이 서로 다른 cell을 조합한 이기종 배터리도 제안한다. 
+공개된 값을 입력으로 한 simulation에서 요청당 기기 에너지 소비량은 분할 추론이 11.0J로 온디바이스 방식 (32.0J)보다 약 66\% 적었다. 분할 추론에서 이기종 배터리는 30초 주기의 사용 시간을 36\% 늘렸다. 
+보완 실험에서 encoder의 weight를 8-bit로 줄이는 것은 정답률을 바꾸지 않았다. activation까지 8-bit로 줄이면 양자화 범위를 구한 사진이 100장일 때 최대 5.0\%p 떨어졌다. 범위를 해당 과제의 사진 500장으로 구하거나 민감한 layer 한 종류만 16-bit로 두면 정답률이 유지됐다. 정답률을 유지하면서 보낼 수 있는 시각 특징의 가장 작은 크기는 벤치마크에 따라 30kB에서 494kB까지 달랐다.
+\end{list}
+\vspace{12pt}
+]
+\thispagestyle{empty}
+
+\section*{I. 서 론}
+
+웨어러블 카메라는 착용자의 시야를 계속 기록할 수 있어 일상 기록과 시각 보조에 쓰인다. 사진의 내용을 이해하려면 딥러닝 모델이 필요하다. DeepEye 이전의 웨어러블 카메라는 사진을 저장만 하거나 분석을 서버에 맡겼다~\cite{mathur2017deepeye}. 서버에 맡기면 사적인 사진이 기기 밖으로 나가고 무선 전송 때문에 배터리가 빨리 닳는다~\cite{ha2014gabriel}.
+
+DeepEye는 60g의 웨어러블 안에서 CNN 다섯 개를 실행해 이 문제를 풀었다~\cite{mathur2017deepeye}. 모델을 기기에서 실행하므로 사진이 기기 밖으로 나가지 않는다. DeepEye는 범용 SoC를 탑재한 웨어러블 기기에서 여러 CNN을 실행한 초기 연구다.
+
+본 보고서의 구성은 다음과 같다. II장에서 DeepEye가 기존 연구와 다른 점, 핵심 기법, 개선 결과, 한계를 분석한다. III장에서 한계를 보완할 방안으로 분할 추론과 이기종 배터리를 제안한다. IV장에서 simulation 결과를 보인다. V장에서는 최종 발표 때 받은 요청에 따라 잰 정확도 변화를 보인다. VI장에서 trade-off와 한계를 논의하고 VII장에서 결론을 맺는다.
+
+\section*{II. DeepEye 분석}
+
+\subsection*{2.1 기존 연구와의 차이}
+
+표~\ref{tab:compare}은 웨어러블 카메라의 사용 시간, 서버 사용 여부, 추론 기능을 비교한다~\cite{mathur2017deepeye}. SenseCam과 Narrative Clip 같은 기기는 오래 쓸 수 있지만 추론을 하지 않는다. Gabriel은 영상을 Wi-Fi로 가까운 서버에 계속 보내 분석한다~\cite{ha2014gabriel}. 사용 시간은 약 1시간이다. DeepEye는 서버 없이 추론을 한다. 여러 개의 큰 모델을 웨어러블에서 함께 실행하는 문제를 다뤘다. 이 문제를 전용 가속기가 아닌 범용 SoC (Snapdragon 410)와 software로 풀었다는 점도 다르다.
+
+\begin{table}[!t]
+\centering
+\caption{웨어러블 카메라의 비교~\cite{mathur2017deepeye}}\label{tab:compare}
+\tablefont\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{|L{0.259\linewidth}|C{0.141\linewidth}|C{0.191\linewidth}|C{0.144\linewidth}|C{0.144\linewidth}|}
+\hline
+\rowcolor{black!15} \centering\arraybackslash\textbf{기기} & \centering\arraybackslash\textbf{무게} & \centering\arraybackslash\textbf{사용 시간} & \centering\arraybackslash\textbf{서버} & \centering\arraybackslash\textbf{추론} \\ \hline
+DeepEye & 60g & 16시간 & 안 씀 & 함 \\ \hline
+Gabriel & 42g & 1시간 & 씀 & 함 \\ \hline
+SenseCam & 93.5g & 24시간 & 안 씀 & 안 함 \\ \hline
+Autographer & 59g & 24시간 & 안 씀 & 안 함 \\ \hline
+Narrative Clip & 19g & 30시간 & 안 씀 & 안 함 \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection*{2.2 핵심 기법}
+
+CNN은 convolution layer와 fully connected (FC) layer로 이루어진다. DeepEye가 평가한 CNN에서는 연산의 대부분이 convolution layer에서 이루어진다. 반면 메모리의 대부분은 FC layer의 weight가 차지한다. DeepEye는 저장장치와 메모리가 느린 웨어러블에서 FC layer의 weight를 읽어 오는 시간이 병목임을 측정으로 보였다. 이 시간은 convolution layer의 읽기와 실행을 합친 시간의 1.31배에서 2.15배였다. DeepEye는 일상 기록과 시각 보조의 두 시나리오로 평가했다. 일상 기록 시나리오의 모델 다섯 개는 합이 1489MB다. 쓸 수 있는 메모리는 약 570MB여서 함께 올릴 수 없다. 그래서 모델을 하나씩 올리고 내려야 하고 그때마다 읽는 시간이 든다.
+
+DeepEye의 기법은 네 가지다. 첫째, convolution layer를 실행하는 동안 FC layer의 weight를 미리 읽는다 (interleaving). 두 작업이 쓰는 자원이 달라 동시에 진행할 수 있다. 둘째, 남는 메모리에 큰 FC layer부터 올려 둔다 (caching). 셋째, FC layer를 SVD로 줄인다 (compression). 넷째, 최근 사진과 비슷한 사진은 추론을 건너뛴다 (hashing).
+
+\subsection*{2.3 개선 결과}
+
+일상 기록 시나리오에서 실행 시간은 17.57초에서 10.10초로 줄었다. 기준 구성 대비 1.74배의 속도 향상에 해당한다. interleaving만 적용하면 1.29배, caching을 더하면 1.57배, 20\% 압축을 더하면 1.74배다. 추론 1회의 에너지는 약 30\% 줄었다. 2400mAh 배터리로 추정한 사용 시간은 30초 주기에서 16.85시간, 60초 주기에서 33시간이다. 시각 보조 시나리오에서는 15.51초에서 8.23초로 줄었다 (1.88배).
+
+\subsection*{2.4 강점과 한계}
+
+강점은 세 가지다. 핵심 기법인 interleaving과 caching은 정확도를 바꾸지 않는다. 범용 SoC에서 동작해 다른 기기로 옮기기 쉽다. 사진이 기기 밖으로 나가지 않는다.
+
+논문에서 확인되는 한계도 있다. DeepEye 연구진은 개발 보드에서 성능을 측정했고 실제 착용 환경에서는 평가하지 않았다. 사용 시간은 방전시켜 잰 값이 아닌 계산값이다. 웨어러블 사진으로 모델을 다시 학습시키지 않아 정확도가 16$\sim$34\% 낮았다.
+
+본 보고서는 현재의 관점에서 다음 세 가지를 한계로 본다. 첫째, 기기에 올릴 수 있는 크기의 모델만 쓸 수 있다. 당시의 모델은 분류용 CNN이었고 다섯 개의 합이 약 1.5GB였다. 지금 시각 보조에 쓰이는 모델은 답을 문장으로 생성하는 transformer 기반의 큰 모델이다. 본 보고서에서 쓰는 가장 큰 모델인 Qwen2-VL-72B는 약 145GB다 (16-bit 기준, \cite{wang2024qwen2vl}의 parameter 수로 계산). 둘째, 정해진 주기마다 촬영하고 분석한다. 사용자가 원하는 시점과 무관하게 에너지를 쓴다. 셋째, 배터리를 용량으로만 다룬다. 모델을 실행하는 순간에 필요한 전력을 배터리가 낼 수 있는지는 살피지 않는다. 2400mAh에서는 문제가 되지 않지만 더 작은 배터리에서는 출력 부족이 사용 시간을 줄인다 (4.4절).
+
+\section*{III. 제안 방법}
+
+\subsection*{3.1 분할 추론}
+
+제안 방식은 사용자가 요청할 때만 촬영하고 기기에서는 vision encoder를, 클라우드에서는 언어 모델을 실행한다. 첫째와 둘째 한계를 보완하는 방식이다. 기기는 평소에 대기한다. 모델의 앞부분인 vision encoder는 사진에서 시각 특징을 뽑는다. 시각 특징은 Bluetooth LE로 스마트폰에 보내고 스마트폰이 클라우드로 전달한다. 클라우드의 큰 모델이 답을 만든다. 원본 사진은 기기 밖으로 나가지 않는다.
+
+모델은 Qwen2-VL~\cite{wang2024qwen2vl}을 쓴다. 이 모델은 크기 (2B, 7B, 72B)와 무관하게 같은 구조의 encoder (675M)를 쓴다. 크기의 차이는 encoder 뒤의 언어 모델 (LLM)에서 나온다. 그래서 클라우드 모델이 커져도 기기의 부담은 같다. 비교 대상은 두 가지다 (그림~\ref{fig:system}). 클라우드 방식은 사진을 보내고 모든 계산을 클라우드에서 한다. 온디바이스 방식은 가장 작은 2B 모델 전체 (encoder와 1.5B LLM)를 기기에서 실행한다. DeepEye의 방식을 지금의 모델에 적용한 것이다.
+
+\begin{figure}[!b]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_system}
+\caption{비교한 세 방식의 구성}\label{fig:system}
+\end{figure}
+
+\subsection*{3.2 이기종 배터리}
+
+이기종 배터리는 셋째 한계를 보완한다. MixMax~\cite{kwak2023mixmax}는 출력과 용량 특성이 서로 다른 cell을 조합해 스마트폰의 배터리가 부족한 시간을 줄였다. 본 보고서는 이 방법을 웨어러블에 적용한다. 단일 cell과 같은 부피 안에서 출력이 큰 LTO, 일반적인 LCO, 용량이 큰 Li-S cell을 부피비 0.0998 : 0.6962 : 0.204로 조합한다. cell의 특성값과 비율은 MixMax에서 가져왔다.
+
+방전 규칙은 웨어러블의 부하에 맞춰 정했다. 평소의 부하는 LCO와 Li-S가 맡고 둘이 낼 수 없는 전력만 LTO가 보충한다. 모델을 실행하는 순간을 위해 LTO를 남겨 두는 규칙이다.
+
+\section*{IV. 실 험}
+
+\subsection*{4.1 실험 설정}
+
+배터리의 동작은 open source simulator인 PyBaMM~\cite{pybamm}의 등가 회로 모델로 계산했다. 입력은 모두 공개된 값이거나 그것으로 계산한 값이다 (표~\ref{tab:inputs}). 기기는 DeepEye처럼 clip형 웨어러블 카메라다. 사양은 시판 제품의 값을 썼다~\cite{specs}. 기기에서 모델을 실행할 때의 전력은 Qwen2-VL-2B를 NPU 보드에서 실행해 잰 연구의 값이다~\cite{liao2026edge}. 에너지는 모두 대기 전력을 뺀 값으로 적는다. 시각 특징은 압축해 67.9kB로 보낸다고 가정했다.
+
+요청 빈도는 선행 연구~\cite{gonzalez2026diary}에서 앱을 가장 자주 사용한 참여자의 기록을 기준으로 하루 4.4회로 설정했다. 이 연구는 시각장애인과 저시력자 20명이 2주간 시각 보조 앱을 쓴 기록이다. DeepEye와 비교하기 위해 30초 주기도 함께 계산했다. 사용 시간은 요청을 처리하지 못하거나 대기 전력을 대지 못하게 될 때까지의 시간이다.
+
+\begin{table}[!t]
+\centering
+\caption{simulation의 입력값}\label{tab:inputs}
+\tablefont\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{|L{0.335\linewidth}|C{0.325\linewidth}|C{0.265\linewidth}|}
+\hline
+\rowcolor{black!15} \centering\arraybackslash\textbf{항목} & \centering\arraybackslash\textbf{값} & \centering\arraybackslash\textbf{출처} \\ \hline
+배터리 & 375mAh (1.43Wh) & \cite{specs} \\ \hline
+대기, 촬영 전력 & 39mW, 0.97W & \cite{specs}에서 계산 \\ \hline
+촬영 1회 & 7.7초, 7.2J & \cite{specs} \\ \hline
+모델 실행 시 추가 전력 & 2.54W & \cite{liao2026edge} \\ \hline
+encoder 실행 시간 & 1.41초 (상한) & \cite{liao2026edge}에서 계산 \\ \hline
+2B 전체 실행 시간 & 9.79초 & \cite{liao2026edge} \\ \hline
+시각 특징, 사진의 크기 & 67.9kB, 60.2kB & \cite{zhan2026seeing,li2026sage}에서 계산 \\ \hline
+Bluetooth LE & 1327.5kbps, 0.58W & \cite{specs} \\ \hline
+단일 cell의 최대 전류 & 2C (0.75A) & \cite{specs} \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection*{4.2 요청당 기기 동작 시간과 에너지 소비량}
+
+그림~\ref{fig:request}(a)는 촬영 후 기기 동작 시간을, 그림~\ref{fig:request}(b)는 촬영을 포함한 요청당 기기 에너지를 나타낸다. 촬영은 세 방식이 같다 (7.7초, 7.2J). 차이는 촬영이 끝난 뒤에 생긴다. 분할 추론은 encoder를 최대 1.4초 실행하고 시각 특징을 0.4초 동안 보낸다. 클라우드 방식은 사진을 0.4초 동안 보낸다. 온디바이스 방식은 답을 다 만들 때까지 9.8초 동안 계산한다. 요청당 기기 에너지는 분할 추론 11.0J, 클라우드 방식 7.4J, 온디바이스 방식 32.0J다. 분할 추론은 온디바이스 방식의 약 3분의 1이다.
+
+답의 품질은 모델이 클수록 높다. 분할 추론과 클라우드 방식은 72B로 답을 만든다. Qwen2-VL의 공개 점수를 보면 72B는 2B보다 RealWorldQA 14.9점 (62.9 대 77.8), EgoSchema 23.0점, MMMU 23.4점, DocVQA 6.4점이 높다~\cite{wang2024qwen2vl}. 작은 모델이 큰 모델의 답을 따라 하도록 학습해도 격차가 남는다는 보고가 있다~\cite{gudibande2024false,stanton2021kd}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_request}
+\caption{요청당 기기 동작 시간과 에너지}\label{fig:request}
+\end{figure}
+
+\subsection*{4.3 사용 시간}
+
+30초 주기에서는 추론 위치에 따라 사용 시간이 갈린다 (그림~\ref{fig:life}). 온디바이스 방식은 0.98시간, 분할 추론은 2.73시간, 클라우드 방식은 4.88시간이다. 하루 4.4회에서는 대기 전력이 소비의 대부분이어서 세 방식이 32.5$\sim$36.3시간으로 비슷하다. 클라우드 방식이 가장 긴 것은 Gabriel처럼 영상을 계속 보내지 않고 요청마다 사진 한 장만 Bluetooth LE로 보내기 때문이다.
+
+DeepEye와 비교하려고 배터리만 같은 용량인 2400mAh로 바꿔 다시 계산했다. 30초 주기에서 온디바이스 방식의 예상 사용 시간은 8.2시간으로 DeepEye의 문헌 추정값인 16.85시간의 절반 이하였다. 두 평가에서는 칩과 대기 전력도 달랐다. 분할 추론은 22.4시간으로 DeepEye보다 길다.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_life}
+\caption{방식별 사용 시간 (단일 cell, DeepEye는 논문의 추정값)}\label{fig:life}
+\end{figure}
+
+\subsection*{4.4 이기종 배터리의 효과}
+
+분할 추론을 30초 주기로 쓸 때 이기종 배터리는 사용 시간을 2.73시간에서 3.72시간으로 36\% 늘린다. 하루 4.4회에서는 32.5시간에서 41.5시간으로 28\% 늘린다 (그림~\ref{fig:battery}).
+
+단일 cell이 일찍 멈추는 원인은 출력 부족이다. encoder를 실행하는 순간 기기는 약 2.6W를 쓴다. 단일 cell의 최대 전류는 0.75A다. 가득 찼을 때는 개방 전압이 4.10V이고 부하에 따른 전압 강하를 넣어도 0.67A면 충분하다. 에너지가 약 20\% 남으면 개방 전압이 3.73V로 내려간다. 이때 요구 전류가 단일 cell의 한계인 0.75A에 도달해 encoder 실행에 필요한 전력을 공급할 수 없었다. 그래서 단일 cell은 에너지를 20\% 남긴 채 멈춘다. 이기종 배터리에서는 모자란 전력을 LTO가 보충해 남은 에너지를 끝까지 쓴다.
+
+이 효과는 배터리가 작을 때 나타난다. 2400mAh에서는 같은 부하가 상대적으로 작아 단일 cell도 에너지를 끝까지 쓴다. 이때 이기종 배터리의 이득은 용량이 늘어난 몫인 15\%다.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_battery}
+\caption{이기종 배터리의 효과 (분할 추론)}\label{fig:battery}
+\end{figure}
+
+\section*{V. 발표 후 보완: 정확도 변화}
+
+IV장에서는 시각 특징을 67.9kB로 압축해 전송한다고 가정했다. 발표에서는 같은 모델을 쓰므로 정확도가 같다고도 가정했다. 최종 발표에서 이에 대해 두 가지를 보고서에 포함하라는 요청을 받았다. encoder를 기기에서 실행할 때 모델의 정확도 손실이 없는지와 서비스 정확도가 얼마나 변하는지다. 이 가정이 정답률에 미치는 영향을 살펴보기 위해 encoder 양자화와 특징 압축의 효과를 각각 평가했다. 정확도는 벤치마크의 정답률로 쟀다.
+
+\subsection*{5.1 측정 방법}
+
+정확도가 달라질 수 있는 곳은 두 군데다. 첫째, NPU는 보통 모델을 8-bit 정수로 양자화해 실행한다. 둘째, IV장의 전력 계산에서는 약 2.4MB인 시각 특징을 67.9kB로 줄여 보낸다고 가정했다.
+
+Qwen2-VL-2B를 GPU에서 실행해 조건별 정답률을 쟀다. 벤치마크는 RealWorldQA~\cite{xai2024realworldqa} 765문항, VizWiz~\cite{gurari2018vizwiz} 2000문항, TextVQA~\cite{singh2019textvqa} 2000문항이다. VizWiz는 시각장애인이 찍은 사진과 질문으로 이루어져 본 보고서의 시나리오와 가깝다. TextVQA는 사진 속 글자를 읽어야 답할 수 있는 문항이다. 사진은 전력 계산 때와 같이 총 화소 수 448×448 이하로 줄였다 (시각 token 평균 231개). 모든 비교는 같은 문항끼리 했고 차이의 95\% 신뢰구간을 구했다 (그림의 오차 막대). 본 보고서에서는 정답률 차이의 95\% 신뢰구간이 0을 포함하고 관측된 하락 폭이 1.5\%p 이내일 때 정답률 유지 기준을 충족한 것으로 판정했다. 기준은 양자화와 압축이 없는 경우다. 이때 정답률은 RealWorldQA 53.5\%, VizWiz 66.2\%, TextVQA 69.0\%다. 7B도 RealWorldQA와 VizWiz에서 같은 방법으로 쟀다. GPU 메모리에 맞추려고 7B의 LLM은 4-bit로 두었다. 기준 정답률은 61.2\%와 68.8\%다. 측정 절차를 확인하려고 기본 해상도에서도 쟀다. RealWorldQA 정답률은 61.0\%로 공개 점수 62.9\%보다 1.9\%p 낮았다.
+
+encoder와 그 뒤의 정규화까지 기기에 두고 나머지를 클라우드에 두었다. 여기서 나누면 시각 특징은 token당 폭이 5120이고 모델 크기와 무관하다. 압축은 PCA로 폭을 줄이고 정수로 양자화하는 방식이며 SAGE와 같은 계열이다~\cite{li2026sage}. PCA는 벤치마크와 겹치지 않는 사진 500장으로 맞췄다. 8-bit encoder는 GPU에서 weight와 activation을 8-bit 격자로 반올림해 모사했다. activation의 양자화 범위는 먼저 COCO 사진 100장으로 구했다.
+
+\subsection*{5.2 encoder 양자화에 따른 변화}
+
+weight만 8-bit로 줄이면 유지 기준을 충족했다 (그림~\ref{fig:encoder}, W와 A는 weight와 activation의 bit 수). activation까지 8-bit로 양자화했을 때는 양자화 범위를 정하는 방법에 따라 정답률이 달라졌다. 실행할 때마다 tensor 전체의 최솟값과 최댓값으로 범위를 잡으면 RealWorldQA에서 11.9\%p 떨어졌다. 이 손실은 encoder의 layer 한 종류 (MLP 둘째 layer의 입력)에서만 나왔다. 그 layer만 16-bit로 두면 변화는 $-$0.8\%p였고 activation을 모두 16-bit로 두면 $-$0.4\%p였다. 범위를 channel별로 미리 구해 두면 모든 layer를 8-bit로 두어도 RealWorldQA와 VizWiz에서 변화가 1\%p 이내였다 ($-$0.9\%p, $-$0.2\%p).
+
+그러나 같은 설정이 다른 조건에서는 유지 기준을 충족하지 못했다. TextVQA에서는 5.0\%p 떨어졌고 7B의 VizWiz에서는 2.3\%p 떨어졌다. 두 경우 모두 신뢰구간이 0을 포함하지 않는다. 7B의 RealWorldQA에서는 $-$0.8\%p로 유지 기준을 충족했다.
+
+원인은 양자화 범위를 구한 사진이었다. 범위를 COCO 사진 500장으로 구하면 손실이 줄었다 (TextVQA $-$1.5\%p, 7B의 VizWiz $-$1.4\%p). 해당 벤치마크의 train 사진 500장으로 구하면 두 경우 모두 유지 기준을 충족했다 (+0.3\%p, $-$0.6\%p). 민감한 layer 한 종류만 16-bit로 두어도 유지 기준을 충족했다 (+0.4\%p, $-$0.3\%p). weight만 8-bit로 줄인 경우는 다섯 경우 모두 유지 기준을 충족했다 ($-$0.4\%p에서 +0.4\%p). 따라서 encoder의 weight는 8-bit로 줄여도 된다. activation을 8-bit로 줄일 때는 범위를 해당 과제의 사진으로 충분히 구하거나 민감한 layer 한 종류를 16-bit로 두어야 한다.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_encoder}
+\caption{encoder 양자화에 따른 정답률 변화 (2B). 실행 때는 범위를 실행할 때마다 잡은 경우, 100장과 500장은 channel별 범위를 구한 COCO 사진 수}\label{fig:encoder}
+\end{figure}
+
+\subsection*{5.3 전송 압축에 따른 변화}
+
+그림~\ref{fig:size}은 폭을 줄이고 8-bit로 양자화한 결과다. RealWorldQA에서는 118kB까지 유지 기준을 충족했다. 59kB (폭 256, 8-bit)에서는 2.1\%p 낮았으나 신뢰구간이 0을 포함한다. RealWorldQA에서는 폭 512, 2-bit 설정으로 시각 특징을 30kB까지 줄였을 때도 정답률 유지 기준을 충족했다 ($-$0.9\%p, 그림에는 넣지 않았다). 그러나 VizWiz에서는 118kB로 보내도 4.8\%p 떨어졌고 237kB에서도 1.6\%p 떨어졌다. 유지 기준을 충족하는 크기는 473kB였다 ($-$0.3\%p). 8-bit encoder와 59kB 설정 (폭 1024, 2-bit)을 함께 적용하면 정답률 변화는 RealWorldQA $-$0.1\%p, VizWiz $-$5.4\%p였다. 59kB는 잰 크기 가운데 가정한 67.9kB에 가장 가깝다. TextVQA는 압축에 더 약했다. 494kB에서만 유지 기준을 충족했고 ($-$0.6\%p) 124kB에서는 30.4\%p 떨어졌다 (그림에는 넣지 않았다). 측정한 설정 가운데 유지 기준을 충족하는 가장 작은 크기는 RealWorldQA에서 30kB, VizWiz에서 473kB, TextVQA에서 494kB로 벤치마크에 따라 달랐다. 7B의 RealWorldQA는 2B와 같은 경향이었다. 118kB ($-$1.2\%p)와 59kB ($-$0.9\%p)에서 유지 기준을 충족했고 30kB에서는 2.2\%p 낮았다. 7B의 VizWiz도 2B와 같이 473kB에서만 유지 기준을 충족했다 ($-$0.3\%p). 118kB에서는 5.6\%p 떨어졌다.
+
+PCA를 VizWiz의 사진으로 다시 맞춰도 손실은 남았다 (118kB에서 $-$3.3\%p). 폭을 줄이지 않고 8-bit 양자화만 하면 (1.2MB) VizWiz에서 유지 기준을 충족했다 ($-$0.1\%p). 손실은 PCA를 맞춘 사진이 아니라 줄어든 폭에서 나온다.
+
+크기를 키우는 비용은 에너지로 보면 작다. 118kB에서 473kB로 4배 키워도 요청당 기기 에너지는 11.2J에서 12.4J로 느는 데 그친다. 473kB로 보내도 온디바이스 방식 (32.0J)보다 61\% 적다. 전송 시간은 0.7초에서 2.9초로 늘고 30초 주기의 사용 시간은 2.70시간에서 2.45시간으로 준다. 하루 4.4회에서는 크기와 무관하게 사용 시간이 같다.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig_size}
+\caption{시각 특징의 크기에 따른 정답률 변화와 사용 시간}\label{fig:size}
+\end{figure}
+
+\subsection*{5.4 클라우드 방식과의 비교}
+
+클라우드 방식은 사진을 JPEG으로 보낸다. 크기를 60.2kB 이하로 맞춘 JPEG은 두 벤치마크에서 기준보다 낮지 않았다 (+2.5\%p, +0.7\%p, 신뢰구간이 0을 포함). TextVQA에서는 30kB의 JPEG도 유지 기준을 충족했다 ($-$0.3\%p). 같은 크기로 보낼 때 시각 특징이 JPEG보다 정답률이 높은 경우는 없었다. RealWorldQA에서 측정한 11개 설정 모두 JPEG 쪽이 높았고 VizWiz에서는 5$\sim$10\%p 차이였다. VizWiz에서 473kB의 시각 특징을 전송했을 때 정답률은 JPEG을 전송한 경우 (평균 49kB)보다 1.0\%p 낮았다. 에너지도 클라우드 방식이 적다 (7.4J 대 11.0J, IV장에서 가정한 67.9kB 기준). 따라서 분할 추론이 클라우드 방식보다 나은 점은 원본 사진을 보내지 않는다는 것이다. 그 대신 요청당 에너지를 약 3.6J 더 쓴다. VizWiz에서 유지 기준을 충족하려면 5.0J을 더 쓴다.
+
+온디바이스 방식도 기기 조건 (LLM 4-bit, encoder 8-bit)으로 쟀다. RealWorldQA 정답률은 52.8\%로 기준과 거의 같았다 ($-$0.7\%p). 한편 사진을 448×448 화소로 줄이는 것만으로 RealWorldQA 정답률이 약 7.6\%p 떨어졌다 (61.05\%에서 53.46\%). VizWiz에서는 0.4\%p였다. 이 손실은 세 방식 모두에 생긴다. 화소 예산을 올리면 RealWorldQA 정답률은 올랐다 (448 대비 672에서 +4.1\%p, 896에서 +5.8\%p, 1344에서 +8.0\%p). VizWiz는 변하지 않았고 ($-$0.2\%p에서 +0.5\%p) 압축 손실도 해상도와 무관하게 6.2\%p 안팎이었다. 해상도를 올리면 시각 token이 늘어 전송 크기와 encoder 실행 시간도 는다. 그 에너지는 계산하지 않았다.
+
+두 요청에 대한 답은 다음과 같다. encoder의 weight를 8-bit로 줄이는 것은 정답률을 바꾸지 않는다. activation까지 8-bit로 줄이면 범위를 구한 사진이 100장일 때 최대 5.0\%p 떨어진다. 범위를 해당 과제의 사진 500장으로 구하거나 민감한 layer 한 종류만 16-bit로 두면 정답률이 유지된다. 서비스 정확도는 전송 크기에 따라 달라진다. 8-bit encoder와 59kB 설정을 함께 쓰면 RealWorldQA에서는 변화가 없고 ($-$0.1\%p) VizWiz에서는 5.4\%p 떨어진다. 유지 기준을 충족하려면 VizWiz에서는 473kB, TextVQA에서는 494kB로 보내야 한다. 7B의 RealWorldQA에서는 8-bit encoder와 118kB 설정을 함께 써도 변화가 없었다 (0.0\%p). 7B의 VizWiz에서는 같은 설정이 8.1\%p 떨어졌다.
+
+\section*{VI. 논 의}
+
+\subsection*{6.1 trade-off와 application에 따른 차이}
+
+Proposal 발표에서 추론 시점, 품질, 전력 공급원이 서로 trade-off인지와 application마다 중요도가 달라지는지를 살피라는 의견을 받았다.
+
+추론 시점과 품질은 사용 시간과 trade-off다. 전력 공급원은 이 trade-off를 완화한다. 추론 시점을 30초 주기에서 요청할 때로 바꾸면 분할 추론의 사용 시간이 2.73시간에서 32.5시간으로 늘지만 요청하지 않은 순간의 장면은 분석하지 못한다. 품질을 높이려고 큰 모델을 쓰면 계산을 클라우드로 옮겨야 한다. 사진을 보내지 않으려면 기기가 encoder를 실행하는 에너지 (3.6J)를 더 써야 한다. 전송 크기를 줄이면 에너지가 줄고 정답률이 떨어진다. 8-bit 설정에서 전송량을 118kB에서 30kB로 줄이면 요청당 기기 에너지는 약 0.3J 감소했지만 두 벤치마크의 정답률은 모두 약 5\%p 하락했다. 전력 공급원을 이기종 배터리로 바꾸면 같은 시점과 품질에서 분할 추론의 사용 시간이 28$\sim$36\% 늘어난다. 이득은 부하에 따라 다르다. 30초 주기에서 클라우드 방식은 9\% 늘고 온디바이스 방식은 4\% 준다.
+
+일상 기록에서는 전력이 중요하고 시각 보조에서는 품질이 중요하다. 30초마다 분석하는 일상 기록에서 사용 시간은 추론 위치에 따라 0.98시간에서 4.88시간까지 달라지고 분할 추론에 이기종 배터리를 쓰면 36\% 늘어난다. 하루 4.4회 쓰는 시각 보조에서는 방식 간 차이가 작다 (32.5$\sim$36.3시간). 그래서 품질을 우선해 큰 모델을 쓰고 압축을 덜 하는 편이 낫다. 같은 압축이 RealWorldQA에서는 손실을 내지 않고 VizWiz에서는 5\%p, TextVQA에서는 30\%p의 손실을 낸다. 그래서 압축 설정도 application에 맞춰야 한다.
+
+\subsection*{6.2 한계}
+
+정답률은 2B와 7B로 쟀다. 72B에서도 똑같이 변하는지는 확인하지 못했다. 7B는 LLM을 4-bit로 둔 결과이고 TextVQA에서는 재지 않았다. TextVQA의 기본 해상도 정답률은 500문항에서 77.3\%로 공개 점수 79.7\%보다 2.4\%p 낮았다. 8-bit encoder와 473kB 이상의 압축을 함께 쓴 경우는 재지 않았다. 비교한 조건이 많지만 다중 비교 보정은 하지 않았다. 8-bit encoder의 양자화 연산은 GPU에서 모사했다. 실제 NPU에서도 같은 정답률 변화가 나타나는지는 추가 평가가 필요하다. 기기의 전력은 개발 보드에서 잰 값이고 encoder의 실행 시간은 상한이다. 촬영 비용은 제품의 가장 짧은 기록 (5초) 기준이다. 사진 1장의 값은 공개되지 않았다. 배터리 결과는 MixMax의 cell 값을 전제로 한 simulation 결과다. DeepEye와의 비교에서는 칩과 대기 전력이 다르고 DeepEye의 사용 시간은 논문의 추정값이다. 4.2절의 공개 점수는 기본 해상도의 값이고 전력은 448×448 화소 기준이다. 클라우드의 답 생성 시간과 네트워크 지연은 계산하지 않았다.
+
+\section*{VII. 결 론}
+
+DeepEye는 여러 CNN을 웨어러블 안에서 실행해 사진을 기기 밖으로 내보내지 않고도 추론할 수 있음을 보였다. 본 보고서는 모델이 커진 지금의 조건에서 이 방식의 한계를 짚고 두 가지 방안을 제안했다. simulation에서 분할 추론의 요청당 기기 에너지 소비량은 11.0J로 온디바이스 방식 (32.0J)의 약 3분의 1이었다. 이기종 배터리는 작은 배터리에서 생기는 출력 부족을 줄여 분할 추론의 30초 주기 사용 시간을 36\% 늘린다. Qwen2-VL-2B와 7B 실험에서 encoder의 weight를 8-bit로 줄이는 것은 정답률을 바꾸지 않았다. activation까지 8-bit로 줄이면 양자화 범위를 구한 사진이 100장일 때 최대 5.0\%p 떨어졌다. 범위를 해당 과제의 사진 500장으로 구하거나 민감한 layer 한 종류만 16-bit로 두면 정답률이 유지됐다. 정답률 유지 기준을 충족하는 시각 특징의 가장 작은 크기도 벤치마크에 따라 30kB에서 494kB까지 달랐고 같은 크기의 사진을 보낼 때보다 정답률이 높은 경우가 없었다. 클라우드 방식과 비교하면 분할 추론은 원본 사진을 보내지 않는 대신 에너지를 더 쓰고 전송 크기를 줄이면 정답률이 떨어진다. 전송 크기는 application에 맞춰 정해야 한다.
+
+{\fontsize{8.5}{10.5}\selectfont\sloppy
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{mathur2017deepeye} A. Mathur et al., ``DeepEye: Resource Efficient Local Execution of Multiple Deep Vision Models using Wearable Commodity Hardware,'' ACM MobiSys, 2017.
+\bibitem{ha2014gabriel} K. Ha et al., ``Towards Wearable Cognitive Assistance,'' ACM MobiSys, 2014.
+\bibitem{wang2024qwen2vl} P. Wang et al., ``Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution,'' arXiv:2409.12191, 2024.
+\bibitem{kwak2023mixmax} J. Kwak et al., ``MixMax: Leveraging Heterogeneous Batteries to Alleviate Low Battery Experience for Mobile Users,'' ACM MobiSys, 2023.
+\bibitem{pybamm} PyBaMM (Python Battery Mathematical Modelling), \url{https://www.pybamm.org}
+\bibitem{specs} Looki L1 product specifications, 2026. Espressif ESP32-S3 datasheet. Nordic S140 SoftDevice Specification. EEMB LP104765 cell datasheet.
+\bibitem{liao2026edge} J. Liao et al., ``Seeing at the Edge: Energy Characterization of Vision-Language Model Inference on Edge Platforms,'' arXiv:2610.20136, 2026.
+\bibitem{gonzalez2026diary} R. E. Gonzalez Penuela et al., ``How Multimodal Large Language Models Support Access to Visual Information: A Diary Study With Blind and Low Vision People,'' ACM CHI, 2026.
+\bibitem{zhan2026seeing} J. Zhan et al., ``Seeing is Free, Speaking is Not: Uncovering the True Energy Bottleneck in Edge VLM Inference,'' ACM MM, 2026.
+\bibitem{li2026sage} Z. Li et al., ``SAGE: Efficient Protected Vision-Language Inference on Smart Glasses,'' arXiv:2610.14089, 2026.
+\bibitem{gudibande2024false} A. Gudibande et al., ``The False Promise of Imitating Proprietary Language Models,'' ICLR, 2024.
+\bibitem{stanton2021kd} S. Stanton et al., ``Does Knowledge Distillation Really Work?'' NeurIPS, 2021.
+\bibitem{xai2024realworldqa} xAI, ``RealWorldQA,'' 2024.
+\bibitem{gurari2018vizwiz} D. Gurari et al., ``VizWiz Grand Challenge: Answering Visual Questions from Blind People,'' IEEE/CVF CVPR, 2018.
+\bibitem{singh2019textvqa} A. Singh et al., ``Towards VQA Models That Can Read,'' IEEE/CVF CVPR, 2019.
+\end{thebibliography}
+}
+\end{document}

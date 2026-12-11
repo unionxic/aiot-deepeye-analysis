@@ -1,0 +1,220 @@
+% English version of the team report, IEEE conference template (pdfLaTeX).
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{url}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\newcommand{\pp}{\,pp}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{document}
+
+\title{An In-depth Analysis of DeepEye and Its Improvement with Split Inference and Heterogeneous Batteries}
+
+\author{\IEEEauthorblockN{Junhyeong Kim, Hyeonjun Kim, HyeonSik Yun}
+\IEEEauthorblockA{Department of Software and Computer Engineering, Ajou University\\
+Suwon, Republic of Korea\\
+\{wnsgud6774, ghfkdtkwk123, gustlrehfud\}@ajou.ac.kr}}
+
+\maketitle
+
+\begin{abstract}
+DeepEye (MobiSys 2017) ran five deep learning models inside a wearable camera by executing convolution layers while loading fully connected layers, with caching and compression, which made execution 1.74$\times$ faster. Today's vision-language models, however, are about a hundred times larger. DeepEye can use only models that fit on the device, operates only at a fixed period, and treats the battery only as a capacity. This report analyzes DeepEye in depth and proposes two measures: split inference, in which the device runs only the vision encoder when the user makes a request, and a heterogeneous battery that mixes cells with different properties. In a simulation with published values as inputs, split inference used 66\% less energy per request than the on-device method, and the heterogeneous battery extended its battery life at a 30\,s period by 36\%. In a follow-up experiment, quantizing the encoder weights to 8 bits did not change accuracy. Quantizing the activations as well lowered it by up to 5.0 percentage points (pp) unless the ranges were calibrated on 500 in-domain photos or one sensitive kind of layer was kept at 16 bits. The smallest size at which the visual features can be sent without loss ranged from 30\,kB to 494\,kB.
+\end{abstract}
+
+\section{Introduction}
+Wearable cameras record the wearer's view for lifelogging and visual assistance, and understanding the photos requires deep learning models. Wearable cameras before DeepEye either only stored photos or left the analysis to a server~\cite{mathur2017deepeye}, which sends private photos off the device and drains the battery through wireless transmission~\cite{ha2014gabriel}. DeepEye~\cite{mathur2017deepeye} answered with on-device execution. It runs five convolutional neural networks (CNNs) inside a 60\,g wearable built on a commodity system-on-chip (SoC), so photos never leave the device. It is an early study of where to run inference in the intelligent Internet of Things.
+
+The models have changed since then. Today's vision-language models are about a hundred times larger than DeepEye's CNNs, and applying DeepEye's approach to even the smallest of them yields less than half of DeepEye's battery life on the same battery (Section~\ref{sec:life}). This raises a question: \emph{how should a small wearable use models that no longer fit on it, that is, where should inference run, when, and with what battery?}
+
+In answer, we analyze DeepEye and propose two measures. \emph{Split inference} keeps the device in standby, captures only when the user makes a request, runs only the vision encoder on the device, and leaves the answer to a large model in the cloud. The original photo is not sent. A \emph{heterogeneous battery} mixes cells with different properties so that a small battery can supply the power that an encoder run needs. We make the following contributions.
+\begin{itemize}
+\item An in-depth analysis of DeepEye and three limitations that appear with today's models (Sections~\ref{sec:deepeye} and~\ref{sec:motivation}).
+\item On-demand split inference, which uses 66\% less energy per request than the on-device method (Section~\ref{sec:exp}).
+\item A heterogeneous battery that extends the battery life of split inference at a 30\,s period by 36\% (Section~\ref{sec:hetero}).
+\item A measurement of the accuracy change, requested at the final presentation: 8-bit encoder weights keep accuracy, 8-bit activations need careful calibration, and the size that can be sent without loss depends on the benchmark (Section~\ref{sec:acc}).
+\end{itemize}
+
+\section{Background: DeepEye}\label{sec:deepeye}
+\subsection{Position among Wearable Cameras}
+Table~\ref{tab:compare} reproduces the comparison in the DeepEye paper~\cite{mathur2017deepeye}. Devices such as SenseCam and Narrative Clip have long battery life but perform no inference. Gabriel~\cite{ha2014gabriel} continuously sends video over Wi-Fi to a nearby server and lasts about 1\,h. DeepEye performs inference without a server. It runs several large models together on a wearable, and does so with a commodity SoC (Snapdragon 410) and software rather than a dedicated accelerator.
+
+\begin{table}[!b]
+\caption{Comparison of wearable cameras~\cite{mathur2017deepeye}}\label{tab:compare}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|L{0.24\linewidth}|C{0.12\linewidth}|C{0.18\linewidth}|C{0.12\linewidth}|C{0.15\linewidth}|}
+\hline
+\centering\arraybackslash\textbf{Device} & \textbf{Weight} & \textbf{Battery life} & \textbf{Server} & \textbf{Inference} \\ \hline
+DeepEye & 60\,g & 16\,h & no & yes \\ \hline
+Gabriel & 42\,g & 1\,h & yes & yes \\ \hline
+SenseCam & 93.5\,g & 24\,h & no & no \\ \hline
+Autographer & 59\,g & 24\,h & no & no \\ \hline
+Narrative Clip & 19\,g & 30\,h & no & no \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Key Techniques}
+A CNN consists of convolution layers and fully connected (FC) layers. Convolution layers dominate the computation, while the weights of the FC layers account for most of the memory. DeepEye showed by measurement that, on a wearable with slow storage and memory, the time to load the FC-layer weights is the bottleneck. This time was 1.31$\times$ to 2.15$\times$ the combined time of loading and executing the convolution layers. DeepEye was evaluated in two scenarios, lifelogging and visual assistance. The five models of the lifelogging scenario total 1489\,MB. About 570\,MB of memory is available, so they cannot be loaded together. Models must therefore be loaded one at a time, and each load costs time.
+
+DeepEye uses four techniques. First, while convolution layers execute, the weights of FC layers are loaded in advance (interleaving). Second, the largest FC layers are kept in spare memory (caching). Third, the FC layers are reduced with singular value decomposition (compression). Fourth, inference is skipped for photos similar to recent ones~(hashing).
+
+\subsection{Results and Strengths}
+In the lifelogging scenario, execution time fell from 17.57\,s to 10.10\,s (1.74$\times$). Interleaving alone gives 1.29$\times$, adding caching gives 1.57$\times$, and adding 20\% compression gives 1.74$\times$. Energy per inference fell by about 30\%. The battery life estimated for a 2400\,mAh battery is 16.85\,h at a 30\,s period and 33\,h at a 60\,s period. In the visual assistance scenario, execution time fell from 15.51\,s to 8.23\,s (1.88$\times$).
+
+\textbf{Strengths.} Interleaving and caching do not change accuracy, DeepEye runs on a commodity SoC and is thus easy to port, and photos do not leave the device.
+
+\textbf{Limitations shown in the paper.} The system was not deployed to real users, and measurements were made on a development board. The battery life is calculated, not measured by discharging a battery. The models were not retrained on wearable photos, so accuracy was \mbox{16--34\%} lower.
+
+\section{Motivation: Limitations with Today's Models}\label{sec:motivation}
+From today's perspective, we see three further limitations.
+
+\textbf{Only models that fit on the device.} The models of the time were classification CNNs, and the five totaled about 1.5\,GB. The models used for visual assistance today are large transformer-based models that generate answers as sentences. The largest model used in this report, Qwen2-VL-72B, is about 145\,GB (at 16-bit precision, computed from the parameter count in~\cite{wang2024qwen2vl}).
+
+\textbf{Fixed-period operation.} DeepEye captures and analyzes at a fixed period. It spends energy regardless of when the user wants an answer.
+
+\textbf{Battery treated only as a capacity.} DeepEye does not check whether the battery can supply the power needed at the moment a model runs. This is not a problem at 2400\,mAh, but a 375\,mAh single cell lacks power output and stops with 20\% of its energy left (Section~\ref{sec:hetero}).
+
+\textbf{Lessons.} The first two limitations call for moving the large model off the device and running only on request, and the third for a battery that can supply short bursts of power.
+
+\section{Design}\label{sec:design}
+\begin{figure}[!b]
+\centering
+\includegraphics[width=0.69\linewidth]{figs/fig_system}
+\caption{Configurations of the three methods compared.}\label{fig:system}
+\end{figure}
+\subsection{On-Demand Split Inference}
+Split inference addresses the first and second limitations. The device normally stays in standby and captures only when the user makes a request. The device runs only the front part of the model, the vision encoder, to extract visual features from the photo. The visual features are sent over Bluetooth Low Energy (LE) to a smartphone, which forwards them to the cloud. A large model in the cloud produces the answer. The original photo never leaves the device.
+
+We use Qwen2-VL~\cite{wang2024qwen2vl}. This model uses an encoder of the same structure (675M parameters) regardless of the model size (2B, 7B, or 72B parameters). The sizes differ in the language model (LLM) that follows the encoder. The load on the device therefore stays the same even as the cloud model grows.
+
+\subsection{Heterogeneous Battery}
+The heterogeneous battery addresses the third limitation. MixMax~\cite{kwak2023mixmax} mixed cells with different properties to reduce the time smartphone users spend at low battery. We apply the method to a wearable. In the same volume as the single cell, we mix a high-power lithium titanate (LTO) cell, an ordinary lithium cobalt oxide (LCO) cell, and a high-capacity lithium-sulfur (Li-S) cell at a volume ratio of 0.0998\,:\,0.6962\,:\,0.204. The cell characteristics and the ratio are taken from MixMax.
+
+We set the discharge rule to fit the load of the wearable. LCO and Li-S carry the normal load, and LTO supplies only the power that the two cannot.
+
+\section{Evaluation}\label{sec:exp}
+\subsection{Methodology}
+\textbf{Simulator and inputs.} We computed battery behavior with the equivalent-circuit model of PyBaMM~\cite{pybamm}, an open-source simulator. All inputs are published values or values computed from them (Table~\ref{tab:inputs}). All energy figures exclude standby power. The visual features are assumed to be compressed to 67.9\,kB.
+
+\textbf{Device.} The device is a clip-on wearable camera, like DeepEye, with the specifications of a commercial product~\cite{specs}. The power drawn when a model runs on the device comes from a study that measured Qwen2-VL-2B on a neural processing unit (NPU) board~\cite{liao2026edge}.
+
+\textbf{Methods compared.} We compare split inference with two other methods (Fig.~\ref{fig:system}). The cloud method sends the photo and performs all computation in the cloud. The on-device method runs the entire smallest model, 2B (the encoder and a 1.5B LLM), on the device.
+
+\textbf{Workloads and metric.} The request frequency is 4.4 per day. This is the value for the most frequent participant in a two-week diary study of 20 blind and low-vision people using a visual assistance app~\cite{gonzalez2026diary}. To compare with DeepEye, we also simulate a 30\,s period. Battery life is the time until a request cannot be served or standby power cannot be supplied.
+
+\begin{table}[!t]
+\caption{Inputs of the simulation}\label{tab:inputs}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|L{0.38\linewidth}|C{0.29\linewidth}|C{0.2\linewidth}|}
+\hline
+\centering\arraybackslash\textbf{Item} & \textbf{Value} & \textbf{Source} \\ \hline
+Battery & 375\,mAh (1.43\,Wh) & \cite{specs} \\ \hline
+Standby, capture power & 39\,mW, 0.97\,W & calc.\ from \cite{specs} \\ \hline
+One capture & 7.7\,s, 7.2\,J & \cite{specs} \\ \hline
+Extra power when a model runs & 2.54\,W & \cite{liao2026edge} \\ \hline
+Encoder run time & 1.41\,s (upper bound) & calc.\ from \cite{liao2026edge} \\ \hline
+Full 2B run time & 9.79\,s & \cite{liao2026edge} \\ \hline
+Size of visual features, photo & 67.9\,kB, 60.2\,kB & calc.\ from \cite{zhan2026seeing}, \cite{li2026sage} \\ \hline
+Bluetooth LE & 1327.5\,kb/s, 0.58\,W & \cite{specs} \\ \hline
+Max.\ current of the single cell & 2C (0.75\,A) & \cite{specs} \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Time and Energy per Request}\label{sec:request}
+Split inference uses about one third of the energy of the on-device method (Fig.~\ref{fig:request}). Capture is the same for the three methods (7.7\,s, 7.2\,J). Split inference runs the encoder for at most 1.4\,s and sends the features for 0.4\,s, the cloud method sends the photo for 0.4\,s, and the on-device method computes for 9.8\,s. The energy per request is 11.0\,J for split inference, 7.4\,J for the cloud method, and 32.0\,J for the on-device method.
+
+\textbf{Answer quality.} Quality rises with model size. Split inference and the cloud method produce the answer with the 72B model. In the published scores of Qwen2-VL~\cite{wang2024qwen2vl}, 72B is higher than 2B by 14.9 points on RealWorldQA (77.8 vs.\ 62.9), 23.0 on EgoSchema, 23.4 on MMMU, and 6.4 on DocVQA. It has been reported that a gap remains even when a small model is trained to imitate the answers of a large model~\cite{gudibande2024false,stanton2021kd}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.69\linewidth]{figs/fig_request}
+\caption{Device time and energy for one request.}\label{fig:request}
+\end{figure}
+\subsection{Battery Life}\label{sec:life}
+At a 30\,s period, battery life depends on where inference runs (Fig.~\ref{fig:life}). It is 0.98\,h for the on-device method, 2.73\,h for split inference, and 4.88\,h for the cloud method. At 4.4 requests per day, standby power accounts for most of the consumption, so the three methods are similar at 32.5--36.3\,h. The cloud method lasts longest because, unlike Gabriel, it sends one photo per request instead of streaming video.
+
+\textbf{Comparison with DeepEye.} We repeated the simulation, changing only the battery capacity to DeepEye's 2400\,mAh. At a 30\,s period the on-device method lasts 8.2\,h, less than half of DeepEye's 16.85\,h. By contrast, split inference lasts 22.4\,h, longer than~DeepEye.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.69\linewidth]{figs/fig_life}
+\caption{Battery life by method (single cell).}\label{fig:life}
+\end{figure}
+\subsection{Effect of the Heterogeneous Battery}\label{sec:hetero}
+With split inference at a 30\,s period, the heterogeneous battery extends battery life by 36\%, from 2.73\,h to 3.72\,h. At 4.4 requests per day, it extends battery life by 28\%, from 32.5\,h to 41.5\,h.
+
+\textbf{Why the single cell stops early.} The cause is insufficient power output: while the encoder runs the device draws about 2.6\,W, and the single cell is limited to 0.75\,A. When the cell is full, the open-circuit voltage is 4.10\,V, and 0.67\,A is enough even with the voltage drop under load. When 20\% of the energy remains, the open-circuit voltage falls to 3.73\,V and the required current reaches the 0.75\,A limit. The single cell therefore stops with 20\% of its energy left. In the heterogeneous battery, LTO supplies the missing power, so the remaining energy is used~up.
+
+\textbf{When the effect appears.} At 2400\,mAh the same load is relatively small, and the single cell also uses up its energy. The gain of the heterogeneous battery is then 15\%, the share that comes from the added capacity.
+
+\section{Accuracy Change}\label{sec:acc}
+At the final presentation, we were asked to report whether the model loses accuracy when the encoder runs on the device, and how much the service accuracy changes. We had assumed no change because the same model is used; this section measures it.
+
+\subsection{Methodology}
+\textbf{Where accuracy can change.} There are two places. First, an NPU typically runs a model with 8-bit integer quantization. Second, the power calculation in Section~\ref{sec:exp} assumed that the visual features, about 2.4\,MB, are reduced to 67.9\,kB before they are sent.
+
+\textbf{Model and benchmarks.} We ran Qwen2-VL-2B on a GPU and measured accuracy under each condition. The benchmarks are RealWorldQA~\cite{xai2024realworldqa} (765 questions), VizWiz~\cite{gurari2018vizwiz} (2000 questions), and TextVQA~\cite{singh2019textvqa} (2000 questions). VizWiz consists of photos and questions from blind people, which is close to our scenario. TextVQA requires reading text in the photo. As in the power calculation, photos were reduced to a total of at most 448$\times$448 pixels (231 visual tokens on average). The baseline is the case without quantization or compression. Its accuracy is 53.5\% on RealWorldQA, 66.2\% on VizWiz, and 69.0\% on TextVQA. We also measured 7B on RealWorldQA and VizWiz (baselines 61.2\% and 68.8\%), with its LLM at 4 bits to fit the GPU memory. To check the procedure, we also measured at native resolution: RealWorldQA accuracy is 61.0\%, 1.9\pp\ below the published 62.9\%.
+
+\textbf{Criterion.} All comparisons were made on the same questions, and we computed the 95\% confidence interval of the difference. We say there is no loss when this interval includes 0 and accuracy is lower by no more than 1.5\pp.
+
+\textbf{Split point and compression.} The encoder and the normalization that follows it were placed on the device and the rest in the cloud. With the split at this point, the visual features have a width of 5120 per token, regardless of the model size. Compression reduces the width with principal component analysis (PCA) and quantizes the result to integers, in the same family of methods as SAGE~\cite{li2026sage}. PCA was fitted on 500 photos that do not overlap with the benchmarks. The 8-bit encoder was emulated on the GPU by rounding weights and activations to an 8-bit grid. The activation ranges were first taken from 100 COCO photos.
+
+\subsection{Encoder Quantization}
+Quantizing the encoder weights to 8 bits caused no loss in any of the five cases ($-$0.4 to $+$0.4\pp), while the effect of 8-bit activations depended on how their ranges were set (Fig.~\ref{fig:encoder}). Taking the range from the whole tensor at each run lowered accuracy by 11.9\pp\ on RealWorldQA. This loss came from one kind of layer (the input of the second MLP layer); with all activations at 16 bits (W8A16) the change was $-$0.4\pp. With ranges computed in advance per channel, the change was within 1\pp\ on RealWorldQA and VizWiz ($-$0.9\pp, $-$0.2\pp). The same setting, however, lost 5.0\pp\ on TextVQA and 2.3\pp\ on VizWiz with 7B (both confidence intervals exclude 0), while 7B on RealWorldQA changed by $-$0.8\pp. The cause was the calibration set. With 500 COCO photos the two losses shrank to 1.5\pp\ and 1.4\pp. With 500 training photos of the same benchmark both cases met the criterion ($+$0.3\pp, $-$0.6\pp), as they did with only the sensitive kind of layer at 16 bits ($+$0.4\pp, $-$0.3\pp).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.69\linewidth]{figs/fig_encoder}
+\caption{Accuracy change due to encoder quantization with 2B (W, A: weight and activation bit widths; 100, 500: COCO photos used for the ranges; bars: 95\% confidence intervals).}\label{fig:encoder}
+\end{figure}
+\subsection{Transmission Compression}
+The smallest size that can be sent without loss depends on the benchmark: among the measured settings it was 30\,kB on RealWorldQA, 473\,kB on VizWiz, and 494\,kB on TextVQA. Fig.~\ref{fig:size} shows the results with the width reduced and 8-bit quantization. On RealWorldQA there was no loss down to 118\,kB. At 59\,kB (width 256, 8-bit) accuracy was 2.1\pp\ lower, but the confidence interval includes 0. With a wider feature at fewer bits (width 512, 2 bits) there was no loss even at 30\,kB ($-$0.9\pp, not plotted). On VizWiz, by contrast, accuracy fell by 4.8\pp\ at 118\,kB and by 1.6\pp\ at 237\,kB. The loss disappeared at 473\,kB ($-$0.3\pp). Applying the 8-bit encoder together with the 59\,kB setting (width 1024, 2 bits), the tested size closest to the assumed 67.9\,kB, changed accuracy by $-$0.1\pp\ on RealWorldQA and $-$5.4\pp\ on VizWiz. TextVQA was the most sensitive: 494\,kB showed no loss ($-$0.6\pp), but 124\,kB lost 30.4\pp\ (not plotted). 7B followed 2B: no loss at 118\,kB and 59\,kB on RealWorldQA, and only at 473\,kB on VizWiz.
+
+\textbf{Cause of the loss.} The loss comes from the reduced width, not from the photos on which PCA was fitted. Refitting PCA on VizWiz photos did not remove it ($-$3.3\pp\ at 118\,kB), and quantization to 8 bits alone, without reducing the width (1.2\,MB), caused no loss on VizWiz ($-$0.1\pp).
+
+\textbf{Cost of a larger size.} A fourfold increase, from 118\,kB to 473\,kB, raises the energy per request only from 11.2\,J to 12.4\,J, still 61\% below the on-device method. The transmission time rises from 0.7\,s to 2.9\,s and battery life at a 30\,s period falls from 2.70\,h to 2.45\,h. At 4.4 requests per day, battery life is the same regardless of the size.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.69\linewidth]{figs/fig_size}
+\caption{Accuracy change and battery life versus the size of the visual features (error bars: 95\% confidence intervals).}\label{fig:size}
+\end{figure}
+\subsection{Comparison with the Cloud Method}
+At the same size, the visual features never gave higher accuracy than the JPEG that the cloud method sends. A JPEG capped at 60.2\,kB showed no loss against the baseline on either benchmark ($+$2.5\pp, $+$0.7\pp; the confidence intervals include 0). JPEG was higher in all 11 settings on RealWorldQA and by 5--10\pp\ on VizWiz, and on TextVQA even a 30\,kB JPEG showed no loss ($-$0.3\pp). The 473\,kB features that show no loss on VizWiz were still not higher than the 49\,kB JPEG ($-$1.0\pp). The cloud method also uses less energy (7.4\,J vs.\ 11.0\,J at the 67.9\,kB assumed in Section~\ref{sec:exp}). The advantage of split inference over the cloud method is therefore that the original photo is not sent. In return, it uses about 3.6\,J more per request (5.0\,J to send without loss on VizWiz).
+
+\textbf{On-device method and resolution.} We also measured the on-device method under on-device conditions (4-bit language model, 8-bit encoder). Accuracy on RealWorldQA was 52.8\%, almost the same ($-$0.7\pp). Meanwhile, reducing photos to 448$\times$448 pixels alone lowered RealWorldQA accuracy by about 7.6\pp. On VizWiz the drop was 0.4\pp. This loss applies to all three methods. Raising the budget to 1344$\times$1344 raised RealWorldQA accuracy by 8.0\pp\ but changed neither VizWiz accuracy nor its compression loss.
+
+\textbf{Summary.} For the first request, 8-bit encoder weights do not change accuracy. 8-bit activations lower it by up to 5.0\pp\ with ranges from 100 photos and keep it with ranges from 500 in-domain photos or with that kind of layer at 16 bits. For the second, the service accuracy depends on the transmission size: with the 8-bit encoder and the 59\,kB setting it is unchanged on RealWorldQA and 5.4\pp\ lower on VizWiz, and removing the compression loss takes 473\,kB on VizWiz and 494\,kB on TextVQA.
+
+\section{Discussion}\label{sec:disc}
+\textbf{Trade-offs.} At the proposal presentation, we were asked to examine whether inference timing, quality, and power source are in a trade-off and whether their importance varies by application. Inference timing and quality trade off against battery life, and the power source relaxes this trade-off. Changing the inference timing from every 30\,s to on request extends the battery life of split inference from 2.73\,h to 32.5\,h, but scenes at moments without a request are not analyzed. A large model for higher quality requires the cloud. Not sending the photo requires the device to spend extra energy (3.6\,J) on running the encoder. Reducing the transmission size loses more than it gains: shrinking from 118\,kB to 30\,kB at 8 bits saves 0.3\,J per request but lowers accuracy by about 5\pp\ on both benchmarks (Fig.~\ref{fig:size}). Switching the power source to the heterogeneous battery extends the battery life of split inference by 28--36\% at the same timing and~quality. The gain depends on the load: at a 30\,s period it is 9\% for the cloud method and $-$4\% for the on-device method.
+
+\textbf{Application dependence.} Power matters in lifelogging, and quality matters in visual assistance. In lifelogging with analysis every 30\,s, battery life ranges from 0.98\,h to 4.88\,h depending on where inference runs. In visual assistance used 4.4 times per day, the methods differ little (32.5--36.3\,h), so it is better to prioritize quality: use a large model and compress less. The same compression causes no loss on RealWorldQA, a 5\pp\ loss on VizWiz, and a 30\pp\ loss on TextVQA, so the compression setting must also fit the application.
+
+\textbf{Limitations.} Accuracy was measured with 2B and 7B, not with 72B, and 7B was run with a 4-bit LLM and not on TextVQA. Native-resolution TextVQA accuracy on 500 questions was 77.3\% (published: 79.7\%). The 8-bit encoder was emulated on a GPU, not run on an NPU, and was not combined with compression at 473\,kB or above. No multiple-comparison correction was applied. The device power is from a development board, and the encoder time is an upper bound. The capture cost is that of the product's shortest recording (5\,s), as no single-photo value is published. The battery results are simulations that assume the cell values of MixMax. In the comparison with DeepEye, the chips and standby powers differ. The published scores in Section~\ref{sec:request} are at native resolution, while the power figures are for 448$\times$448 pixels. Cloud generation time and network delay were not~computed.
+
+\section{Conclusion}\label{sec:concl}
+We analyzed DeepEye and identified three limitations that appear now that models are larger. Split inference obtains the answer of a large model with about one third of the energy of the on-device method, and the heterogeneous battery extends its battery life at a 30\,s period by 36\%. Quantizing the encoder weights to 8 bits does not change accuracy, 8-bit activations keep it only with ranges calibrated on enough in-domain photos, and the size that can be sent without loss depends on the benchmark, so the transmission size should be chosen to fit the application. Compared with the cloud method, split inference does not send the original photo, at the cost of more energy and, when the transmission size is reduced, lower accuracy.
+
+\begin{thebibliography}{99}
+\bibitem{mathur2017deepeye} A. Mathur \emph{et al.}, ``DeepEye: Resource efficient local execution of multiple deep vision models using wearable commodity hardware,'' in \emph{Proc. ACM MobiSys}, 2017.
+\bibitem{ha2014gabriel} K. Ha \emph{et al.}, ``Towards wearable cognitive assistance,'' in \emph{Proc. ACM MobiSys}, 2014.
+\bibitem{wang2024qwen2vl} P. Wang \emph{et al.}, ``Qwen2-VL: Enhancing vision-language model's perception of the world at any resolution,'' arXiv:2409.12191, 2024.
+\bibitem{kwak2023mixmax} J. Kwak \emph{et al.}, ``MixMax: Leveraging heterogeneous batteries to alleviate low battery experience for mobile users,'' in \emph{Proc. ACM MobiSys}, 2023.
+\bibitem{pybamm} PyBaMM (Python Battery Mathematical Modelling). [Online]. Available: \url{https://www.pybamm.org}
+\bibitem{specs} Looki L1 product specifications, 2026; Espressif ESP32-S3 datasheet; Nordic S140 SoftDevice Specification; EEMB LP104765 cell datasheet.
+\bibitem{liao2026edge} J. Liao \emph{et al.}, ``Seeing at the edge: Energy characterization of vision-language model inference on edge platforms,'' arXiv:2610.20136, 2026.
+\bibitem{gonzalez2026diary} R. E. Gonzalez Penuela \emph{et al.}, ``How multimodal large language models support access to visual information: A diary study with blind and low vision people,'' in \emph{Proc. ACM CHI}, 2026.
+\bibitem{zhan2026seeing} J. Zhan \emph{et al.}, ``Seeing is free, speaking is not: Uncovering the true energy bottleneck in edge VLM inference,'' in \emph{Proc. ACM MM}, 2026.
+\bibitem{li2026sage} Z. Li \emph{et al.}, ``SAGE: Efficient protected vision-language inference on smart glasses,'' arXiv:2610.14089, 2026.
+\bibitem{gudibande2024false} A. Gudibande \emph{et al.}, ``The false promise of imitating proprietary language models,'' in \emph{Proc. ICLR}, 2024.
+\bibitem{stanton2021kd} S. Stanton \emph{et al.}, ``Does knowledge distillation really work?'' in \emph{Proc. NeurIPS}, 2021.
+\bibitem{xai2024realworldqa} xAI, ``RealWorldQA,'' 2024.
+\bibitem{gurari2018vizwiz} D. Gurari \emph{et al.}, ``VizWiz grand challenge: Answering visual questions from blind people,'' in \emph{Proc. IEEE/CVF CVPR}, 2018.
+\bibitem{singh2019textvqa} A. Singh \emph{et al.}, ``Towards VQA models that can read,'' in \emph{Proc. IEEE/CVF CVPR}, 2019.
+\end{thebibliography}
+
+\end{document}
