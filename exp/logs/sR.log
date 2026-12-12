@@ -1,0 +1,7 @@
+bench vizwiz n=2000 of 4319 llm4=True out=/home/unionxic/AIoT/out/Qwen2-VL-2B-Instruct/vizwiz
+DONE llm4+encw+a8ch acc=0.6530 n=2000 ntok_mean=231.2 bytes_mean=2367160 537s
+bench rwqa n=765 of 765 llm4=False out=/home/unionxic/AIoT/out/Qwen2-VL-2B-Instruct
+DONE encw+amix_fc2+pca2048 acc=0.5346 n=765 ntok_mean=231.0 bytes_mean=473032 152s
+bench rwqa n=765 of 765 llm4=True out=/home/unionxic/AIoT/out/Qwen2-VL-7B-Instruct
+DONE encw+amix_fc2+pca2048 acc=0.6105 n=765 ntok_mean=231.0 bytes_mean=473032 263s
+STEP_R_DONE

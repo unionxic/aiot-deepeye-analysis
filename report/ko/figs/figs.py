@@ -22,7 +22,10 @@ EN = {
     "분할 추론": "Split", "클라우드\n방식": "Cloud", "온디바이스\n방식": "On-device", "분할 추론\n(제안)": "Split\n(proposed)",
     "클라우드 방식": "Cloud", "온디바이스 방식": "On-device",
     "웨어러블": "Wearable", "기기 밖으로 나가는 것": "Leaves the device", "클라우드": "Cloud",
-    "촬영": "capture", "시각 특징 68kB": "visual features 68 kB", "사진 60kB": "photo 60 kB", "없음": "nothing",
+    "촬영": "capture", "시각 특징 68~494kB": "visual features 68-494 kB",
+    "분할\n68kB": "Split\n68 kB", "분할\n494kB": "Split\n494 kB", "클라우드": "Cloud", "온디바이스": "On-device",
+    "분할 추론 68kB (처음 가정)": "Split, 68 kB (first assumed)", "분할 추론 494kB": "Split, 494 kB",
+    "단일": "Single", "이기종": "Hetero.", "사진 60kB": "photo 60 kB", "없음": "nothing",
     "전송은 Bluetooth LE로 스마트폰을 거친다": "Sent over Bluetooth LE via the smartphone",
     "시간 (초)": "Time (s)", "(a) 촬영 후 기기 동작 시간": "(a) Device time after capture", "에너지 (J)": "Energy (J)",
     "모델\n실행": "model\nrun", "(b) 요청당 기기 에너지": "(b) Device energy per request",
@@ -42,6 +45,7 @@ def T(s):
 
 
 RED, BLUE, GREEN, DARK, GRAY = "#FF3333", "#3333FF", "#339933", "#333333", "#B5B5B5"
+LBLUE = "#A9A9FF"          # split inference at the size first assumed (67.9 kB); solid blue is 494 kB
 W = 3.3
 SETUPS = [T("분할 추론"), T("클라우드\n방식"), T("온디바이스\n방식")]
 SCOL = [BLUE, GREEN, RED]
@@ -99,7 +103,7 @@ def fig_system():
         ax.text(0.8, y, t, ha="left", va="center", fontsize=6.8, color="#111111", linespacing=1.25)
     # split
     box(17, 25, ys[0], BLUE, T("촬영"), hatch=True); box(27, 52, ys[0], BLUE, "encoder 675M")
-    arrow(54, 78, ys[0], T("시각 특징 68kB")); box(79.5, 99.5, ys[0], BLUE, "LLM 72B")
+    arrow(54, 78, ys[0], T("시각 특징 68~494kB")); box(79.5, 99.5, ys[0], BLUE, "LLM 72B")
     # cloud
     box(17, 25, ys[1], GREEN, T("촬영"), hatch=True)
     arrow(27, 78, ys[1], T("사진 60kB"), tx=66.5); box(79.5, 99.5, ys[1], GREEN, "encoder +\nLLM 72B")
@@ -113,63 +117,72 @@ def fig_system():
 # ---------------------------------------------------------------- Fig. 2: one request
 def fig_request():
     fig, (a, b) = plt.subplots(1, 2, figsize=(W, 1.46))
-    x = [0, 1, 2]
-    t = [1.8, 0.4, 8.4]
-    a.bar(x, t, width=0.6, color=SCOL); a.set_ylim(0, 10.0); a.set_ylabel(T("시간 (초)"))
-    a.set_xticks(x); a.set_xticklabels(SETUPS, fontsize=6.2); clean(a); labels(a, x, t)
+    x = [0, 1, 2, 3]
+    names = [T("분할\n68kB"), T("분할\n494kB"), T("클라우드") + "\n", "\n" + T("온디바이스")]   # staggered: the two do not fit side by side
+    col = [LBLUE, BLUE, GREEN, RED]
+    t = [1.8, 4.4, 0.4, 8.4]
+    a.bar(x, t, width=0.62, color=col); a.set_ylim(0, 10.0); a.set_ylabel(T("시간 (초)"))
+    a.set_xticks(x); a.set_xticklabels(names, fontsize=5.6); clean(a); labels(a, x, t)
     sub(a, T("(a) 촬영 후 기기 동작 시간"), y=-0.33)
-    cap, add_ = 7.19, [3.81, 0.21, 21.27]
-    b.bar(x, [cap] * 3, width=0.6, color=GRAY, label=T("촬영"))
-    b.bar(x, add_, width=0.6, bottom=[cap] * 3, color=SCOL)
-    b.set_ylim(0, 33.5); b.set_ylabel(T("에너지 (J)")); b.set_xticks(x); b.set_xticklabels(SETUPS, fontsize=6.2); clean(b)
+    cap, add_ = 7.19, [3.81, 5.29, 0.21, 21.27]
+    b.bar(x, [cap] * 4, width=0.62, color=GRAY, label=T("촬영"))
+    b.bar(x, add_, width=0.62, bottom=[cap] * 4, color=col)
+    b.set_ylim(0, 33.5); b.set_ylabel(T("에너지 (J)")); b.set_xticks(x); b.set_xticklabels(names, fontsize=5.6); clean(b)
     labels(b, x, [cap + v for v in add_], fmt="{:.1f}")
     b.text(0, cap / 2, T("촬영"), ha="center", va="center", fontsize=6, color="#111111")
-    b.text(2, cap + add_[2] / 2, T("모델\n실행"), ha="center", va="center", fontsize=6, color="white", linespacing=1.15)
+    b.text(3, cap + add_[3] / 2, T("모델\n실행"), ha="center", va="center", fontsize=6, color="white", linespacing=1.15)
     sub(b, T("(b) 요청당 기기 에너지"), y=-0.33)
-    fig.subplots_adjust(left=0.115, right=0.965, top=0.97, bottom=0.31, wspace=0.42)
+    fig.subplots_adjust(left=0.115, right=0.985, top=0.97, bottom=0.31, wspace=0.4)
     save(fig, "fig_request.pdf")
 
 
 # ---------------------------------------------------------------- Fig. 3: battery life of the three setups
 def fig_life():
     from matplotlib.patches import Patch
-    fig, axs = plt.subplots(1, 3, figsize=(W, 1.56), gridspec_kw={"width_ratios": [3, 3, 4]})
-    data = [([2.73, 4.88, 1.11], SCOL, 6.0, T("(a) 30초 주기\n375mAh")),
-            ([32.5, 36.3, 32.5], SCOL, 44, T("(b) 하루 4.4회\n375mAh")),
-            ([22.4, 31.9, 9.2, 16.85], SCOL + [DARK], 39, T("(c) 30초 주기\n2400mAh"))]
-    for ax, (v, col, top, cap) in zip(axs, data):
+    fig, axs = plt.subplots(1, 3, figsize=(W, 1.6), gridspec_kw={"width_ratios": [4, 4, 5]})
+    col = [LBLUE, BLUE, GREEN, RED]
+    data = [([2.73, 2.44, 4.88, 1.11], col, 6.0, T("(a) 30초 주기\n375mAh")),
+            ([32.5, 32.5, 36.3, 32.5], col, 44, T("(b) 하루 4.4회\n375mAh")),
+            ([22.4, 19.9, 31.9, 9.2, 16.85], col + [DARK], 39, T("(c) 30초 주기\n2400mAh"))]
+    for ax, (v, c, top, cap) in zip(axs, data):
         x = list(range(len(v)))
-        ax.bar(x, v, width=0.66, color=col); ax.set_ylim(0, top); clean(ax)
+        ax.bar(x, v, width=0.72, color=c); ax.set_ylim(0, top); clean(ax)
         ax.set_xticks([]); ax.set_xlim(-0.6, len(v) - 0.4)
-        labels(ax, x, v, size=5.8)
+        labels(ax, x, v, size=5.2)
         sub(ax, cap, y=-0.07)
     axs[0].set_ylabel(T("사용 시간 (시간)"))
-    fig.legend(handles=[Patch(color=BLUE, label=T("분할 추론")), Patch(color=GREEN, label=T("클라우드 방식")),
-                        Patch(color=RED, label=T("온디바이스 방식")), Patch(color=DARK, label="DeepEye [1]")],
-               loc="upper center", ncol=4, fontsize=6, frameon=False, handlelength=1.0, columnspacing=0.9,
-               handletextpad=0.4, bbox_to_anchor=(0.53, 1.01))
-    fig.subplots_adjust(left=0.105, right=0.995, top=0.86, bottom=0.2, wspace=0.42)
+    fig.legend(handles=[Patch(color=LBLUE, label=T("분할 추론 68kB (처음 가정)")), Patch(color=BLUE, label=T("분할 추론 494kB")),
+                        Patch(color=GREEN, label=T("클라우드 방식")), Patch(color=RED, label=T("온디바이스 방식")),
+                        Patch(color=DARK, label="DeepEye [1]")],
+               loc="upper center", ncol=3, fontsize=5.8, frameon=False, handlelength=1.0, columnspacing=0.9,
+               handletextpad=0.4, bbox_to_anchor=(0.53, 1.02), labelspacing=0.25)
+    fig.subplots_adjust(left=0.105, right=0.995, top=0.8, bottom=0.19, wspace=0.42)
     save(fig, "fig_life.pdf")
 
 
 # ---------------------------------------------------------------- Fig. 4: heterogeneous battery
 def fig_battery():
-    fig, axs = plt.subplots(1, 2, figsize=(W, 1.42))
-    for ax, v, top, cap, gain in ((axs[0], [2.73, 3.72], 4.6, T("(a) 30초 주기"), "+36%"),
-                                  (axs[1], [32.5, 41.5], 51, T("(b) 하루 4.4회"), "+28%")):
-        ax.bar([0, 1], v, width=0.55, color=[DARK, BLUE]); ax.set_ylim(0, top); clean(ax)
-        ax.set_xlim(-0.6, 1.6); ax.set_xticks([0, 1]); ax.set_xticklabels([T("단일 cell"), T("이기종 배터리")], fontsize=6.3)
-        labels(ax, [0, 1], v)
-        ax.text(1, v[1] + top * 0.115, gain, ha="center", va="bottom", fontsize=7, color=BLUE)
-        sub(ax, cap, y=-0.25)
+    fig, axs = plt.subplots(1, 2, figsize=(W, 1.5))
+    for ax, v, top, cap, gain, fmt in ((axs[0], [2.73, 3.72, 2.44, 3.30], 4.7, T("(a) 30초 주기"), ("+36%", "+35%"), "{:.2f}"),
+                                       (axs[1], [32.5, 41.5, 32.5, 41.4], 52, T("(b) 하루 4.4회"), ("+28%", "+27%"), "{:.1f}")):
+        x = [0, 1, 2.5, 3.5]
+        ax.bar(x, v, width=0.72, color=[DARK, LBLUE, DARK, BLUE]); ax.set_ylim(0, top); clean(ax)
+        ax.set_xlim(-0.7, 4.2); ax.set_xticks(x)
+        ax.set_xticklabels([T("단일"), T("이기종"), T("단일"), T("이기종")], fontsize=5.8)
+        labels(ax, x, v, fmt=fmt, size=5.8)
+        for xi, vi, g in ((1, v[1], gain[0]), (3.5, v[3], gain[1])):
+            ax.text(xi, vi + top * 0.105, g, ha="center", va="bottom", fontsize=6.3, color=BLUE)
+        for xc, t in ((0.5, "68kB"), (3.0, "494kB")):
+            ax.text(xc, -top * 0.2, t, ha="center", va="top", fontsize=6.3)
+        sub(ax, cap, y=-0.36)
     axs[0].set_ylabel(T("사용 시간 (시간)"))
-    fig.subplots_adjust(left=0.115, right=0.995, top=0.97, bottom=0.28, wspace=0.34)
+    fig.subplots_adjust(left=0.115, right=0.995, top=0.97, bottom=0.34, wspace=0.3)
     save(fig, "fig_battery.pdf")
 
 
 # ---------------------------------------------------------------- Fig. 5: encoder quantisation
 def fig_encoder():
-    fig, ax = plt.subplots(figsize=(W, 1.78))
+    fig, ax = plt.subplots(figsize=(W, 1.7))
     names = ["W8", T("W8A8\n(실행 때)"), T("W8A8\n(COCO\n100)"), T("W8A8\n(COCO\n500)"), T("W8A8\n(train\n500)"),
              T("민감한\nlayer만\nA16"), "W8A16"]
     # (change, CI low, CI high) against the uncompressed baseline; None = not measured
@@ -201,7 +214,7 @@ def fig_encoder():
 
 # ---------------------------------------------------------------- Fig. 6: feature size
 def fig_size():
-    fig, (a, b) = plt.subplots(2, 1, figsize=(W, 2.5), sharex=True, gridspec_kw={"height_ratios": [1.55, 1]})
+    fig, (a, b) = plt.subplots(2, 1, figsize=(W, 2.3), sharex=True, gridspec_kw={"height_ratios": [1.55, 1]})
     rw = [(7.4, -14.51, -18.43, -10.59), (14.8, -6.80, -10.20, -3.40), (29.6, -4.58, -7.32, -1.83),
           (59.1, -2.09, -4.31, 0.13), (118.3, 0.65, -1.18, 2.48), (236.5, 0.00, -1.44, 1.44),
           (473.0, 0.00, -1.18, 1.31), (1182.6, -0.39, -1.44, 0.65)]
