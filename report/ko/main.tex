@@ -68,7 +68,7 @@ Heterogeneous Batteries for Wearable Cameras\par}
 
 DeepEye는 범용 SoC를 탑재한 60g의 웨어러블 카메라에서 CNN 다섯 개를 실행해 사진을 서버에 보내지 않고 분석했다~\cite{mathur2017deepeye}. 그러나 지금의 모델은 당시보다 약 백 배 크다 (다섯 모델 약 1.5GB 대 Qwen2-VL-72B 약 145GB). 추론을 기기와 클라우드 가운데 어디에 둘지는 AIoT의 주요 주제다. AIoT survey~\cite{siam2024aiot}는 DeepEye를 기기 안 추론으로, 분할 추론처럼 모델을 기기와 서버에 나누는 방식을 offloading으로 분류한다. 모델 전체가 기기에 들어가지 않을 때 추론을 어디에서, 언제, 어떤 배터리로 실행할지가 본 보고서의 질문이다.
 
-분할 추론은 SAGE~\cite{li2026sage}가, 이기종 배터리는 MixMax~\cite{kwak2023mixmax}가 먼저 제안했다. 본 보고서의 기여는 세 가지다. 첫째, DeepEye를 분석해 지금의 모델에서 드러나는 한계를 짚는다 (II장). 둘째, 두 방법을 작은 웨어러블 배터리에 함께 놓고 출력 한계가 사용 시간을 어떻게 바꾸는지를 공개된 값으로 계산한다 (III장, IV장). 셋째, 최종 발표 때 받은 요청에 따라 encoder 양자화와 전송 압축에 따른 정답률 변화를 재고 정답률을 유지하는 전송 크기와 비용을 구한다 (V장).
+본 보고서의 기여는 세 가지다. 첫째, DeepEye를 분석해 지금의 모델에서 드러나는 한계를 짚는다 (II장). 둘째, 분할 추론과 MixMax~\cite{kwak2023mixmax}의 이기종 배터리를 작은 웨어러블 배터리에 함께 놓고 출력 한계가 사용 시간을 어떻게 바꾸는지를 공개된 값으로 계산한다 (III장, IV장). 셋째, 최종 발표 때 받은 요청에 따라 encoder 양자화와 전송 압축에 따른 정답률 변화를 재고 정답률을 유지하는 전송 크기와 비용을 구한다 (V장).
 
 \section*{II. DeepEye 분석}
 
@@ -208,7 +208,7 @@ DeepEye와 비교하려고 배터리만 같은 용량인 2400mAh로 바꿔 다�
 
 Qwen2-VL-2B를 GPU에서 실행해 조건별 정답률을 쟀다. 벤치마크는 RealWorldQA~\cite{xai2024realworldqa} 765문항과 VizWiz~\cite{gurari2018vizwiz}, TextVQA~\cite{singh2019textvqa}의 val에서 뽑은 2000문항씩이다. VizWiz는 시각장애인이 찍은 사진과 질문으로 이루어져 본 보고서의 시나리오와 가깝다. TextVQA는 사진 속 글자를 읽어야 답할 수 있는 문항이다. 사진은 전력 계산 때와 같이 총 화소 수 448×448 이하로 줄였다. 시각 token은 평균 231개이고 TextVQA에서는 241개다. 모든 비교는 같은 문항끼리 했고 차이의 95\% 신뢰구간을 구했다 (그림의 오차 막대). 본 보고서에서는 정답률 차이의 95\% 신뢰구간이 0을 포함하고 관측된 하락 폭이 1.5\%p 이내일 때 정답률 유지 기준을 충족한 것으로 판정했다. 이 기준은 손실이 검출되지 않았다는 뜻이고 손실이 없음을 보인 것은 아니다. 신뢰구간의 반폭은 RealWorldQA (765문항)에서 약 1$\sim$2.5\%p여서 그보다 작은 손실은 가려내지 못한다. 비교 대상은 encoder 양자화와 특징 압축이 없는 경우다. 이때 정답률은 RealWorldQA 53.5\%, VizWiz 66.2\%, TextVQA 69.0\%다. 7B도 RealWorldQA와 VizWiz에서 같은 방법으로 쟀다. GPU 메모리에 맞추려고 7B는 비교 대상과 비교 설정 모두 LLM을 4-bit로 두었다. 이때 정답률은 61.2\%와 68.8\%다. 측정 절차를 확인하려고 기본 해상도에서도 쟀다. RealWorldQA 정답률은 61.0\%로 공개 점수 (62.9\%)보다 1.9\%p 낮았다.
 
-encoder와 그 뒤의 정규화까지 기기에 두고 나머지를 클라우드에 두었다. 여기서 나누면 시각 특징은 token당 폭이 5120이고 모델 크기와 무관하다. 압축은 PCA로 폭을 줄이고 정수로 양자화하는 방식이며 SAGE와 같은 계열이다~\cite{li2026sage}. PCA는 벤치마크와 겹치지 않는 COCO 사진 500장으로 맞췄다. 8-bit encoder는 GPU에서 Linear와 Conv3d의 weight와 입력을 8-bit 격자로 반올림해 모사했다. attention의 행렬 곱, softmax, LayerNorm, GELU는 양자화하지 않았다. activation의 양자화 범위를 구하는 사진은 PCA와 따로 골랐고 먼저 COCO 사진 100장을 썼다.
+encoder와 그 뒤의 정규화까지 기기에 두고 나머지를 클라우드에 두었다. 여기서 나누면 시각 특징은 token당 폭이 5120이고 모델 크기와 무관하다. 압축은 PCA로 폭을 줄이고 정수로 양자화하는 방식이다~\cite{li2026sage}. PCA는 벤치마크와 겹치지 않는 COCO 사진 500장으로 맞췄다. 8-bit encoder는 GPU에서 Linear와 Conv3d의 weight와 입력을 8-bit 격자로 반올림해 모사했다. attention의 행렬 곱, softmax, LayerNorm, GELU는 양자화하지 않았다. activation의 양자화 범위를 구하는 사진은 PCA와 따로 골랐고 먼저 COCO 사진 100장을 썼다.
 
 \subsection*{5.2 encoder 양자화에 따른 변화}
 
@@ -330,7 +330,6 @@ DeepEye는 여러 CNN을 웨어러블 안에서 실행해 사진을 기기 밖�
 \bibitem{mathur2017deepeye} A. Mathur et al., ``DeepEye: Resource Efficient Local Execution of Multiple Deep Vision Models using Wearable Commodity Hardware,'' ACM MobiSys, 2017.
 \bibitem{ha2014gabriel} K. Ha et al., ``Towards Wearable Cognitive Assistance,'' ACM MobiSys, 2014.
 \bibitem{siam2024aiot} S. I. Siam et al., ``Artificial Intelligence of Things: A Survey,'' ACM Trans. Sensor Networks, vol. 21, no. 1, 2025.
-\bibitem{li2026sage} Z. Li et al., ``SAGE: Efficient Protected Vision-Language Inference on Smart Glasses,'' arXiv:2610.14089, 2026.
 \bibitem{kwak2023mixmax} J. Kwak et al., ``MixMax: Leveraging Heterogeneous Batteries to Alleviate Low Battery Experience for Mobile Users,'' ACM MobiSys, 2023.
 \bibitem{wang2024qwen2vl} P. Wang et al., ``Qwen2-VL: Enhancing Vision-Language Model's Perception of the World at Any Resolution,'' arXiv:2409.12191, 2024.
 \bibitem{specs} Looki L1 product specifications, 2026. Espressif ESP32-S3 datasheet. Nordic S140 SoftDevice Specification. EEMB LP104765 cell datasheet.
@@ -341,6 +340,7 @@ DeepEye는 여러 CNN을 웨어러블 안에서 실행해 사진을 기기 밖�
 \bibitem{liao2026edge} J. Liao et al., ``Seeing at the Edge: Energy Characterization of Vision-Language Model Inference on Edge Platforms,'' arXiv:2610.20136, 2026.
 \bibitem{gonzalez2026diary} R. E. Gonzalez Penuela et al., ``How Multimodal Large Language Models Support Access to Visual Information: A Diary Study With Blind and Low Vision People,'' ACM CHI, 2026.
 \bibitem{zhan2026seeing} J. Zhan et al., ``Seeing is Free, Speaking is Not: Uncovering the True Energy Bottleneck in Edge VLM Inference,'' ACM MM, 2026.
+\bibitem{li2026sage} Z. Li et al., ``SAGE: Efficient Protected Vision-Language Inference on Smart Glasses,'' arXiv:2610.14089, 2026.
 \bibitem{gudibande2024false} A. Gudibande et al., ``The False Promise of Imitating Proprietary Language Models,'' ICLR, 2024.
 \bibitem{stanton2021kd} S. Stanton et al., ``Does Knowledge Distillation Really Work?'' NeurIPS, 2021.
 \bibitem{xai2024realworldqa} xAI, ``RealWorldQA,'' 2024.
