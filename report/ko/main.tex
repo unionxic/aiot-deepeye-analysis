@@ -134,7 +134,7 @@ Li-S & 20\% & 0.58Wh & 1C (0.27A) & 1.45$\Omega$ \\ \hline
 
 \subsection*{4.1 실험 설정}
 
-배터리의 동작은 open source simulator인 PyBaMM~\cite{pybamm}의 등가 회로 모델로 계산했다. 입력은 모두 공개된 값이거나 그것으로 계산한 값이다 (표~\ref{tab:inputs}). 기기는 DeepEye처럼 clip형 웨어러블 카메라이고 사양은 시판 제품의 값이다~\cite{specs}. 기기에서 모델을 실행할 때의 전력은 Qwen2-VL-2B를 NPU 보드 (Raspberry Pi 5와 Hailo-10H)에서 실행해 잰 연구의 값이다~\cite{liao2026edge}. 요청당 기기 에너지는 구간별로 대기 전력을 넘는 전력에 시간을 곱해 더한 값이다. 사용 시간 계산에는 대기 전력도 넣었다. 촬영 1회는 제품의 가장 짧은 기록 단위 5초에 기록마다 드는 고정 비용 2.7초를 더한 값이다. encoder 실행 시간은 같은 연구의 식에서 답 길이와 무관한 에너지 9.23J을 평균 전력 6.56W로 나눈 값이다. LLM이 prompt를 읽는 시간이 들어 있어 상한이다. 시각 특징의 크기는 두 가지로 계산했다. 처음 가정한 67.9kB (token 265개를 token당 256byte로 줄인 값)와 V장에서 세 벤치마크 모두 정답률이 유지된 494kB다.
+배터리의 동작은 open source simulator인 PyBaMM~\cite{pybamm}의 등가 회로 모델로 계산했다. 입력은 가정이라고 밝힌 것을 빼면 모두 공개된 값이거나 그것으로 계산한 값이다 (표~\ref{tab:inputs}). 기기는 DeepEye처럼 clip형 웨어러블 카메라이고 사양은 시판 제품의 값이다~\cite{specs}. 기기에서 모델을 실행할 때의 전력은 Qwen2-VL-2B를 NPU 보드 (Raspberry Pi 5와 Hailo-10H)에서 실행해 잰 연구의 값이다~\cite{liao2026edge}. 요청당 기기 에너지는 구간별로 대기 전력을 넘는 전력에 시간을 곱해 더한 값이다. 사용 시간 계산에는 대기 전력도 넣었다. 촬영 1회는 제품의 가장 짧은 기록 단위 5초에 기록마다 드는 고정 비용 2.7초를 더한 값이다. encoder 실행 시간은 같은 연구의 식에서 답 길이와 무관한 에너지 9.23J을 평균 전력 6.56W로 나눈 값이다. LLM이 prompt를 읽는 시간이 들어 있어 상한이다. 시각 특징의 크기는 두 가지로 계산했다. 처음 가정한 67.9kB (token 265개~\cite{zhan2026seeing}를 폭 256, 8-bit로 줄인다고 가정한 값)와 V장에서 세 벤치마크 모두 정답률이 유지된 494kB다. Bluetooth LE의 속도와 전력, 단일 cell의 최대 전류는 부품 datasheet의 값이다~\cite{specs}.
 
 요청 빈도는 선행 연구~\cite{gonzalez2026diary}에서 앱을 가장 자주 사용한 참여자의 기록을 기준으로 하루 4.4회로 설정했다. 이 연구는 시각장애인과 저시력자 20명이 2주간 시각 보조 앱을 쓴 기록이다. DeepEye와 비교하기 위해 30초 주기도 함께 계산했다. 사용 시간은 요청을 처리하지 못하거나 대기 전력을 대지 못하게 될 때까지의 시간이다.
 
@@ -142,19 +142,19 @@ Li-S & 20\% & 0.58Wh & 1C (0.27A) & 1.45$\Omega$ \\ \hline
 \centering
 \caption{simulation의 입력값}\label{tab:inputs}
 \tablefont\setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{|L{0.335\linewidth}|C{0.325\linewidth}|C{0.265\linewidth}|}
+\begin{tabular}{|L{0.56\linewidth}|C{0.36\linewidth}|}
 \hline
-\rowcolor{black!15} \centering\arraybackslash\textbf{항목} & \centering\arraybackslash\textbf{값} & \centering\arraybackslash\textbf{출처} \\ \hline
-배터리 & 375mAh (1.43Wh) & \cite{specs} (Looki L1) \\ \hline
-대기, 촬영 전력 & 39mW, 0.97W & \cite{specs} (Looki L1)에서 계산 \\ \hline
-촬영 1회 & 7.7초, 7.2J & \cite{specs} (Looki L1)에서 계산 \\ \hline
-모델 실행 시 추가 전력 & 2.54W & \cite{liao2026edge}에서 계산 \\ \hline
-encoder 실행 시간 & 1.41초 (상한) & \cite{liao2026edge}에서 계산 \\ \hline
-2B 전체 실행 시간 & 8.37초 & \cite{liao2026edge}에서 계산 \\ \hline
-시각 특징의 크기 & 67.9kB, 494kB & \cite{zhan2026seeing,li2026sage}에서 계산, V장 \\ \hline
-사진의 크기 & 60.2kB & 448×448 화소, JPEG 압축비 10:1로 계산 \\ \hline
-Bluetooth LE & 1327.5kbps, 0.58W & \cite{specs} (Nordic, Espressif) \\ \hline
-단일 cell의 최대 전류 & 2C (0.75A) & \cite{specs} (EEMB) \\ \hline
+\rowcolor{black!15} \centering\arraybackslash\textbf{항목} & \centering\arraybackslash\textbf{값} \\ \hline
+배터리 & 375mAh (1.43Wh) \\ \hline
+대기, 촬영 전력 & 39mW, 0.97W \\ \hline
+촬영 1회 & 7.7초, 7.2J \\ \hline
+모델 실행 시 추가 전력 & 2.54W \\ \hline
+encoder 실행 시간 & 1.41초 (상한) \\ \hline
+2B 전체 실행 시간 & 8.37초 \\ \hline
+시각 특징의 크기 & 67.9kB (가정), 494kB \\ \hline
+사진의 크기 (448×448 화소, JPEG 10:1) & 60.2kB \\ \hline
+Bluetooth LE & 1327.5kbps, 0.58W \\ \hline
+단일 cell의 최대 전류 & 2C (0.75A) \\ \hline
 \end{tabular}
 \end{table}
 
@@ -208,7 +208,7 @@ DeepEye와 비교하려고 배터리만 같은 용량인 2400mAh로 바꿔 다�
 
 Qwen2-VL-2B를 GPU에서 실행해 조건별 정답률을 쟀다. 벤치마크는 RealWorldQA~\cite{xai2024realworldqa} 765문항과 VizWiz~\cite{gurari2018vizwiz}, TextVQA~\cite{singh2019textvqa}의 val에서 뽑은 2000문항씩이다. VizWiz는 시각장애인이 찍은 사진과 질문으로 이루어져 본 보고서의 시나리오와 가깝다. TextVQA는 사진 속 글자를 읽어야 답할 수 있는 문항이다. 사진은 전력 계산 때와 같이 총 화소 수 448×448 이하로 줄였다. 시각 token은 평균 231개이고 TextVQA에서는 241개다. 모든 비교는 같은 문항끼리 했고 차이의 95\% 신뢰구간을 구했다 (그림의 오차 막대). 본 보고서에서는 정답률 차이의 95\% 신뢰구간이 0을 포함하고 관측된 하락 폭이 1.5\%p 이내일 때 정답률 유지 기준을 충족한 것으로 판정했다. 이 기준은 손실이 검출되지 않았다는 뜻이고 손실이 없음을 보인 것은 아니다. 신뢰구간의 반폭은 RealWorldQA (765문항)에서 약 1$\sim$2.5\%p여서 그보다 작은 손실은 가려내지 못한다. 비교 대상은 encoder 양자화와 특징 압축이 없는 경우다. 이때 정답률은 RealWorldQA 53.5\%, VizWiz 66.2\%, TextVQA 69.0\%다. 7B도 RealWorldQA와 VizWiz에서 같은 방법으로 쟀다. GPU 메모리에 맞추려고 7B는 비교 대상과 비교 설정 모두 LLM을 4-bit로 두었다. 이때 정답률은 61.2\%와 68.8\%다. 측정 절차를 확인하려고 기본 해상도에서도 쟀다. RealWorldQA 정답률은 61.0\%로 공개 점수 (62.9\%)보다 1.9\%p 낮았다.
 
-encoder와 그 뒤의 정규화까지 기기에 두고 나머지를 클라우드에 두었다. 여기서 나누면 시각 특징은 token당 폭이 5120이고 모델 크기와 무관하다. 압축은 PCA로 폭을 줄이고 정수로 양자화하는 방식이다~\cite{li2026sage}. PCA는 벤치마크와 겹치지 않는 COCO 사진 500장으로 맞췄다. 8-bit encoder는 GPU에서 Linear와 Conv3d의 weight와 입력을 8-bit 격자로 반올림해 모사했다. attention의 행렬 곱, softmax, LayerNorm, GELU는 양자화하지 않았다. activation의 양자화 범위를 구하는 사진은 PCA와 따로 골랐고 먼저 COCO 사진 100장을 썼다.
+encoder와 그 뒤의 정규화까지 기기에 두고 나머지를 클라우드에 두었다. 여기서 나누면 시각 특징은 token당 폭이 5120이고 모델 크기와 무관하다. 압축은 PCA로 폭을 줄이고 정수로 양자화하는 방식이다. PCA는 벤치마크와 겹치지 않는 COCO 사진 500장으로 맞췄다. 8-bit encoder는 GPU에서 Linear와 Conv3d의 weight와 입력을 8-bit 격자로 반올림해 모사했다. attention의 행렬 곱, softmax, LayerNorm, GELU는 양자화하지 않았다. activation의 양자화 범위를 구하는 사진은 PCA와 따로 골랐고 먼저 COCO 사진 100장을 썼다.
 
 \subsection*{5.2 encoder 양자화에 따른 변화}
 
@@ -338,9 +338,8 @@ DeepEye는 여러 CNN을 웨어러블 안에서 실행해 사진을 기기 밖�
 \bibitem{propp2016lis} K. Propp et al., ``Multi-temperature State-dependent Equivalent Circuit Discharge Model for Lithium-sulfur Batteries,'' J. Power Sources, vol. 328, 2016.
 \bibitem{pybamm} V. Sulzer et al., ``Python Battery Mathematical Modelling (PyBaMM),'' J. Open Research Software, vol. 9, no. 1, 2021.
 \bibitem{liao2026edge} J. Liao et al., ``Seeing at the Edge: Energy Characterization of Vision-Language Model Inference on Edge Platforms,'' arXiv:2610.20136, 2026.
-\bibitem{gonzalez2026diary} R. E. Gonzalez Penuela et al., ``How Multimodal Large Language Models Support Access to Visual Information: A Diary Study With Blind and Low Vision People,'' ACM CHI, 2026.
 \bibitem{zhan2026seeing} J. Zhan et al., ``Seeing is Free, Speaking is Not: Uncovering the True Energy Bottleneck in Edge VLM Inference,'' ACM MM, 2026.
-\bibitem{li2026sage} Z. Li et al., ``SAGE: Efficient Protected Vision-Language Inference on Smart Glasses,'' arXiv:2610.14089, 2026.
+\bibitem{gonzalez2026diary} R. E. Gonzalez Penuela et al., ``How Multimodal Large Language Models Support Access to Visual Information: A Diary Study With Blind and Low Vision People,'' ACM CHI, 2026.
 \bibitem{gudibande2024false} A. Gudibande et al., ``The False Promise of Imitating Proprietary Language Models,'' ICLR, 2024.
 \bibitem{stanton2021kd} S. Stanton et al., ``Does Knowledge Distillation Really Work?'' NeurIPS, 2021.
 \bibitem{xai2024realworldqa} xAI, ``RealWorldQA,'' 2024.

@@ -59,7 +59,7 @@ We set the discharge rule to fit the load of the wearable. LCO and Li-S carry th
 
 \section{Evaluation}\label{sec:exp}
 \subsection{Methodology}
-\textbf{Simulator and inputs.} We computed battery behavior with the equivalent-circuit model of PyBaMM~\cite{pybamm}. All inputs are published values or values computed from them (Table~\ref{tab:inputs}). Energy per request counts only the power above standby, while battery life includes standby. One capture is the shortest recording unit of the product (5\,s) plus a fixed cost of 2.7\,s per recording. The encoder time is the answer-independent energy in~\cite{liao2026edge} (9.23\,J) divided by the mean power (6.56\,W); it includes the LLM reading the prompt and is thus an upper bound. We compute two feature sizes: the 67.9\,kB we first assumed (265 tokens at 256 bytes each) and the 494\,kB at which all three benchmarks kept accuracy (Section~\ref{sec:acc}).
+\textbf{Simulator and inputs.} We computed battery behavior with the equivalent-circuit model of PyBaMM~\cite{pybamm}. Except where marked as assumed, all inputs are published values or values computed from them (Table~\ref{tab:inputs}). Energy per request counts only the power above standby, while battery life includes standby. One capture is the shortest recording unit of the product (5\,s) plus a fixed cost of 2.7\,s per recording. The encoder time is the answer-independent energy in~\cite{liao2026edge} (9.23\,J) divided by the mean power (6.56\,W); it includes the LLM reading the prompt and is thus an upper bound. We compute two feature sizes: the 67.9\,kB we first assumed (265 tokens~\cite{zhan2026seeing} reduced to a width of 256 at 8 bits) and the 494\,kB at which all three benchmarks kept accuracy (Section~\ref{sec:acc}). The Bluetooth LE rate and power and the current limit of the single cell are datasheet values~\cite{specs}.
 
 \textbf{Device.} The device is a clip-on wearable camera like DeepEye's, with the specifications of a commercial product~\cite{specs}. The power drawn when a model runs on the device comes from a study that measured Qwen2-VL-2B on a neural processing unit (NPU) board~\cite{liao2026edge}.
 
@@ -70,19 +70,19 @@ We set the discharge rule to fit the load of the wearable. LCO and Li-S carry th
 \begin{table}[!t]
 \caption{Inputs of the simulation}\label{tab:inputs}
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{|L{0.38\linewidth}|C{0.29\linewidth}|C{0.2\linewidth}|}
+\begin{tabular}{|L{0.56\linewidth}|C{0.33\linewidth}|}
 \hline
-\centering\arraybackslash\textbf{Item} & \textbf{Value} & \textbf{Source} \\ \hline
-Battery & 375\,mAh (1.43\,Wh) & \cite{specs} \\ \hline
-Standby, capture power & 39\,mW, 0.97\,W & calc.\ from \cite{specs} \\ \hline
-One capture & 7.7\,s, 7.2\,J & calc.\ from \cite{specs} \\ \hline
-Extra power when a model runs & 2.54\,W & calc.\ from \cite{liao2026edge} \\ \hline
-Encoder run time & 1.41\,s (upper bound) & calc.\ from \cite{liao2026edge} \\ \hline
-Full 2B run time & 8.37\,s & calc.\ from \cite{liao2026edge} \\ \hline
-Size of visual features & 67.9, 494\,kB & \cite{zhan2026seeing}, \cite{li2026sage}; Sec.~\ref{sec:acc} \\ \hline
-Size of photo & 60.2\,kB & 448$\times$448 px, JPEG 10:1 \\ \hline
-Bluetooth LE & 1327.5\,kb/s, 0.58\,W & \cite{specs} \\ \hline
-Max.\ current of the single cell & 2C (0.75\,A) & \cite{specs} \\ \hline
+\centering\arraybackslash\textbf{Item} & \textbf{Value} \\ \hline
+Battery & 375\,mAh (1.43\,Wh) \\ \hline
+Standby, capture power & 39\,mW, 0.97\,W \\ \hline
+One capture & 7.7\,s, 7.2\,J \\ \hline
+Extra power when a model runs & 2.54\,W \\ \hline
+Encoder run time & 1.41\,s (upper bound) \\ \hline
+Full 2B run time & 8.37\,s \\ \hline
+Size of visual features & 67.9 (assumed), 494\,kB \\ \hline
+Size of photo (448$\times$448 px, JPEG 10:1) & 60.2\,kB \\ \hline
+Bluetooth LE & 1327.5\,kb/s, 0.58\,W \\ \hline
+Max.\ current of the single cell & 2C (0.75\,A) \\ \hline
 \end{tabular}
 \end{table}
 
@@ -118,7 +118,7 @@ At the final presentation, we were asked whether the model loses accuracy when t
 
 \textbf{Criterion.} All comparisons use the same questions, with the 95\% confidence interval of the difference. A setting keeps accuracy (shows no detected loss) when this interval includes 0 and accuracy is lower by no more than 1.5\pp. This does not show that no loss exists: the interval half-width is about 1--2.5\pp\ on RealWorldQA.
 
-\textbf{Split point and compression.} The encoder and the normalization that follows it run on the device. The visual features there have a width of 5120 per token at every model size. Compression reduces the width with principal component analysis (PCA), fitted on 500 COCO photos that do not overlap with the benchmarks, and quantizes the result to integers~\cite{li2026sage}. The 8-bit encoder was emulated on the GPU by rounding the weights and inputs of the linear and Conv3d layers to an 8-bit grid; attention products, softmax, and normalization were not quantized. Activation ranges were first taken from 100 other COCO photos.
+\textbf{Split point and compression.} The encoder and the normalization that follows it run on the device. The visual features there have a width of 5120 per token at every model size. Compression reduces the width with principal component analysis (PCA), fitted on 500 COCO photos that do not overlap with the benchmarks, and quantizes the result to integers. The 8-bit encoder was emulated on the GPU by rounding the weights and inputs of the linear and Conv3d layers to an 8-bit grid; attention products, softmax, and normalization were not quantized. Activation ranges were first taken from 100 other COCO photos.
 
 \subsection{Encoder Quantization}
 Quantizing the encoder weights to 8 bits showed no detected loss in any of the five cases (2B on three benchmarks, 7B on two; $-$0.4 to $+$0.4\pp). The effect of 8-bit activations depended on how their ranges were set (Fig.~\ref{fig:encoder}). Taking the range from the whole tensor at each run (dynamic) lowered accuracy by 11.9\pp\ on RealWorldQA; keeping only the input of the second layer of each multilayer perceptron, hereafter the sensitive layer, at 16 bits reduced this to $-$0.8\pp. With per-channel ranges from 100 COCO photos, the change was within 1\pp\ on RealWorldQA and, overall, on VizWiz with 2B ($-$0.2\pp, but $-$4.6\pp\ on the 755 questions whose reference answers do not include ``unanswerable'', hereafter the answerable questions). The loss was 5.0\pp\ on TextVQA and 2.3\pp\ on VizWiz with 7B. With 500 training photos of the same benchmark both cases met the criterion ($+$0.3\pp, $-$0.6\pp), as they did with only the sensitive layer at 16 bits ($+$0.4\pp, $-$0.3\pp), which needs no calibration photos.
@@ -184,9 +184,8 @@ We analyzed DeepEye, identified three limitations that appear with larger models
 \bibitem{propp2016lis} K. Propp \emph{et al.}, ``Multi-temperature state-dependent equivalent circuit discharge model for lithium-sulfur batteries,'' \emph{J. Power Sources}, vol. 328, 2016.
 \bibitem{pybamm} V. Sulzer \emph{et al.}, ``Python Battery Mathematical Modelling (PyBaMM),'' \emph{J. Open Res. Softw.}, vol. 9, no. 1, 2021.
 \bibitem{liao2026edge} J. Liao \emph{et al.}, ``Seeing at the edge: Energy characterization of vision-language model inference on edge platforms,'' arXiv:2610.20136, 2026.
-\bibitem{gonzalez2026diary} R. E. Gonzalez Penuela \emph{et al.}, ``How multimodal large language models support access to visual information: A diary study with blind and low vision people,'' in \emph{Proc. ACM CHI}, 2026.
 \bibitem{zhan2026seeing} J. Zhan \emph{et al.}, ``Seeing is free, speaking is not: Uncovering the true energy bottleneck in edge VLM inference,'' in \emph{Proc. ACM MM}, 2026.
-\bibitem{li2026sage} Z. Li \emph{et al.}, ``SAGE: Efficient protected vision-language inference on smart glasses,'' arXiv:2610.14089, 2026.
+\bibitem{gonzalez2026diary} R. E. Gonzalez Penuela \emph{et al.}, ``How multimodal large language models support access to visual information: A diary study with blind and low vision people,'' in \emph{Proc. ACM CHI}, 2026.
 \bibitem{gudibande2024false} A. Gudibande \emph{et al.}, ``The false promise of imitating proprietary language models,'' in \emph{Proc. ICLR}, 2024.
 \bibitem{stanton2021kd} S. Stanton \emph{et al.}, ``Does knowledge distillation really work?'' in \emph{Proc. NeurIPS}, 2021.
 \bibitem{xai2024realworldqa} xAI, ``RealWorldQA,'' 2024.
