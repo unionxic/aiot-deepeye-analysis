@@ -152,7 +152,22 @@ def fig_life():
     save(fig, "fig_life.pdf")
 
 
-# ---------------------------------------------------------------- Fig. 4: encoder quantisation
+# ---------------------------------------------------------------- Fig. 4: heterogeneous battery
+def fig_battery():
+    fig, axs = plt.subplots(1, 2, figsize=(W, 1.6))
+    for ax, v, top, cap, gain in ((axs[0], [2.73, 3.72], 4.6, T("(a) 30초 주기"), "+36%"),
+                                  (axs[1], [32.5, 41.5], 51, T("(b) 하루 4.4회"), "+28%")):
+        ax.bar([0, 1], v, width=0.55, color=[DARK, BLUE]); ax.set_ylim(0, top); clean(ax)
+        ax.set_xlim(-0.6, 1.6); ax.set_xticks([0, 1]); ax.set_xticklabels([T("단일 cell"), T("이기종 배터리")], fontsize=6.3)
+        labels(ax, [0, 1], v)
+        ax.text(1, v[1] + top * 0.115, gain, ha="center", va="bottom", fontsize=7, color=BLUE)
+        sub(ax, cap, y=-0.25)
+    axs[0].set_ylabel(T("사용 시간 (시간)"))
+    fig.subplots_adjust(left=0.115, right=0.995, top=0.97, bottom=0.28, wspace=0.34)
+    save(fig, "fig_battery.pdf")
+
+
+# ---------------------------------------------------------------- Fig. 5: encoder quantisation
 def fig_encoder():
     fig, ax = plt.subplots(figsize=(W, 1.95))
     names = ["W8", T("W8A8\n(실행 때)"), T("W8A8\n(COCO\n100)"), T("W8A8\n(COCO\n500)"), T("W8A8\n(train\n500)"),
@@ -184,7 +199,7 @@ def fig_encoder():
     save(fig, "fig_encoder.pdf")
 
 
-# ---------------------------------------------------------------- Fig. 5: feature size
+# ---------------------------------------------------------------- Fig. 6: feature size
 def fig_size():
     fig, (a, b) = plt.subplots(2, 1, figsize=(W, 2.85), sharex=True, gridspec_kw={"height_ratios": [1.55, 1]})
     rw = [(7.4, -14.51, -18.43, -10.59), (14.8, -6.80, -10.20, -3.40), (29.6, -4.58, -7.32, -1.83),
@@ -216,4 +231,4 @@ def fig_size():
 
 
 if __name__ == "__main__":
-    fig_system(); fig_request(); fig_life(); fig_encoder(); fig_size()
+    fig_system(); fig_request(); fig_life(); fig_battery(); fig_encoder(); fig_size()
