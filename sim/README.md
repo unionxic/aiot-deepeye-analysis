@@ -11,6 +11,7 @@ python3 v7_runs.py                 # 54회 전부. 결과는 ../results/V7.json
 python3 v7_runs.py split_P30       # 이름에 split_P30이 들어간 것만. 결과는 ../results/V7_part.json
 python3 v8_size_runs.py            # 분할 추론의 전송 크기 10가지 (2026-12-11 추가). 결과는 ../results/V8_size.json
 python3 v9_2400_runs.py            # 배터리만 2400mAh로 바꾼 30초 주기 실행 (2026-12-11 추가). 결과는 ../results/V9_2400.json
+python3 v10_crate_runs.py          # 단일 cell의 최대 전류만 바꾼 민감도 실행 (2026-12-12 추가). 결과는 ../results/V10_crate.json
 ```
 
 - 확인한 환경: Python 3, PyBaMM 26.11, numpy 2.5. CPU 2개에서 전체 실행에 약 2분.
@@ -32,6 +33,7 @@ python3 v9_2400_runs.py            # 배터리만 2400mAh로 바꾼 30초 주기
 | `v7_runs.py` | 이번 실험. 구성 3개, 배터리 3개, 요청 빈도 6개 | 직접 작성 |
 | `v8_size_runs.py` | 분할 추론에서 시각 특징의 전송 크기만 바꾼 실행 (7.4kB에서 1182.7kB까지 10가지). 크기는 `exp/RESULT.md`의 평균 전송 byte | 직접 작성 |
 | `v9_2400_runs.py` | 배터리 용량만 DeepEye와 같은 2400mAh로 바꾼 실행 (구성 3개, 단일 cell과 이기종 배터리) | 직접 작성 |
+| `v10_crate_runs.py` | 분할 추론, 30초 주기에서 LCO의 최대 전류만 2C에서 4C까지 7가지로 바꾼 민감도 실행 (전송 크기 67.9kB와 494kB, 단일 cell과 이기종 배터리). 2C 밖의 값은 출처가 있는 입력이 아니라 민감도를 보려고 바꾼 값 | 직접 작성 |
 
 ## 실험의 이름
 

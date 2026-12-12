@@ -16,4 +16,4 @@ Paper analyzed: DeepEye (MobiSys 2017). Proposal: on-demand split inference and 
 ## Notes
 
 - `exp` was run in `~/AIoT` on the lab server. Model caches (`hf/`), per-question outputs (`out/`, 460 MB) and calibration tensors (`*.pt`) are not in this repository.
-- The numbers in the report come from `sim/results/V7.json`, `V8_size.json`, `V9_2400.json` and `exp/RESULT.md`.
+- The numbers in the report come from `sim/results/V7.json`, `V8_size.json`, `V9_2400.json`, `V10_crate.json` and `exp/RESULT.md`.
