@@ -11,7 +11,7 @@ Paper analyzed: DeepEye (MobiSys 2017). Proposal: on-demand split inference and 
 | `report/en` | English report, IEEE conference format. Build with pdfLaTeX (`latexmk -pdf`). |
 | `report/ko/figs/figs.py` | Generates every figure. `python3 figs.py` for Korean labels, `python3 figs.py en <outdir>` for English. |
 | `sim` | Battery simulation (PyBaMM equivalent-circuit model). Snapshot of 2026-12-03. |
-| `exp` | Accuracy experiment with Qwen2-VL (encoder quantization, feature compression). Scripts, `RESULT.md` and logs. |
+| `exp` | Accuracy experiment with Qwen2-VL (encoder quantization, feature compression). `RESULT.md` holds every table; `src` the code, `runs` the scripts as they ran, `logs` their output, `results` per-question outputs. See `exp/README.md`. |
 
 ## Notes
 

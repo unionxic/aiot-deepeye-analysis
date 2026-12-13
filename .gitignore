@@ -1,7 +1,7 @@
 # LaTeX build products
 *.aux
 *.log
-!exp/logs/*.log
+!exp/logs/**/*.log
 *.out
 *.fls
 *.fdb_latexmk

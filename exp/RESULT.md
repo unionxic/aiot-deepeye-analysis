@@ -1,5 +1,7 @@
 # 분할 추론의 정확도 손실 측정 결과
 
+파일 위치: 코드는 `src/`, 실행 script는 `runs/`, 실행 log는 `logs/`, 문항별 출력은 `results/`에 있다. 아래에서 파일 이름만 적은 것은 이 폴더들 안의 파일이다. 폴더 구성과 다시 돌리는 방법은 `README.md`에 있다.
+
 측정일 2026-12-09. 모델 Qwen2-VL-2B-Instruct (bf16), 데이터 RealWorldQA 765문항, greedy, exact match 채점.
 모든 차이는 같은 765문항에 대한 paired 비교이고 단위는 %p다. 신뢰구간은 bootstrap 10,000회의 95% 구간, p값은 exact McNemar 검정이다.
 
@@ -962,7 +964,7 @@ D와 C에서 encw+a8ch가 손실로 나왔으므로 (TextVQA 2B -5.04%p, VizWiz 
 
 ## R. 방식별 정답률 표의 빈칸 측정 (2026-12-12, `stepR.sh`)
 
-보고서의 방식별 정답률 표에서 재지 않았던 세 조건을 쟀다. 설정과 문항은 앞 절과 같다 (b448, RealWorldQA 765문항, VizWiz 2,000문항, 7B는 LLM 4-bit). 실행 시각은 `logs/sR.log`와 NIGHT.log에 있다. 오류는 없었다.
+보고서의 방식별 정답률 표에서 재지 않았던 세 조건을 쟀다. 설정과 문항은 앞 절과 같다 (b448, RealWorldQA 765문항, VizWiz 2,000문항, 7B는 LLM 4-bit). 실행 시각은 `logs/2b-7b/sR.log`와 NIGHT.log에 있다. 오류는 없었다.
 
 표 35. 새로 잰 조건: 같은 모델의 b448 대비 (직접 잰 값)
 
@@ -997,9 +999,9 @@ D와 C에서 encw+a8ch가 손실로 나왔으므로 (TextVQA 2B -5.04%p, VizWiz 
 
 ## S. 72B로 잰 값 (2026-12-13, `step72.sh`, `step72b.sh`, `an72.sh`)
 
-큰 모델을 7B로 대신하지 않고 Qwen2-VL-72B-Instruct로 쟀다. 연구실 서버의 GPU (24GB)에는 올라가지 않아 A100 80GB 한 장을 빌려 돌렸다. LLM은 7B 때와 같이 4-bit (bitsandbytes nf4), 인코더는 bf16이다. GPU memory 사용량은 46.6GB였다. 문항, 화소 예산 (448x448), 채점, 통계 방법은 앞 절과 같다. PCA와 activation 범위는 72B의 인코더로 다시 구했다 (`logs/s72_calibpca.log`, `logs/s72_calib2.log`). 폭 2048에서 설명되는 분산은 90.2%다.
+큰 모델을 7B로 대신하지 않고 Qwen2-VL-72B-Instruct로 쟀다. 연구실 서버의 GPU (RTX A4000 16GB)에는 올라가지 않아 A100 80GB 한 장을 빌려 돌렸다. LLM은 7B 때와 같이 4-bit (bitsandbytes nf4), 인코더는 bf16이다. GPU memory 사용량은 46.6GB였다. 문항, 화소 예산 (448x448), 채점, 통계 방법은 앞 절과 같다. PCA와 activation 범위는 72B의 인코더로 다시 구했다 (`logs/72b/s72_calibpca.log`, `logs/72b/s72_calib2.log`). 폭 2048에서 설명되는 분산은 90.2%다.
 
-빌린 서버는 지우므로 문항별 출력을 이 저장소의 `exp/results/Qwen2-VL-72B-Instruct/`에 둔다 (RealWorldQA는 바로 아래, VizWiz는 `vizwiz/`). 아래 표는 옮겨 온 파일로 `analyze2.py`를 다시 돌려 서버에서 본 값과 같음을 확인한 것이다. 2B, 7B와의 비교에 쓴 파일 12개도 연구실 서버의 `out/`에서 복사해 `exp/results/Qwen2-VL-2B-Instruct/`와 `exp/results/Qwen2-VL-7B-Instruct/`에 두었다 (빌린 서버에서는 `ref/`였다). PCA와 activation 범위 tensor (`pca.pt` 100MB, `act_calib.pt` 2.3MB)는 옮기지 않았다. `exp2.py calibpca`와 `calib2`로 다시 만들 수 있다 (각각 5.5분, 4.5분).
+빌린 서버는 지우므로 문항별 출력을 이 저장소의 `exp/results/Qwen2-VL-72B-Instruct/`에 둔다 (RealWorldQA는 바로 아래, VizWiz는 `vizwiz/`). 아래 표는 옮겨 온 파일로 `analyze2.py`를 다시 돌려 서버에서 본 값과 같음을 확인한 것이다. 2B, 7B와의 비교에 쓴 파일 12개도 연구실 서버의 `out/`에서 복사해 `exp/results/Qwen2-VL-2B-Instruct/`와 `exp/results/Qwen2-VL-7B-Instruct/`에 두었다 (빌린 서버에서는 `ref/`였다). 표는 `runs/72b/an72.sh`로 다시 만들 수 있다. PCA와 activation 범위 tensor (`pca.pt` 100MB, `act_calib.pt` 2.3MB)는 옮기지 않았다. `exp2.py calibpca`와 `calib2`로 다시 만들 수 있다 (각각 5.5분, 4.5분).
 
 표 37. 72B RealWorldQA 765문항: 72B b448 (66.54%) 대비 (직접 잰 값)
 
