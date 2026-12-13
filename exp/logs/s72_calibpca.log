@@ -1,0 +1,8 @@
+fit tokens 118205 explained variance at k: {32: 0.3992, 64: 0.4724, 128: 0.5495, 256: 0.6309, 512: 0.7178, 1024: 0.8094, 2048: 0.9016}
+mse k128 int8 (chosen): 0.043879 (relative 0.3290)
+mse k256 int8 (chosen): 0.036431 (relative 0.2731)
+mse k512 int8 (chosen): 0.028494 (relative 0.2136)
+mse k1024 int8 (chosen): 0.020117 (relative 0.1508)
+mse k2048 int8 (chosen): 0.011292 (relative 0.0847)
+chosen pca quantizer {'whiten': True, 'clip': None} raw quantizer {'whiten': False, 'clip': None}
+CALIBPCA_DONE

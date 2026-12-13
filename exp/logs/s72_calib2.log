@@ -1,0 +1,17 @@
+layer names: ['patch_embed.proj', 'blocks.0.attn.qkv', 'blocks.0.attn.proj', 'blocks.0.mlp.fc1', 'blocks.0.mlp.fc2', 'blocks.1.attn.qkv'] ... count 129
+parameter share by layer type: {'pe': 0.0024, 'qkv': 0.2495, 'proj': 0.0832, 'fc1': 0.3326, 'fc2': 0.3324} total 631019520
+coco images 100 100
+range patch_embed.proj: minmax -1.79..2.14 q9999 -1.79..2.14 q999 -1.79..2.14
+range blocks.0.attn.qkv: minmax -11.25..10.38 q9999 -6.06..6.28 q999 -2.48..3.58
+range blocks.0.attn.proj: minmax -3.75..4.09 q9999 -0.91..0.86 q999 -0.53..0.50
+range blocks.0.mlp.fc1: minmax -35.75..26.12 q9999 -21.50..10.56 q999 -7.47..5.91
+range blocks.0.mlp.fc2: minmax -0.16..17.88 q9999 -0.16..6.25 q999 -0.16..3.69
+range blocks.15.mlp.fc2: minmax -0.16..50.25 q9999 -0.16..9.75 q999 -0.14..2.44
+range blocks.31.mlp.fc2: minmax -0.16..75.50 q9999 -0.16..32.25 q999 -0.16..19.38
+lowbit k=512 bits=4: chosen {'whiten': True, 'clip': 6.0, 'midrise': True} mse 0.033065 (relative 0.2479)
+lowbit k=1024 bits=2: chosen {'whiten': True, 'clip': 2.0, 'midrise': True} mse 0.045130 (relative 0.3384)
+lowbit k=1024 bits=4: chosen {'whiten': True, 'clip': 6.0, 'midrise': True} mse 0.025124 (relative 0.1884)
+lowbit k=2048 bits=2: chosen {'whiten': True, 'clip': 2.0, 'midrise': True} mse 0.037946 (relative 0.2845)
+lowbit k=256 bits=4: chosen {'whiten': True, 'clip': 6.0, 'midrise': True} mse 0.040585 (relative 0.3043)
+lowbit k=512 bits=2: chosen {'whiten': True, 'clip': 2.5, 'midrise': True} mse 0.051789 (relative 0.3883)
+CALIB2_DONE

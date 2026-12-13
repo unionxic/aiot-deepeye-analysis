@@ -1,0 +1,34 @@
+bench rwqa n=765 of 765 llm4=True out=/root/AIoT/out/Qwen2-VL-72B-Instruct
+b448 100/765 acc=0.6500 64s
+b448 200/765 acc=0.6450 127s
+b448 300/765 acc=0.6600 190s
+b448 400/765 acc=0.6675 254s
+b448 500/765 acc=0.6540 318s
+b448 600/765 acc=0.6633 380s
+b448 700/765 acc=0.6643 443s
+DONE b448 acc=0.6654 n=765 ntok_mean=231.0 bytes_mean=2365079 485s
+encw+amix_fc2+pca2048 100/765 acc=0.6600 65s
+encw+amix_fc2+pca2048 200/765 acc=0.6550 130s
+encw+amix_fc2+pca2048 300/765 acc=0.6667 195s
+encw+amix_fc2+pca2048 400/765 acc=0.6800 261s
+encw+amix_fc2+pca2048 500/765 acc=0.6620 326s
+encw+amix_fc2+pca2048 600/765 acc=0.6633 391s
+encw+amix_fc2+pca2048 700/765 acc=0.6657 455s
+DONE encw+amix_fc2+pca2048 acc=0.6641 n=765 ntok_mean=231.0 bytes_mean=473032 498s
+jpeg 100/765 acc=0.6700 64s
+jpeg 200/765 acc=0.6550 128s
+jpeg 300/765 acc=0.6700 190s
+jpeg 400/765 acc=0.6800 255s
+jpeg 500/765 acc=0.6720 319s
+jpeg 600/765 acc=0.6817 382s
+jpeg 700/765 acc=0.6771 445s
+DONE jpeg acc=0.6732 n=765 ntok_mean=231.0 bytes_mean=2365079 486s
+encw+a8ch+pca512 100/765 acc=0.6700 65s
+encw+a8ch+pca512 200/765 acc=0.6500 130s
+encw+a8ch+pca512 300/765 acc=0.6567 194s
+encw+a8ch+pca512 400/765 acc=0.6650 259s
+encw+a8ch+pca512 500/765 acc=0.6520 324s
+encw+a8ch+pca512 600/765 acc=0.6533 388s
+encw+a8ch+pca512 700/765 acc=0.6529 453s
+DONE encw+a8ch+pca512 acc=0.6523 n=765 ntok_mean=231.0 bytes_mean=118270 495s
+STEP_72_RWQA_DONE
