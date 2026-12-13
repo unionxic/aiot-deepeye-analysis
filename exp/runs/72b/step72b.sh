@@ -5,7 +5,6 @@
 cd /workspace/AIoT && export HF_HOME=/workspace/AIoT/hf TRANSFORMERS_VERBOSITY=error
 export QWEN=/workspace/AIoT/hf/local/Qwen2-VL-72B-Instruct LLM4=1
 log() { echo "$(date '+%F %T') $1" >> NIGHT72.log; }
-while pgrep -f step72.sh > /dev/null; do sleep 30; done
 log "72b 시작 | TextVQA: b448 encw+amix_fc2+pca2048 jpeg"
 python exp2.py run --bench textvqa b448 encw+amix_fc2+pca2048 jpeg >> s72b_tvqa.log 2>&1
 echo STEP_72B_TVQA_DONE >> s72b_tvqa.log

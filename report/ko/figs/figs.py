@@ -139,7 +139,7 @@ def fig_request():
 # ---------------------------------------------------------------- Fig. 3: battery life of the three setups
 def fig_life():
     from matplotlib.patches import Patch
-    fig, axs = plt.subplots(1, 3, figsize=(W, 1.6), gridspec_kw={"width_ratios": [4, 4, 5]})
+    fig, axs = plt.subplots(1, 3, figsize=(W, 1.5), gridspec_kw={"width_ratios": [4, 4, 5]})
     col = [LBLUE, BLUE, GREEN, RED]
     data = [([2.73, 2.44, 4.88, 1.11], col, 6.0, T("(a) 30초 주기\n375mAh")),
             ([32.5, 32.5, 36.3, 32.5], col, 44, T("(b) 하루 4.4회\n375mAh")),
@@ -162,7 +162,7 @@ def fig_life():
 
 # ---------------------------------------------------------------- Fig. 4: heterogeneous battery
 def fig_battery():
-    fig, axs = plt.subplots(1, 2, figsize=(W, 1.5))
+    fig, axs = plt.subplots(1, 2, figsize=(W, 1.42))
     for ax, v, top, cap, gain, fmt in ((axs[0], [2.73, 3.72, 2.44, 3.30], 4.7, T("(a) 30초 주기"), ("+36%", "+35%"), "{:.2f}"),
                                        (axs[1], [32.5, 41.5, 32.5, 41.4], 52, T("(b) 하루 4.4회"), ("+28%", "+27%"), "{:.1f}")):
         x = [0, 1, 2.5, 3.5]
@@ -182,7 +182,7 @@ def fig_battery():
 
 # ---------------------------------------------------------------- Fig. 5: encoder quantisation
 def fig_encoder():
-    fig, ax = plt.subplots(figsize=(W, 1.7))
+    fig, ax = plt.subplots(figsize=(W, 1.55))
     names = ["W8", T("W8A8\n(실행 때)"), T("W8A8\n(COCO\n100)"), T("W8A8\n(COCO\n500)"), T("W8A8\n(train\n500)"),
              T("민감한\nlayer만\nA16"), "W8A16"]
     # (change, CI low, CI high) against the uncompressed baseline; None = not measured
@@ -214,7 +214,7 @@ def fig_encoder():
 
 # ---------------------------------------------------------------- Fig. 6: feature size
 def fig_size():
-    fig, (a, b) = plt.subplots(2, 1, figsize=(W, 2.3), sharex=True, gridspec_kw={"height_ratios": [1.55, 1]})
+    fig, (a, b) = plt.subplots(2, 1, figsize=(W, 2.05), sharex=True, gridspec_kw={"height_ratios": [1.55, 1]})
     rw = [(7.4, -14.51, -18.43, -10.59), (14.8, -6.80, -10.20, -3.40), (29.6, -4.58, -7.32, -1.83),
           (59.1, -2.09, -4.31, 0.13), (118.3, 0.65, -1.18, 2.48), (236.5, 0.00, -1.44, 1.44),
           (473.0, 0.00, -1.18, 1.31), (1182.6, -0.39, -1.44, 0.65)]
