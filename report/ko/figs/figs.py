@@ -239,7 +239,7 @@ def fig_size():
     b.minorticks_off(); a.minorticks_off()
     b.set_xlabel(T("보내는 시각 특징의 크기 (kB)"), fontsize=7, labelpad=2)
     b.text(0.5, -0.66, T("(b) 30초 주기의 사용 시간 (375mAh, 단일 cell)"), transform=b.transAxes, ha="center", va="top", fontsize=7)
-    fig.subplots_adjust(left=0.135, right=0.99, top=0.985, bottom=0.215, hspace=0.3)
+    fig.subplots_adjust(left=0.135, right=0.99, top=0.985, bottom=0.245, hspace=0.3)
     save(fig, "fig_size.pdf")
 
 
