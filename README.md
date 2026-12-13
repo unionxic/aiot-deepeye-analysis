@@ -15,5 +15,5 @@ Paper analyzed: DeepEye (MobiSys 2017). Proposal: on-demand split inference and 
 
 ## Notes
 
-- `exp` was run in `~/AIoT` on the lab server. Model caches (`hf/`), per-question outputs (`out/`, 460 MB) and calibration tensors (`*.pt`) are not in this repository. The 72B runs were made on a rented GPU server that is deleted afterwards, so their per-question outputs are kept in `exp/results/Qwen2-VL-72B-Instruct/`.
+- `exp` was run in `~/AIoT` on the lab server. Model caches (`hf/`), per-question outputs (`out/`, 460 MB) and calibration tensors (`*.pt`) are not in this repository. The 72B runs were made on a rented GPU server that is deleted afterwards, so their per-question outputs are kept in `exp/results/Qwen2-VL-72B-Instruct/`, together with the twelve 2B and 7B files they are compared against.
 - The numbers in the report come from `sim/results/V7.json`, `V8_size.json`, `V9_2400.json`, `V10_crate.json` and `exp/RESULT.md`.
