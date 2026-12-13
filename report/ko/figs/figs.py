@@ -214,7 +214,7 @@ def fig_encoder():
 
 # ---------------------------------------------------------------- Fig. 6: feature size
 def fig_size():
-    fig, (a, b) = plt.subplots(2, 1, figsize=(W, 2.05), sharex=True, gridspec_kw={"height_ratios": [1.55, 1]})
+    fig, (a, b) = plt.subplots(2, 1, figsize=(W, 2.15), sharex=True, gridspec_kw={"height_ratios": [1.55, 1]})
     rw = [(7.4, -14.51, -18.43, -10.59), (14.8, -6.80, -10.20, -3.40), (29.6, -4.58, -7.32, -1.83),
           (59.1, -2.09, -4.31, 0.13), (118.3, 0.65, -1.18, 2.48), (236.5, 0.00, -1.44, 1.44),
           (473.0, 0.00, -1.18, 1.31), (1182.6, -0.39, -1.44, 0.65)]
@@ -238,8 +238,8 @@ def fig_size():
     b.set_xticks(ticks); b.set_xticklabels(["7", "15", "30", "59", "118", "237", "473", "1183"], fontsize=6.3)
     b.minorticks_off(); a.minorticks_off()
     b.set_xlabel(T("보내는 시각 특징의 크기 (kB)"), fontsize=7, labelpad=2)
-    b.text(0.5, -0.52, T("(b) 30초 주기의 사용 시간 (375mAh, 단일 cell)"), transform=b.transAxes, ha="center", va="top", fontsize=7)
-    fig.subplots_adjust(left=0.135, right=0.99, top=0.985, bottom=0.18, hspace=0.3)
+    b.text(0.5, -0.66, T("(b) 30초 주기의 사용 시간 (375mAh, 단일 cell)"), transform=b.transAxes, ha="center", va="top", fontsize=7)
+    fig.subplots_adjust(left=0.135, right=0.99, top=0.985, bottom=0.215, hspace=0.3)
     save(fig, "fig_size.pdf")
 
 
