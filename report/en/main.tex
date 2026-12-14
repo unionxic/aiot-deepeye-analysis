@@ -141,7 +141,7 @@ With per-channel ranges computed in advance from 100 COCO photos, 2B lost only 0
 At the first assumed width of 256 and 8 bits, the 2B features are 59\,kB on average, and the criterion failed on all three benchmarks; a larger width with fewer bits at the same size recovered only RealWorldQA (Table~\ref{tab:comp}).
 
 \begin{table}[!t]
-\caption{Accuracy change of 2B by setting (pp); row 2 with the 8-bit encoder (100 COCO photos), row 3 with the sensitive layer at 16 bits}\label{tab:comp}
+\caption{Accuracy change of 2B (pp). Row 1: compression only; row 2: plus the 8-bit encoder (100 COCO photos); row 3: plus the sensitive layer at 16 bits}\label{tab:comp}
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{|L{0.42\linewidth}|C{0.2\linewidth}|C{0.12\linewidth}|C{0.14\linewidth}|}
 \hline
@@ -170,7 +170,7 @@ The larger size costs little: from 118\,kB to 473\,kB, device energy per request
 Is extracting features on the device worthwhile when the original may be sent? With 2B, a JPEG capped at 60.2\,kB did not differ from the baseline on RealWorldQA and VizWiz ($+$2.5\pp, $+$0.7\pp; both intervals include 0), and on TextVQA even a 30\,kB JPEG met the criterion ($-$0.3\pp). In all 11 settings compared at equal size on RealWorldQA, JPEG was higher. The cloud method also uses less device energy: keeping the original photo on the device costs 3.6\,J (67.9\,kB) to 5.1\,J (494\,kB) per request.
 
 \subsection{How Much of the Large Model's Gain Remains}
-The answer to the first request is in Section~\ref{sec:enc}: 8-bit weights showed no detected loss, and quantized activations require the precision of the sensitive layer. The second concerns accuracy in actual split inference. A gap reportedly remains even when a small model is trained to imitate the answers of a large one~\cite{gudibande2024false,stanton2021kd}. We therefore compared the answers of the three methods directly under matched input conditions (Table~\ref{tab:abs}).
+Whether accuracy is lost when the encoder runs on the device is answered in Section~\ref{sec:enc}: 8-bit weights showed no detected loss, and quantized activations require the precision of the sensitive layer. How much the service accuracy changes concerns actual split inference. A gap reportedly remains even when a small model is trained to imitate the answers of a large one~\cite{gudibande2024false,stanton2021kd}. We therefore compared the answers of the three methods directly under matched input conditions (Table~\ref{tab:abs}).
 
 \begin{table}[!t]
 \caption{Accuracy by method on the same questions (\%); all LLMs at 4 bits}\label{tab:abs}

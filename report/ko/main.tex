@@ -257,7 +257,7 @@ weight만 8-bit로 양자화하면 2B와 7B의 다섯 조합 모두 변화가 $-
 
 \begin{table}[!t]
 \centering
-\caption{2B의 설정별 정답률 변화 (\%p). 둘째 행은 COCO 100장 범위의 8-bit encoder를, 셋째 행은 민감한 layer 16-bit를 함께 적용했다}\label{tab:comp}
+\caption{2B의 설정별 정답률 변화 (\%p). 첫째 행은 압축만 적용했다. 둘째 행은 COCO 100장 범위의 8-bit encoder를 함께 적용했고 셋째 행은 민감한 layer 16-bit를 함께 적용했다}\label{tab:comp}
 \tablefont\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{|L{0.33\linewidth}|C{0.245\linewidth}|C{0.13\linewidth}|C{0.16\linewidth}|}
 \hline
@@ -290,7 +290,7 @@ VizWiz는 평균 점수만으로 판단하기 어렵다. 참조 답 10개에 `�
 
 \subsection*{5.5 큰 모델의 정답률 이득은 얼마나 남는가}
 
-첫째 요청의 답은 5.2절에 있다. weight만 8-bit로 양자화하면 손실이 검출되지 않았고 activation까지 양자화할 때는 민감한 layer의 정밀도를 지켜야 했다. 둘째 요청은 이 설정을 실제 분할 추론에 썼을 때의 정답률이다. 작은 모델이 큰 모델의 답을 따라 하도록 학습해도 격차가 남는다는 보고가 있다~\cite{gudibande2024false,stanton2021kd}. 공개 점수에 기대지 않고 입력 조건을 맞춰 세 방식의 답을 직접 비교했다 (표~\ref{tab:abs}).
+encoder를 기기에서 실행할 때 정확도 손실이 없는지는 5.2절에서 답했다. weight만 8-bit로 양자화하면 손실이 검출되지 않았고 activation까지 양자화할 때는 민감한 layer의 정밀도를 지켜야 했다. 서비스 정확도가 얼마나 변하는지는 이 설정을 실제 분할 추론에 썼을 때의 정답률로 답해야 한다. 작은 모델이 큰 모델의 답을 따라 하도록 학습해도 격차가 남는다는 보고가 있다~\cite{gudibande2024false,stanton2021kd}. 공개 점수에 기대지 않고 입력 조건을 맞춰 세 방식의 답을 직접 비교했다 (표~\ref{tab:abs}).
 
 \begin{table}[!t]
 \centering
