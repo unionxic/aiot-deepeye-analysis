@@ -8,6 +8,7 @@ Paper analyzed: DeepEye (MobiSys 2017). Proposal: on-demand split inference and 
 | Path | Content |
 |---|---|
 | `report/ko` | Korean report, KICS conference format. Build with XeLaTeX (`latexmk`). |
+| `report/ko/Team1_report.pdf` | Korean report as edited by the team for submission (2026-12-19). `report/ko/main.tex` carries the same text. |
 | `report/en` | English report, IEEE conference format. Build with pdfLaTeX (`latexmk -pdf`). |
 | `report/ko/figs/figs.py` | Generates every figure. `python3 figs.py` for Korean labels, `python3 figs.py en <outdir>` for English. |
 | `sim` | Battery simulation (PyBaMM equivalent-circuit model). Snapshot of 2026-12-03. |
