@@ -53,10 +53,10 @@ Heterogeneous Batteries for Wearable Cameras\par}
 \vspace{14pt}
 {\fontsize{11}{16}\selectfont Kim Junhyeong, Kim Hyeonjun, Yun HyeonSik\par Ajou Univ.\par}
 \vspace{14pt}
-{\fontsize{11}{16}\selectfont 요 약\par}
+{\fontsize{11}{16}\selectfont\bfseries 요 약\par}
 \end{center}
 \vspace{-3pt}
-\begin{list}{}{\setlength{\leftmargin}{15mm}\setlength{\rightmargin}{15mm}\setlength{\listparindent}{9pt}\setlength{\itemindent}{9pt}\setlength{\topsep}{0pt}}
+\begin{list}{}{\setlength{\leftmargin}{15mm}\setlength{\rightmargin}{15mm}\setlength{\listparindent}{9pt}\setlength{\itemindent}{9pt}\setlength{\topsep}{0pt}\setlength{\parsep}{0pt}\setlength{\itemsep}{0pt}\setlength{\partopsep}{0pt}}
 \item DeepEye는 웨어러블 카메라에서 여러 분류 모델을 실행해 원본 사진을 외부로 보내지 않고 장면을 분석했다. 본 연구는 시각 질의응답에서도 원본 전송 없이 대규모 모델을 활용할 수 있는지 평가했다. 기기에서 시각 특징을 추출하고 클라우드에서 응답을 생성하도록 추론을 나눴다.
 
 시각 특징을 토큰당 256차원으로 압축하자 Qwen2-VL-2B의 정답률은 일반 장면을 다루는 RealWorldQA에서 2.09\%p 하락했다. 사진 속 글자를 읽어야 하는 TextVQA에서는 49.83\%p 하락했다. 특징 벡터를 2048차원으로 늘리고 비전 인코더에 혼합 정밀도를 적용하자 평가한 모델과 과제의 여덟 조합 모두 정답률 유지 기준을 충족했다. 이때 사진당 평균 전송량은 473--494~kB였다. 72B 분할 추론의 정답률은 2B 온디바이스 추론보다 RealWorldQA에서 13.59\%p 높았고 VizWiz에서 9.45\%p 높았다.
